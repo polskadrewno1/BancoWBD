@@ -2121,7 +2121,6 @@
     // the translator to observe its own text changes and repeatedly restart.
     observer.observe(document.body, {childList:true,subtree:true});
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 
   // Traductions de la solution Poupança INTEREUROPA
   const savingsTranslations = {
