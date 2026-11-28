@@ -709,6 +709,28 @@ document.getElementById("newPasswordForm")
 </script>
 
 
-<script src="assets/i18n.js?v=20261127e"></script>
+<script>
+(function () {
+  const recoveryTranslations = {
+    pt: "Introduza o seu endereço de e-mail para receber um link de recuperação.",
+    de: "Geben Sie Ihre E-Mail-Adresse ein, um einen Link zur Passwortwiederherstellung zu erhalten.",
+    pl: "Wprowadź swój adres e-mail, aby otrzymać link do odzyskiwania hasła.",
+    es: "Introduzca su dirección de correo electrónico para recibir un enlace de recuperación.",
+    it: "Inserisci il tuo indirizzo e-mail per ricevere un link di recupero.",
+    el: "Εισαγάγετε τη διεύθυνση email σας για να λάβετε έναν σύνδεσμο ανάκτησης.",
+    sk: "Zadajte svoju e-mailovú adresu, aby ste dostali odkaz na obnovenie hesla.",
+    hr: "Unesite svoju adresu e-pošte kako biste primili poveznicu za oporavak lozinke.",
+    fr: "Saisissez votre adresse e-mail pour recevoir un lien de récupération."
+  };
+
+  const description = document.getElementById("recoveryDescription");
+  const lang = localStorage.getItem("intereuropa_language") || "pt";
+
+  if (description) {
+    description.textContent =
+      recoveryTranslations[lang] || recoveryTranslations.pt;
+  }
+})();
+</script>
 </body>
 </html>
