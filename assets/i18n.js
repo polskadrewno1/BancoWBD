@@ -2241,4 +2241,8 @@
   for (const [language, entries] of Object.entries(savingsTranslations)) {
     Object.assign(translations[language], entries);
   }
-})();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }})();
