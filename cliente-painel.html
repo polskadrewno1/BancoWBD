@@ -884,7 +884,7 @@ function mostrarPainel(nome) {
     const identifierElement = document.getElementById("transferDemoIdentifier");
     if (approvedAmountElement) approvedAmountElement.textContent = approvedRequest
       ? formatarEuro(approvedRequest.montant_approuve)
-      : "Montant approuvé non disponible";
+      : : "0,00 €";
     if (identifierElement) identifierElement.textContent = clientDemoIdentifier || "Identifiant indisponible";
   }
 
