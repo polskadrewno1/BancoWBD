@@ -3292,6 +3292,102 @@
     Object.assign(translations[language], entries);
   }
 
+  const documentPageExtraTranslations = {
+    pt: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.",
+      "Página 1 de 2 · Documento de demonstração":"Página 1 de 2 · Documento de demonstração",
+      "Página 2 de 2 · Documento de demonstração":"Página 2 de 2 · Documento de demonstração",
+      "CONFIRMAÇÃO DE CONSULTA":"CONFIRMAÇÃO DE CONSULTA",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.",
+      "Confirmo que consultei este documento de demonstração.":"Confirmo que consultei este documento de demonstração."
+    },
+    en: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"This section will be available when the administration authorizes viewing the document for your approved application.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"The amounts shown are illustrative estimates based on the stated parameters. They are not a credit offer or a promise that funds will be made available.",
+      "Página 1 de 2 · Documento de demonstração":"Page 1 of 2 · Demonstration document",
+      "Página 2 de 2 · Documento de demonstração":"Page 2 of 2 · Demonstration document",
+      "CONFIRMAÇÃO DE CONSULTA":"CONSULTATION ACKNOWLEDGEMENT",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"This option only records that you viewed the demonstration simulation. It does not constitute credit acceptance, a contract signature or a legal commitment.",
+      "Confirmo que consultei este documento de demonstração.":"I confirm that I have viewed this demonstration document."
+    },
+    fr: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Cette section sera disponible lorsque l’administration autorisera la consultation du document lié à votre demande approuvée.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Les montants présentés sont des estimations illustratives fondées sur les paramètres indiqués. Ils ne constituent ni une offre de crédit ni une promesse de mise à disposition de fonds.",
+      "Página 1 de 2 · Documento de demonstração":"Page 1 sur 2 · Document de démonstration",
+      "Página 2 de 2 · Documento de demonstração":"Page 2 sur 2 · Document de démonstration",
+      "CONFIRMAÇÃO DE CONSULTA":"CONFIRMATION DE CONSULTATION",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Cette option enregistre uniquement la consultation de la simulation. Elle ne constitue ni une acceptation de crédit, ni une signature de contrat, ni un engagement juridique.",
+      "Confirmo que consultei este documento de demonstração.":"Je confirme avoir consulté ce document de démonstration."
+    },
+    de: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Dieser Bereich wird verfügbar, sobald die Verwaltung die Einsicht in das Dokument zu Ihrem genehmigten Antrag freigibt.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Die angezeigten Beträge sind beispielhafte Schätzungen auf Grundlage der angegebenen Parameter. Sie stellen weder ein Kreditangebot noch eine Zusage zur Bereitstellung von Mitteln dar.",
+      "Página 1 de 2 · Documento de demonstração":"Seite 1 von 2 · Demonstrationsdokument",
+      "Página 2 de 2 · Documento de demonstração":"Seite 2 von 2 · Demonstrationsdokument",
+      "CONFIRMAÇÃO DE CONSULTA":"BESTÄTIGUNG DER ANSICHT",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Diese Option bestätigt nur, dass Sie die Demonstrationssimulation angesehen haben. Sie stellt weder eine Kreditzusage noch eine Vertragsunterschrift oder rechtliche Verpflichtung dar.",
+      "Confirmo que consultei este documento de demonstração.":"Ich bestätige, dass ich dieses Demonstrationsdokument angesehen habe."
+    },
+    pl: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Ta sekcja będzie dostępna po zatwierdzeniu przez administratora dostępu do dokumentu dotyczącego zatwierdzonego wniosku.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Podane kwoty są przykładowymi szacunkami opartymi na wskazanych parametrach. Nie stanowią oferty kredytowej ani obietnicy udostępnienia środków.",
+      "Página 1 de 2 · Documento de demonstração":"Strona 1 z 2 · Dokument demonstracyjny",
+      "Página 2 de 2 · Documento de demonstração":"Strona 2 z 2 · Dokument demonstracyjny",
+      "CONFIRMAÇÃO DE CONSULTA":"POTWIERDZENIE ZAPOZNANIA SIĘ",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Ta opcja zapisuje wyłącznie fakt zapoznania się z symulacją demonstracyjną. Nie oznacza akceptacji kredytu, podpisania umowy ani zobowiązania prawnego.",
+      "Confirmo que consultei este documento de demonstração.":"Potwierdzam zapoznanie się z tym dokumentem demonstracyjnym."
+    },
+    es: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Esta sección estará disponible cuando la administración autorice la consulta del documento correspondiente a su solicitud aprobada.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Los importes mostrados son estimaciones ilustrativas basadas en los parámetros indicados. No constituyen una oferta de crédito ni una promesa de disponibilidad de fondos.",
+      "Página 1 de 2 · Documento de demonstração":"Página 1 de 2 · Documento de demostración",
+      "Página 2 de 2 · Documento de demonstração":"Página 2 de 2 · Documento de demostración",
+      "CONFIRMAÇÃO DE CONSULTA":"CONFIRMACIÓN DE CONSULTA",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Esta opción solo registra que ha consultado la simulación demostrativa. No constituye aceptación de crédito, firma de contrato ni compromiso jurídico.",
+      "Confirmo que consultei este documento de demonstração.":"Confirmo que he consultado este documento de demostración."
+    },
+    it: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Questa sezione sarà disponibile quando l’amministrazione autorizzerà la consultazione del documento relativo alla richiesta approvata.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Gli importi mostrati sono stime illustrative basate sui parametri indicati. Non costituiscono un’offerta di credito né una promessa di disponibilità dei fondi.",
+      "Página 1 de 2 · Documento de demonstração":"Pagina 1 di 2 · Documento dimostrativo",
+      "Página 2 de 2 · Documento de demonstração":"Pagina 2 di 2 · Documento dimostrativo",
+      "CONFIRMAÇÃO DE CONSULTA":"CONFERMA DI CONSULTAZIONE",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Questa opzione registra soltanto la consultazione della simulazione dimostrativa. Non costituisce accettazione del credito, firma di un contratto o impegno giuridico.",
+      "Confirmo que consultei este documento de demonstração.":"Confermo di aver consultato questo documento dimostrativo."
+    },
+    el: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Αυτή η ενότητα θα είναι διαθέσιμη όταν η διοίκηση εγκρίνει την προβολή του εγγράφου για την εγκεκριμένη αίτησή σας.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Τα ποσά είναι ενδεικτικές εκτιμήσεις βάσει των παραμέτρων που αναφέρονται. Δεν αποτελούν προσφορά πίστωσης ή υπόσχεση διάθεσης κεφαλαίων.",
+      "Página 1 de 2 · Documento de demonstração":"Σελίδα 1 από 2 · Έγγραφο επίδειξης",
+      "Página 2 de 2 · Documento de demonstração":"Σελίδα 2 από 2 · Έγγραφο επίδειξης",
+      "CONFIRMAÇÃO DE CONSULTA":"ΕΠΙΒΕΒΑΙΩΣΗ ΠΡΟΒΟΛΗΣ",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Αυτή η επιλογή καταγράφει μόνο ότι είδατε την ενδεικτική προσομοίωση. Δεν αποτελεί αποδοχή πίστωσης, υπογραφή σύμβασης ή νομική δέσμευση.",
+      "Confirmo que consultei este documento de demonstração.":"Επιβεβαιώνω ότι είδα αυτό το έγγραφο επίδειξης."
+    },
+    sk: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Táto sekcia bude dostupná, keď administrátor povolí zobrazenie dokumentu k vašej schválenej žiadosti.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Uvedené sumy sú ilustračné odhady založené na zadaných parametroch. Nepredstavujú ponuku úveru ani prísľub poskytnutia finančných prostriedkov.",
+      "Página 1 de 2 · Documento de demonstração":"Strana 1 z 2 · Demonštračný dokument",
+      "Página 2 de 2 · Documento de demonstração":"Strana 2 z 2 · Demonštračný dokument",
+      "CONFIRMAÇÃO DE CONSULTA":"POTVRDENIE ZOBRAZENIA",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Táto možnosť zaznamenáva iba to, že ste si prezreli demonštračnú simuláciu. Nepredstavuje prijatie úveru, podpis zmluvy ani právny záväzok.",
+      "Confirmo que consultei este documento de demonstração.":"Potvrdzujem, že som si prezrel tento demonštračný dokument."
+    },
+    hr: {
+      "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.":"Ovaj odjeljak bit će dostupan kada administrator odobri pregled dokumenta za vaš odobreni zahtjev.",
+      "Os valores apresentados são estimativas ilustrativas calculadas com base nos parâmetros indicados. Não constituem uma proposta de crédito nem uma promessa de disponibilização de fundos.":"Prikazani iznosi ilustrativne su procjene na temelju navedenih parametara. Ne predstavljaju kreditnu ponudu ni obećanje isplate sredstava.",
+      "Página 1 de 2 · Documento de demonstração":"Stranica 1 od 2 · Demonstracijski dokument",
+      "Página 2 de 2 · Documento de demonstração":"Stranica 2 od 2 · Demonstracijski dokument",
+      "CONFIRMAÇÃO DE CONSULTA":"POTVRDA PREGLEDA",
+      "Esta opção regista apenas que consultou a simulação demonstrativa. Não representa aceitação de crédito, assinatura de contrato ou compromisso jurídico.":"Ova opcija bilježi samo da ste pregledali demonstracijsku simulaciju. Ne predstavlja prihvaćanje kredita, potpis ugovora ni pravnu obvezu.",
+      "Confirmo que consultei este documento de demonstração.":"Potvrđujem da sam pregledao ovaj demonstracijski dokument."
+    }
+  };
+  for (const [language, entries] of Object.entries(documentPageExtraTranslations)) {
+    Object.assign(translations[language], entries);
+  }
+
   // Traduction du libellé du menu « Carte » dans les dix langues.
   const menuTranslations = {
     pt: { "Carte": "Cartão" },
