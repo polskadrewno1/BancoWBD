@@ -3479,7 +3479,7 @@
       "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"PROJET DE CLAUSES CONTRACTUELLES — À VALIDER",
       "Page 3 de 3 — Projet de clauses à valider":"Page 3 sur 3 — Projet de clauses à valider",
       "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Ma confirmation sera enregistrée électroniquement et associée à mon compte, à la version du document ainsi qu’à la date et à l’heure de l’opération.",
-      "Registar consulta":"Enregistrer la consultation","ASSINATURA DO BENEFICIÁRIO":"CONFIRMATION DU BÉNÉFICIAIRE","Voltar à área de cliente":"Retour à l’espace client"
+      "Registar consulta":"ASSINATURA CONFIRMADA","ASSINATURA DO BENEFICIÁRIO":"CONFIRMATION DU BÉNÉFICIAIRE","Voltar à área de cliente":"Retour à l’espace client"
     },
     de: {
       "Contrato de Empréstimo Eletrónico":"Elektronischer Darlehensvertrag","Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Darlehensvertrag gemäß den in Portugal geltenden Rechtsvorschriften.",
