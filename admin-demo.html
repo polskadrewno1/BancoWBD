@@ -346,6 +346,8 @@ const adminEmail = document.getElementById("adminEmail");
 let adminUser = null;
 let eligibleClients = [];
 
+const TEXTO_CONTRATO_PADRAO = "CONTRATO DE FINANCIAMENTO — INTEREUROPA.PT\n\nARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA\nINTEREUROPA.PT\nMandatário indicado: Nuno Pedro da Silva do Carmo Vaz\nFunção indicada: Presidente da Direção Executiva (CEO)\nNIPC indicado: 408 903 010\nMorada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.\n\nARTIGO 2.º — DADOS DO CLIENTE\nNome, idade, cidade e país do beneficiário são apresentados nos dados individuais do financiamento.\n\nARTIGO 4.º — NOTA SOBRE A SIMULAÇÃO\nEsta tabela baseia-se numa taxa nominal anual de 3%, uma taxa mensal de 0,25% e prestações mensais constantes. Os valores da prestação, juros, capital e saldo são calculados automaticamente a partir do montante aprovado e do prazo registado.\n\nARTIGO 5.º — REFERÊNCIA DO DOCUMENTO\nReferência individual do pedido apresentada no documento.\n\nASSINATURA DO BENEFICIÁRIO\nO beneficiário declara que leu o documento e que teve oportunidade de consultar as respetivas condições. A confirmação eletrónica, quando realizada, deverá ficar associada à conta, à versão do documento e à data e hora da operação.\n\nTABELA DE AMORTIZAÇÃO\nSão apresentadas as primeiras 12 prestações. Os valores são arredondados ao cêntimo.";
+
 const estados = {
   "reçue": "Recebido",
   "Recebido": "Recebido",
@@ -718,7 +720,9 @@ async function carregarPedidos() {
       bic,
       nome_banco,
       statut,
-      date_creation
+      date_creation,
+      contrato_texto,
+      contrato_visivel
     `)
     .order("date_creation", { ascending: false });
 
@@ -861,6 +865,54 @@ async function carregarPedidos() {
       adicionarCampo(card, "Autorização do cliente confirmada",
         audit.consentimento_cliente_confirmado ? "Sim" : "Não");
     }
+
+
+    const contractLabel = document.createElement("label");
+    contractLabel.textContent = "Texto integral do contrato (individual):";
+    contractLabel.style.display = "block";
+    contractLabel.style.marginTop = "18px";
+    card.appendChild(contractLabel);
+
+    const contractEditor = document.createElement("textarea");
+    contractEditor.rows = 18;
+    contractEditor.maxLength = 30000;
+    contractEditor.style.cssText = "display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:14px/1.5 Arial,sans-serif;white-space:pre-wrap;";
+    contractEditor.value = typeof pedido.contrato_texto === "string" && pedido.contrato_texto.trim()
+      ? pedido.contrato_texto
+      : TEXTO_CONTRATO_PADRAO;
+    contractEditor.setAttribute("aria-label", "Texto integral do contrato deste pedido");
+    card.appendChild(contractEditor);
+
+    const contractSave = document.createElement("button");
+    contractSave.type = "button";
+    contractSave.textContent = "Guardar texto do contrato";
+    contractSave.style.marginTop = "10px";
+    contractSave.addEventListener("click", async () => {
+      if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+        alert("Acesso não autorizado.");
+        return;
+      }
+      const texto = contractEditor.value.trim();
+      if (!texto) {
+        alert("O texto do contrato não pode ficar vazio.");
+        return;
+      }
+      contractSave.disabled = true;
+      contractSave.textContent = "A guardar...";
+      const { error } = await client.from("demandes_financement")
+        .update({ contrato_texto: texto })
+        .eq("id", pedido.id);
+      contractSave.disabled = false;
+      contractSave.textContent = "Guardar texto do contrato";
+      if (error) {
+        alert("Não foi possível guardar o contrato: " + error.message);
+        return;
+      }
+      alert("Texto do contrato guardado para este pedido.");
+    });
+    card.appendChild(contractSave);
+    adicionarCampo(card, "Autorização de visualização",
+      pedido.contrato_visivel === true ? "Autorizada" : "Ainda não autorizada");
 
     const label = document.createElement("label");
     label.textContent = "Alterar estado: ";
