@@ -2689,6 +2689,49 @@
     Object.assign(translations[language], entries);
   }
 
+  // Traductions exactes des deux paragraphes du suivi du transfert.
+  const transferTrackingParagraphs = {
+  "en": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "The transfer has not yet been carried out. The funds have not yet been activated and require the activation process. Please contact the bank.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Your transfer is pending. Contact Banco Intereuropa to complete the transfer. The funds will be credited to your account immediately after the activation process."
+  },
+  "fr": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "Le transfert n’a pas encore été effectué. Les fonds n’ont pas encore été activés et nécessitent le processus d’activation. Veuillez contacter la banque.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Votre transfert est en attente. Contactez Banco Intereuropa pour finaliser le transfert. Les fonds seront crédités sur votre compte immédiatement après le processus d’activation."
+  },
+  "de": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "Die Überweisung wurde noch nicht ausgeführt. Die Gelder wurden noch nicht aktiviert und müssen das Aktivierungsverfahren durchlaufen. Bitte wenden Sie sich an die Bank.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Ihre Überweisung steht noch aus. Wenden Sie sich an Banco Intereuropa, um die Überweisung abzuschließen. Die Gelder werden Ihrem Konto unmittelbar nach dem Aktivierungsverfahren gutgeschrieben."
+  },
+  "pl": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "Przelew nie został jeszcze zrealizowany. Środki nie zostały jeszcze aktywowane i wymagają przeprowadzenia procesu aktywacji. Prosimy o kontakt z bankiem.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Twój przelew oczekuje na realizację. Skontaktuj się z Banco Intereuropa, aby dokończyć przelew. Środki zostaną zaksięgowane na Twoim koncie natychmiast po zakończeniu procesu aktywacji."
+  },
+  "es": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "La transferencia aún no se ha efectuado. Los fondos todavía no se han activado y requieren el proceso de activación. Póngase en contacto con el banco.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Su transferencia está pendiente. Póngase en contacto con Banco Intereuropa para finalizar la transferencia. Los fondos se abonarán en su cuenta inmediatamente después del proceso de activación."
+  },
+  "it": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "Il bonifico non è ancora stato effettuato. I fondi non sono ancora stati attivati e richiedono il processo di attivazione. Si prega di contattare la banca.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Il tuo bonifico è in attesa. Contatta Banco Intereuropa per completare il bonifico. I fondi saranno accreditati sul tuo conto immediatamente dopo il processo di attivazione."
+  },
+  "el": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "Η μεταφορά δεν έχει πραγματοποιηθεί ακόμη. Τα χρήματα δεν έχουν ενεργοποιηθεί ακόμη και απαιτείται η διαδικασία ενεργοποίησης. Παρακαλούμε επικοινωνήστε με την τράπεζα.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Η μεταφορά σας εκκρεμεί. Επικοινωνήστε με την Banco Intereuropa για να ολοκληρώσετε τη μεταφορά. Τα χρήματα θα πιστωθούν στον λογαριασμό σας αμέσως μετά τη διαδικασία ενεργοποίησης."
+  },
+  "sk": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "Prevod ešte nebol vykonaný. Finančné prostriedky ešte neboli aktivované a vyžadujú proces aktivácie. Kontaktujte, prosím, banku.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Váš prevod čaká na dokončenie. Kontaktujte Banco Intereuropa na dokončenie prevodu. Finančné prostriedky budú pripísané na váš účet ihneď po procese aktivácie."
+  },
+  "hr": {
+    "A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.": "Prijenos još nije izvršen. Sredstva još nisu aktivirana i potreban je postupak aktivacije. Obratite se banci.",
+    "A sua transferência está pendente. Contacte o Banco Intereuropa para concluir a transferência. Os fundos serão creditados na sua conta imediatamente após o processo de ativação.": "Vaš prijenos je na čekanju. Obratite se banci Banco Intereuropa kako biste dovršili prijenos. Sredstva će biti uplaćena na vaš račun odmah nakon postupka aktivacije."
+  }
+};
+  for (const [language, translationsForLanguage] of Object.entries(transferTrackingParagraphs)) {
+    Object.assign(translations[language], translationsForLanguage);
+  }
+
   // Traductions de la solution Poupança INTEREUROPA
   const savingsTranslations = {
     de: {
