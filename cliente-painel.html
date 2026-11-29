@@ -799,7 +799,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       </div>
       <h2 id="transferConfirmTitle">Confirme a operação</h2>
       <p class="transfer-confirm-amount" id="confirmTransferAmount">—</p>
-      <div class="transfer-confirm-row"><span>IBAN à ordem</span><strong id="confirmOwnIban">—</strong></div>
+      <div class="transfer-confirm-row"><span>Identificador atribuído à conta</span><strong id="confirmOwnIban">—</strong></div>
       <div class="transfer-confirm-row"><span>Nome do beneficiário</span><strong id="confirmRecipientName">—</strong></div>
       <div class="transfer-confirm-row"><span>Conta IE ou IBAN</span><strong id="confirmRecipientIban">—</strong></div>
       <div class="transfer-confirm-row"><span>Nome do 1º titular da conta</span><strong id="confirmAccountHolder">—</strong></div>
@@ -1278,12 +1278,16 @@ function formatIbanDisplay(value) {
 function abrirConfirmacaoTransferencia() {
   if (!transferDraft) return;
   document.getElementById("confirmTransferAmount").textContent = formatarEuro(transferDraft.amount);
-  // The dashboard's internal demo identifier is not represented as a bank IBAN.
-  const personalIban = currentUser?.user_metadata?.iban || currentUser?.user_metadata?.IBAN || "";
-  document.getElementById("confirmOwnIban").textContent = personalIban ? formatIbanDisplay(personalIban) : "—";
+  // Identifiant interne du compte, chargé depuis client_demo_identifiers.
+  document.getElementById("confirmOwnIban").textContent =
+    clientDemoIdentifier ? formatIbanDisplay(clientDemoIdentifier) : "—";
+  // Nom du bénéficiaire : valeur saisie dans le formulaire de virement.
   document.getElementById("confirmRecipientName").textContent = transferDraft.name;
   document.getElementById("confirmRecipientIban").textContent = formatIbanDisplay(transferDraft.iban);
-  document.getElementById("confirmAccountHolder").textContent = transferDraft.accountHolder || "—";
+  // Titulaire n° 1 : nom complet enregistré dans le profil Supabase à l'inscription.
+  const accountOwnerName = currentUser?.user_metadata?.full_name ||
+    currentUser?.user_metadata?.name || approvedRequest?.nome_completo || "";
+  document.getElementById("confirmAccountHolder").textContent = accountOwnerName || "—";
   document.getElementById("confirmTransferType").textContent = transferDraft.type;
   document.getElementById("confirmTransferDate").textContent = new Date().toLocaleDateString("pt-PT");
   document.getElementById("confirmImmediateTransfer").textContent = transferDraft.immediate ? "Sim" : "Não";
@@ -1337,7 +1341,8 @@ async function enviarPedidoTransferencia(event) {
   const bic = form.elements.bic_beneficiaire.value.trim().toUpperCase();
   const type = form.elements.tipo_transferencia.value;
   const immediate = form.elements.virement_instantane_demande.checked;
-  const accountHolder = form.elements.nome_titular?.value?.trim() || "";
+  const accountHolder = currentUser?.user_metadata?.full_name ||
+    currentUser?.user_metadata?.name || approvedRequest?.nome_completo || "";
 
   if (!approvedRequest || !(Number(approvedRequest.montant_approuve) > 0) ||
       !Number.isFinite(amount) || amount <= 0 || amount > Number(approvedRequest.montant_approuve)) {
