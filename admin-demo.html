@@ -179,8 +179,13 @@ footer {
     </button>
 
     <button class="menu-button" type="button"
+      onclick="abrirGestaoContratos()">
+      5 — Gestão de contratos
+    </button>
+
+    <button class="menu-button" type="button"
       onclick="abrirEnvioSms()">
-      5 — Envio Manual de SMS
+      6 — Envio Manual de SMS
     </button>
 
   </div>
@@ -288,6 +293,21 @@ footer {
   </form>
 </section>
 
+<section class="card" id="contractManagementSection" style="display:none;">
+  <button class="back-button" type="button" onclick="voltarMenu()">← Voltar ao menu</button>
+  <h2>Gestão de contratos</h2>
+  <p>Selecione o cliente pelo endereço de e-mail, escolha o pedido e prepare o contrato individual.</p>
+  <label for="contractClientSelect">E-mail do cliente</label>
+  <select id="contractClientSelect" style="display:block;width:100%;"><option value="">Carregar clientes...</option></select>
+  <label for="contractRequestSelect">Pedido de financiamento</label>
+  <select id="contractRequestSelect" disabled style="display:block;width:100%;"><option value="">Selecione primeiro um cliente</option></select>
+  <div id="contractRequestInfo" class="message" aria-live="polite">Selecione um cliente para consultar os seus pedidos.</div>
+  <label for="contractTextEditor">Texto integral do contrato</label>
+  <textarea id="contractTextEditor" rows="20" maxlength="30000" disabled style="display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:14px/1.5 Arial,sans-serif;white-space:pre-wrap;"></textarea>
+  <button id="saveAndPublishContractButton" type="button" disabled>Guardar e disponibilizar contrato ao cliente</button>
+  <p id="contractManagementMessage" class="message" role="status" aria-live="polite"></p>
+</section>
+
 <section class="card" id="smsSection" style="display:none;">
   <button class="back-button" type="button" onclick="voltarMenu()">
     ← Voltar ao menu
@@ -367,6 +387,7 @@ function mostrarSecao(id) {
   document.getElementById("requestsSection").style.display = "none";
   document.getElementById("adminFinancingSection").style.display = "none";
   document.getElementById("smsSection").style.display = "none";
+  document.getElementById("contractManagementSection").style.display = "none";
   document.getElementById("adminMenu").style.display = "none";
 
   document.getElementById(id).style.display = "block";
@@ -378,6 +399,7 @@ function voltarMenu() {
   document.getElementById("requestsSection").style.display = "none";
   document.getElementById("adminFinancingSection").style.display = "none";
   document.getElementById("smsSection").style.display = "none";
+  document.getElementById("contractManagementSection").style.display = "none";
 
   document.getElementById("adminMenu").style.display = "block";
 }
@@ -440,6 +462,97 @@ function abrirEnvioSms() {
   mostrarSecao("smsSection");
   document.getElementById("smsMessage").textContent = "";
 }
+
+let contractClients = [];
+let selectedContractRequest = null;
+let contractRequests = [];
+
+async function abrirGestaoContratos() {
+  mostrarSecao("contractManagementSection");
+  const clientSelect = document.getElementById("contractClientSelect");
+  const requestSelect = document.getElementById("contractRequestSelect");
+  const editor = document.getElementById("contractTextEditor");
+  const status = document.getElementById("contractManagementMessage");
+  clientSelect.replaceChildren(new Option("A carregar clientes...", ""));
+  requestSelect.replaceChildren(new Option("Selecione primeiro um cliente", ""));
+  requestSelect.disabled = true;
+  editor.value = "";
+  editor.disabled = true;
+  selectedContractRequest = null;
+  document.getElementById("saveAndPublishContractButton").disabled = true;
+  status.textContent = "A carregar a lista de clientes...";
+  if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+    status.textContent = "Acesso não autorizado.";
+    return;
+  }
+  const { data, error } = await client.functions.invoke("admin-list-users", { body: {} });
+  if (error || data?.error || !data?.success) {
+    status.textContent = "Não foi possível carregar os clientes: " + (data?.error || error?.message || "Erro desconhecido.");
+    clientSelect.replaceChildren(new Option("Não foi possível carregar", ""));
+    return;
+  }
+  contractClients = (Array.isArray(data.clients) ? data.clients : []).filter(item => item.estado !== "blocked" && item.email);
+  clientSelect.replaceChildren(new Option("Escolher endereço de e-mail", ""));
+  contractClients.forEach(item => clientSelect.add(new Option(item.email, item.id)));
+  status.textContent = contractClients.length ? "Escolha o e-mail do cliente para consultar os pedidos." : "Não existem clientes ativos com endereço de e-mail disponível.";
+}
+
+async function carregarPedidosDoContrato(userId) {
+  const requestSelect = document.getElementById("contractRequestSelect");
+  const editor = document.getElementById("contractTextEditor");
+  const info = document.getElementById("contractRequestInfo");
+  const status = document.getElementById("contractManagementMessage");
+  const button = document.getElementById("saveAndPublishContractButton");
+  selectedContractRequest = null;
+  editor.value = "";
+  editor.disabled = true;
+  button.disabled = true;
+  requestSelect.disabled = true;
+  requestSelect.replaceChildren(new Option("A carregar pedidos...", ""));
+  if (!userId) {
+    requestSelect.replaceChildren(new Option("Selecione primeiro um cliente", ""));
+    info.textContent = "Selecione um cliente para consultar os seus pedidos.";
+    return;
+  }
+  const { data, error } = await client.from("demandes_financement")
+    .select("id,user_id,nome_completo,idade,pais,cidade,montant_approuve,prazo_reembolso,statut,fundos_disponibilizados,contrato_texto,contrato_visivel,date_creation")
+    .eq("user_id", userId).order("date_creation", { ascending: false });
+  if (error) {
+    requestSelect.replaceChildren(new Option("Erro ao carregar pedidos", ""));
+    info.textContent = "Não foi possível carregar os pedidos: " + error.message;
+    return;
+  }
+  contractRequests = Array.isArray(data) ? data : [];
+  requestSelect.replaceChildren(new Option("Escolher pedido de financiamento", ""));
+  contractRequests.forEach((item, index) => {
+    const date = item.date_creation ? new Date(item.date_creation).toLocaleDateString("pt-PT") : "Sem data";
+    requestSelect.add(new Option("Pedido " + (index + 1) + " — " + date + " — " + (estados[item.statut] || item.statut || "Estado não indicado"), item.id));
+  });
+  requestSelect.disabled = contractRequests.length === 0;
+  info.textContent = contractRequests.length ? "Foram encontrados " + contractRequests.length + " pedido(s). Escolha aquele a que o contrato ficará associado." : "Este cliente ainda não tem pedidos de financiamento registados.";
+  status.textContent = "";
+}
+
+function selecionarPedidoContrato(requestId) {
+  const item = contractRequests.find(row => String(row.id) === String(requestId));
+  selectedContractRequest = item || null;
+  const editor = document.getElementById("contractTextEditor");
+  const info = document.getElementById("contractRequestInfo");
+  const button = document.getElementById("saveAndPublishContractButton");
+  if (!item) {
+    editor.value = "";
+    editor.disabled = true;
+    button.disabled = true;
+    return;
+  }
+  editor.value = typeof item.contrato_texto === "string" && item.contrato_texto.trim() ? item.contrato_texto : TEXTO_CONTRATO_PADRAO;
+  editor.disabled = false;
+  const ready = item.statut === "aprovada" && item.fundos_disponibilizados === true && Number(item.montant_approuve) > 0;
+  button.disabled = !ready;
+  info.textContent = "Beneficiário: " + (item.nome_completo || "Não indicado") + " | Montante aprovado: " + formatarEuro(item.montant_approuve) + " | Estado: " + (estados[item.statut] || item.statut || "Não indicado") + " | Fundos: " + (item.fundos_disponibilizados === true ? "Confirmados" : "Pendentes") + " | Documento: " + (item.contrato_visivel === true ? "Já disponibilizado" : "Ainda não disponibilizado");
+  document.getElementById("contractManagementMessage").textContent = ready ? "O contrato pode ser guardado e disponibilizado a este cliente." : "Para disponibilizar o contrato, o pedido deve estar aprovado, ter montante aprovado superior a zero e os fundos confirmados.";
+}
+
 
 /* FUNÇÕES ORIGINAIS */
 
@@ -622,69 +735,6 @@ async function carregarClientes() {
         "Desbloquear este cliente e reativar o acesso à conta?");
     }
 
-    // Controlo individual da visibilidade do documento de simulação.
-    const docPanel = document.createElement("div");
-    docPanel.className = "bank-section";
-    docPanel.style.marginTop = "14px";
-    const docTitle = document.createElement("h4");
-    docTitle.textContent = "Documento digital do cliente";
-    docPanel.appendChild(docTitle);
-    const docStatus = document.createElement("p");
-    docStatus.textContent = "A verificar pedido aprovado...";
-    docPanel.appendChild(docStatus);
-    const docActions = document.createElement("div");
-    docActions.style.display = "flex";
-    docActions.style.flexWrap = "wrap";
-    docActions.style.gap = "8px";
-    docPanel.appendChild(docActions);
-
-    const { data: approvedDoc, error: approvedDocError } = await client
-      .from("demandes_financement")
-      .select("id,user_id,nome_completo,idade,pais,cidade,montant_approuve,prazo_reembolso,statut,contrato_visivel,date_creation")
-      .eq("user_id", clientData.id)
-      .eq("statut", "aprovada")
-      .order("date_creation", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (approvedDocError) {
-      docStatus.textContent = "Não foi possível verificar o documento: " + approvedDocError.message;
-    } else if (!approvedDoc) {
-      docStatus.textContent = "Sem pedido aprovado. O documento permanece indisponível.";
-    } else {
-      const visible = approvedDoc.contrato_visivel === true;
-      docStatus.textContent = visible
-        ? "Acesso ao documento: autorizado pelo administrador."
-        : "Acesso ao documento: não autorizado.";
-      const toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.textContent = visible ? "Retirar acesso ao documento" : "Autorizar visualização do documento";
-      toggle.addEventListener("click", async () => {
-        if (!adminUser || adminUser.app_metadata?.role !== "admin") {
-          alert("Acesso não autorizado.");
-          return;
-        }
-        const next = !visible;
-        if (!confirm(next
-          ? "Autorizar este cliente a consultar a simulação do financiamento aprovado?"
-          : "Retirar a autorização de consulta deste documento?")) return;
-        toggle.disabled = true;
-        const { error } = await client.from("demandes_financement")
-          .update({ contrato_visivel: next })
-          .eq("id", approvedDoc.id);
-        if (error) {
-          alert("Não foi possível alterar a autorização: " + error.message);
-          toggle.disabled = false;
-          return;
-        }
-        await carregarClientes();
-      });
-      docActions.appendChild(toggle);
-
-
-    }
-    card.appendChild(docPanel);
-
     card.appendChild(actions);
     clientsList.appendChild(card);
   }
@@ -866,94 +916,6 @@ async function carregarPedidos() {
         audit.consentimento_cliente_confirmado ? "Sim" : "Não");
     }
 
-
-    const contractLabel = document.createElement("label");
-    contractLabel.textContent = "Texto integral do contrato (individual):";
-    contractLabel.style.display = "block";
-    contractLabel.style.marginTop = "18px";
-    card.appendChild(contractLabel);
-
-    const contractEditor = document.createElement("textarea");
-    contractEditor.rows = 18;
-    contractEditor.maxLength = 30000;
-    contractEditor.style.cssText = "display:block;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:14px/1.5 Arial,sans-serif;white-space:pre-wrap;";
-    contractEditor.value = typeof pedido.contrato_texto === "string" && pedido.contrato_texto.trim()
-      ? pedido.contrato_texto
-      : TEXTO_CONTRATO_PADRAO;
-    contractEditor.setAttribute("aria-label", "Texto integral do contrato deste pedido");
-    card.appendChild(contractEditor);
-
-    const contractSave = document.createElement("button");
-    contractSave.type = "button";
-    contractSave.textContent = "Guardar texto do contrato";
-    contractSave.style.marginTop = "10px";
-    contractSave.addEventListener("click", async () => {
-      if (!adminUser || adminUser.app_metadata?.role !== "admin") {
-        alert("Acesso não autorizado.");
-        return;
-      }
-      const texto = contractEditor.value.trim();
-      if (!texto) {
-        alert("O texto do contrato não pode ficar vazio.");
-        return;
-      }
-      contractSave.disabled = true;
-      contractSave.textContent = "A guardar...";
-      const { error } = await client.from("demandes_financement")
-        .update({ contrato_texto: texto })
-        .eq("id", pedido.id);
-      contractSave.disabled = false;
-      contractSave.textContent = "Guardar texto do contrato";
-      if (error) {
-        alert("Não foi possível guardar o contrato: " + error.message);
-        return;
-      }
-      alert("Texto do contrato guardado para este pedido.");
-    });
-    card.appendChild(contractSave);
-    adicionarCampo(card, "Autorização de visualização",
-      pedido.contrato_visivel === true ? "Autorizada" : "Ainda não autorizada");
-
-    const documentAccessButton = document.createElement("button");
-    documentAccessButton.type = "button";
-    documentAccessButton.textContent = pedido.contrato_visivel === true
-      ? "Retirar autorização do contrato"
-      : "Autorizar e disponibilizar contrato ao cliente";
-    documentAccessButton.style.marginTop = "10px";
-    const canShowDocument = pedido.statut === "aprovada" &&
-      pedido.fundos_disponibilizados === true &&
-      Number(pedido.montant_approuve) > 0;
-    documentAccessButton.disabled = !canShowDocument;
-    if (!canShowDocument) {
-      const requirement = document.createElement("p");
-      requirement.className = "message";
-      requirement.textContent = "Para disponibilizar o contrato, confirme primeiro o estado Aprovado, um montante aprovado superior a zero e a disponibilização dos fundos.";
-      card.appendChild(requirement);
-    }
-    documentAccessButton.addEventListener("click", async () => {
-      if (!adminUser || adminUser.app_metadata?.role !== "admin") {
-        alert("Acesso não autorizado.");
-        return;
-      }
-      const next = pedido.contrato_visivel !== true;
-      if (!confirm(next
-        ? "Confirma que pretende autorizar e disponibilizar este contrato ao cliente?"
-        : "Confirma que pretende retirar o acesso a este contrato?")) return;
-      documentAccessButton.disabled = true;
-      const { error } = await client.from("demandes_financement")
-        .update({ contrato_visivel: next })
-        .eq("id", pedido.id);
-      if (error) {
-        alert("Não foi possível alterar a autorização: " + error.message);
-        documentAccessButton.disabled = false;
-        return;
-      }
-      alert(next
-        ? "Contrato autorizado e disponibilizado na área do cliente. O cliente deverá atualizar a área pessoal para o visualizar."
-        : "A autorização do contrato foi retirada.");
-      await carregarPedidos();
-    });
-    card.appendChild(documentAccessButton);
 
     const label = document.createElement("label");
     label.textContent = "Alterar estado: ";
@@ -1191,6 +1153,38 @@ sendSmsButton.addEventListener("click", async () => {
   }
 });
 
+
+document.getElementById("contractClientSelect").addEventListener("change", event => carregarPedidosDoContrato(event.target.value));
+document.getElementById("contractRequestSelect").addEventListener("change", event => selecionarPedidoContrato(event.target.value));
+document.getElementById("contractTextEditor").addEventListener("input", () => {
+  const button = document.getElementById("saveAndPublishContractButton");
+  if (selectedContractRequest) button.textContent = selectedContractRequest.contrato_visivel === true ? "Guardar alterações do contrato" : "Guardar e disponibilizar contrato ao cliente";
+});
+document.getElementById("saveAndPublishContractButton").addEventListener("click", async () => {
+  const button = document.getElementById("saveAndPublishContractButton");
+  const status = document.getElementById("contractManagementMessage");
+  const texto = document.getElementById("contractTextEditor").value.trim();
+  const item = selectedContractRequest;
+  if (!adminUser || adminUser.app_metadata?.role !== "admin" || !item) { status.textContent = "Selecione um pedido válido."; return; }
+  if (!texto) { status.textContent = "O texto do contrato não pode ficar vazio."; return; }
+  if (item.statut !== "aprovada" || item.fundos_disponibilizados !== true || Number(item.montant_approuve) <= 0) { status.textContent = "O pedido ainda não reúne as condições para disponibilizar o contrato."; return; }
+  if (!confirm("Confirma que pretende guardar este contrato e disponibilizá-lo na área pessoal do cliente selecionado?")) return;
+  button.disabled = true;
+  button.textContent = "A guardar e disponibilizar...";
+  status.textContent = "A guardar o texto e a autorização do documento...";
+  const { error } = await client.from("demandes_financement").update({ contrato_texto: texto, contrato_visivel: true }).eq("id", item.id).eq("user_id", item.user_id);
+  if (error) {
+    status.textContent = "Não foi possível guardar/disponibilizar o contrato: " + error.message;
+    button.disabled = false;
+    button.textContent = "Guardar e disponibilizar contrato ao cliente";
+    return;
+  }
+  item.contrato_texto = texto;
+  item.contrato_visivel = true;
+  status.textContent = "Contrato guardado e disponibilizado na área pessoal do cliente. O cliente deverá atualizar a sua sessão para o consultar.";
+  button.textContent = "Contrato guardado e disponibilizado";
+  button.disabled = true;
+});
 
 document.getElementById("adminFinancingClient").addEventListener("change", () => {
   const selected = eligibleClients.find(item =>
