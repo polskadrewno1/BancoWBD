@@ -573,7 +573,6 @@ body.approved-view .approved-nav a.active{border-top:3px solid #075dd2}
 .demo-language-native-select{position:absolute;left:8px;top:14px;width:1px;height:1px;opacity:0;pointer-events:none}
 .demo-menu-account-actions #logoutButton{width:100%;min-height:46px;margin:0;background:#123f83;color:#fff}
 
-/* Confirmation de transfert — interface simple */
 .confirmation-cancel-button{margin:0;padding:8px 4px;background:transparent;color:#064b9b;font-size:16px;font-weight:700;border:0}
 body.transfer-confirmation-open header .approved-header-actions{display:none!important}
 body.transfer-confirmation-open header{display:flex;align-items:center;justify-content:space-between}
@@ -592,10 +591,6 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
 .transfer-confirm-row{padding:14px 4px;border-bottom:1px solid #e4e8ef;display:flex;flex-direction:column;gap:5px}
 .transfer-confirm-row span{color:#39445a;font-size:16px}
 .transfer-confirm-row strong{color:#111b45;font-size:18px;overflow-wrap:anywhere}
-.transfer-confirm-row small{font-size:11px;line-height:1.4}
-
-
-
 .transfer-edit-button,.transfer-confirm-button{display:block;width:min(100%,420px);min-height:54px;margin:14px auto 0;padding:14px 18px;border-radius:12px;font-size:17px}
 .transfer-edit-button{background:#fff;color:#164ed5;border:2px solid #164ed5}
 .transfer-confirm-button{background:#123fce;color:#fff}
@@ -771,7 +766,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
         <label for="transferAmount">Montant</label>
         <input id="transferAmount" name="montant" type="number" min="0.01" step="0.01" inputmode="decimal" required
           style="display:block;width:100%;padding:12px;margin:7px 0 15px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;">
-        <label for="transferType">Tipo de transferência</label>
+        <label for="transferType">Tipo de operação</label>
         <select id="transferType" name="tipo_transferencia" required
           style="display:block;width:100%;padding:12px;margin:7px 0 15px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:#fff;">
           <option value="" selected disabled>Escolha o tipo de operação pretendido</option>
@@ -804,31 +799,13 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       </div>
       <h2 id="transferConfirmTitle">Confirme a operação</h2>
       <p class="transfer-confirm-amount" id="confirmTransferAmount">—</p>
-      <div class="transfer-confirm-row">
-        <span>IBAN à ordem</span>
-        <strong id="confirmOwnIban">A carregar...</strong>
-      </div>
-      <div class="transfer-confirm-row">
-        <span>Nome do beneficiário</span>
-        <strong id="confirmRecipientName">—</strong>
-      </div>
-      <div class="transfer-confirm-row">
-        <span>Conta IE ou IBAN</span>
-        <strong id="confirmRecipientIban">—</strong>
-      </div>
-      <div class="transfer-confirm-row">
-        <span>Tipo de transferência</span>
-        <strong id="confirmTransferType">—</strong>
-      </div>
-      <div class="transfer-confirm-row">
-        <span>Data de transferência</span>
-        <strong id="confirmTransferDate">—</strong>
-      </div>
-      <div class="transfer-confirm-row">
-        <span>Transferência imediata</span>
-        <strong id="confirmImmediateTransfer">Não</strong>
-      </div>
-      <button id="editTransferButton" type="button" class="transfer-edit-button">Alterar dados</button>
+      <div class="transfer-confirm-row"><span>IBAN à ordem</span><strong id="confirmOwnIban">—</strong></div>
+      <div class="transfer-confirm-row"><span>Nome do beneficiário</span><strong id="confirmRecipientName">—</strong></div>
+      <div class="transfer-confirm-row"><span>Conta IE ou IBAN</span><strong id="confirmRecipientIban">—</strong></div>
+      <div class="transfer-confirm-row"><span>Nome do 1º titular da conta</span><strong id="confirmAccountHolder">—</strong></div>
+      <div class="transfer-confirm-row"><span>Tipo de transferência</span><strong id="confirmTransferType">—</strong></div>
+      <div class="transfer-confirm-row"><span>Data de transferência</span><strong id="confirmTransferDate">—</strong></div>
+      <div class="transfer-confirm-row"><span>Transferência imediata</span><strong id="confirmImmediateTransfer">Não</strong></div>
       <button id="confirmTransferButton" type="button" class="transfer-confirm-button">Confirmar e ativar</button>
     </section>
 
@@ -998,3 +975,574 @@ function formatarEuro(value) {
 
   return Number(value).toLocaleString("pt-PT", {
     style: "currency",
+    currency: "EUR"
+  });
+}
+
+function mostrarPainel(nome) {
+
+  const panels = [withdrawPanel, informationPanel, historyPanel, helpPanel];
+  panels.forEach(panel => {
+    panel.classList.add("hidden");
+    panel.classList.remove("panel-active");
+  });
+
+  const activePanel = nome === "history" ? historyPanel :
+    nome === "withdraw" ? withdrawPanel :
+    nome === "information" ? informationPanel :
+    nome === "help" ? helpPanel : null;
+
+  if (!activePanel) return;
+
+  approvedDashboard.classList.add("panel-mode");
+  activePanel.classList.remove("hidden");
+  activePanel.classList.add("panel-active");
+
+  if (nome === "withdraw") {
+    const approvedAmountElement = document.getElementById("transferApprovedAmount");
+    const identifierElement = document.getElementById("transferDemoIdentifier");
+    
+if (approvedAmountElement) approvedAmountElement.textContent = approvedRequest
+? formatarEuro(approvedRequest.montant_approuve)
+       :"0,00 €";
+    if (identifierElement) identifierElement.textContent = clientDemoIdentifier || "Identifiant indisponible";
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function voltarInicio() {
+
+  approvedDashboard.classList.remove("panel-mode");
+
+  [withdrawPanel, informationPanel, historyPanel, helpPanel].forEach(panel => {
+    panel.classList.add("hidden");
+    panel.classList.remove("panel-active");
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function aplicarMontanteComCentimosReduzidos(elemento, valor) {
+  if (!elemento) return;
+  const partes = String(valor).match(/^(.*[,\.])(\d{2})(\s*€?)$/);
+  elemento.replaceChildren();
+  if (!partes) {
+    elemento.textContent = valor;
+    return;
+  }
+  elemento.append(document.createTextNode(partes[1].slice(0, -1)));
+  const centimos = document.createElement("span");
+  centimos.className = "balance-cents";
+  centimos.textContent = "," + partes[2] + partes[3];
+  elemento.append(centimos);
+}
+
+function mostrarAccueilClient(pedido, nomClient) {
+  approvedRequest = pedido && pedido.statut === "aprovada" &&
+    Number(pedido.montant_approuve) > 0 ? pedido : null;
+
+  document.body.classList.add("approved-view");
+  normalDashboard.classList.add("hidden");
+  approvedDashboard.classList.remove("hidden");
+
+  document.getElementById("headerTitle").textContent = "INTEREUROPA.PT";
+  document.getElementById("headerSubtitle").textContent = "SOLUÇÕES FINANCEIRAS";
+
+  const montant = approvedRequest ? Number(approvedRequest.montant_approuve) : 0;
+  const montantAffiche = formatarEuro(montant);
+  aplicarMontanteComCentimosReduzidos(document.getElementById("approvedAmount"), montantAffiche);
+
+  const accountAmountNode = document.getElementById("accountAmount");
+  aplicarMontanteComCentimosReduzidos(accountAmountNode, montantAffiche);
+
+  // Os quatro últimos dígitos só são apresentados depois da aprovação do financiamento.
+  const cardSuffix = approvedRequest && clientCardLastFour
+    ? clientCardLastFour
+    : "XXXX";
+  const cardNumberElement = document.getElementById("referenceCardNumber");
+  const cardSuffixElement = document.getElementById("referenceCardSuffix");
+  if (cardNumberElement) cardNumberElement.textContent =
+    approvedRequest && clientCardLastFour
+      ? "XXXXXXXXXX" + clientCardLastFour
+      : "XXXXXXXXXXXXXX";
+  if (cardSuffixElement) cardSuffixElement.textContent = "*" + cardSuffix;
+  const greeting = document.getElementById("clientGreetingName");
+  const nom = String(nomClient || "").trim().split(" ").filter(Boolean)[0] || "";
+  if (greeting) greeting.textContent = nom;
+}
+
+function mostrarFinanciamentoAprovado(pedido) {
+  mostrarAccueilClient(pedido, pedido.nome_completo);
+
+  approvedDetails.replaceChildren();
+
+  adicionarCampo(
+    approvedDetails,
+    "Nome completo",
+    pedido.nome_completo
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Idade",
+    pedido.idade
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "País",
+    pedido.pais
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Cidade",
+    pedido.cidade
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Profissão",
+    pedido.profissao
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Rendimento mensal aproximado",
+    formatarEuro(pedido.rendimento_mensal)
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Montante solicitado",
+    formatarEuro(pedido.montant_demande)
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Montante aprovado",
+    formatarEuro(pedido.montant_approuve)
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Prazo de reembolso",
+    pedido.prazo_reembolso
+      ? pedido.prazo_reembolso + " meses"
+      : "Não indicado"
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "E-mail de contacto",
+    pedido.email_contacto
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Telefone / WhatsApp",
+    pedido.telefone
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Finalidade",
+    pedido.objet_demande
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Estado",
+    "Aprovado"
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Data do pedido",
+    pedido.date_creation
+      ? new Date(pedido.date_creation).toLocaleDateString("pt-PT")
+      : "Não indicada"
+  );
+
+  adicionarCampo(
+    approvedDetails,
+    "Disponibilidade dos fundos",
+    pedido.fundos_disponibilizados === true
+      ? "Confirmada no registo"
+      : "Pendente de confirmação"
+  );
+}
+
+async function carregarPedidos() {
+
+  if (!currentUser) return;
+
+  requestsMessage.textContent =
+    "A carregar os seus pedidos...";
+
+  requestsList.replaceChildren();
+
+  const { data, error } = await supabaseClient
+    .from("demandes_financement")
+    .select(`
+      id,
+      nome_completo,
+      idade,
+      pais,
+      cidade,
+      profissao,
+      rendimento_mensal,
+      montant_demande,
+      montant_approuve,
+      fundos_disponibilizados,
+      prazo_reembolso,
+      email_contacto,
+      telefone,
+      objet_demande,
+      statut,
+      date_creation,
+      iban,
+      bic,
+      nome_banco
+    `)
+    .eq("user_id", currentUser.id)
+    .order("date_creation", { ascending: false });
+
+  if (error) {
+    mostrarAccueilClient(null, currentUser?.user_metadata?.full_name ||
+      currentUser?.user_metadata?.name || currentUser?.email?.split("@")[0] || "");
+    requestsMessage.textContent = "";
+    console.error("Não foi possível carregar os pedidos:", error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    mostrarAccueilClient(null, currentUser?.user_metadata?.full_name ||
+      currentUser?.user_metadata?.name || currentUser?.email?.split("@")[0] || "");
+    requestsMessage.textContent = "";
+    return;
+  }
+
+  const pedidoAprovado = data.find(pedido =>
+    pedido.statut === "aprovada" &&
+    Number(pedido.montant_approuve) > 0
+  );
+
+  if (pedidoAprovado) {
+
+    mostrarFinanciamentoAprovado(pedidoAprovado);
+
+    return;
+  }
+
+  const pedidoMaisRecente = data[0];
+  mostrarAccueilClient(null, pedidoMaisRecente.nome_completo ||
+    currentUser?.user_metadata?.full_name || currentUser?.user_metadata?.name ||
+    currentUser?.email?.split("@")[0] || "");
+  requestsMessage.textContent = "";
+
+  data.forEach(pedido => {
+    const card = document.createElement("div");
+    card.className = "request";
+
+    const rawStatus = String(pedido.statut || "aguarda_admin")
+      .trim()
+      .toLocaleLowerCase("pt-PT");
+    const statusMap = {
+      "aguarda_admin": "Recebido",
+      "reçue": "Recebido",
+      "recebida": "Recebido",
+      "recebido": "Recebido",
+      "em análise": "Em análise",
+      "em analise": "Em análise",
+      "em_análise": "Em análise",
+      "em_analise": "Em análise",
+      "recusada": "Recusado",
+      "recusado": "Recusado",
+      "aprovada": "Aprovado",
+      "aprovado": "Aprovado"
+    };
+    adicionarCampo(card, "Estado", statusMap[rawStatus] || "Recebido");
+    requestsList.appendChild(card);
+  });
+}
+
+let transferDraft = null;
+
+function formatIbanDisplay(value) {
+  const clean = String(value || "").replace(/\s+/g, "").toUpperCase();
+  return clean.replace(/(.{4})/g, "$1 ").trim() || "—";
+}
+
+function abrirConfirmacaoTransferencia() {
+  if (!transferDraft) return;
+  document.getElementById("confirmTransferAmount").textContent = formatarEuro(transferDraft.amount);
+  // The dashboard's internal demo identifier is not represented as a bank IBAN.
+  const personalIban = currentUser?.user_metadata?.iban || currentUser?.user_metadata?.IBAN || "";
+  document.getElementById("confirmOwnIban").textContent = personalIban ? formatIbanDisplay(personalIban) : "—";
+  document.getElementById("confirmRecipientName").textContent = transferDraft.name;
+  document.getElementById("confirmRecipientIban").textContent = formatIbanDisplay(transferDraft.iban);
+  document.getElementById("confirmAccountHolder").textContent = transferDraft.accountHolder || "—";
+  document.getElementById("confirmTransferType").textContent = transferDraft.type;
+  document.getElementById("confirmTransferDate").textContent = new Date().toLocaleDateString("pt-PT");
+  document.getElementById("confirmImmediateTransfer").textContent = transferDraft.immediate ? "Sim" : "Não";
+  document.getElementById("transferFormView").classList.add("hidden");
+  document.getElementById("transferConfirmView").classList.remove("hidden");
+  document.getElementById("transferResultView").classList.add("hidden");
+  document.body.classList.add("transfer-confirmation-open");
+  document.getElementById("confirmationCancelButton")?.classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function cancelarConfirmacaoTransferencia() {
+  transferDraft = null;
+  document.getElementById("transferConfirmView").classList.add("hidden");
+  document.getElementById("transferFormView").classList.remove("hidden");
+  document.getElementById("transferResultView").classList.add("hidden");
+  document.body.classList.remove("transfer-confirmation-open");
+  document.getElementById("confirmationCancelButton")?.classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function confirmarAtivacaoTransferencia() {
+  if (!transferDraft) return;
+  const recipientIbanElement = document.getElementById("transferRecipientIban");
+  if (recipientIbanElement) recipientIbanElement.textContent = formatIbanDisplay(transferDraft.iban);
+  document.getElementById("transferConfirmView").classList.add("hidden");
+  document.getElementById("transferResultView").classList.remove("hidden");
+  document.body.classList.remove("transfer-confirmation-open");
+  document.getElementById("confirmationCancelButton")?.classList.add("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function enviarPedidoTransferencia(event) {
+  event.preventDefault();
+  const form = document.getElementById("transferRequestForm");
+  const message = document.getElementById("transferFormMessage");
+  const lang = (localStorage.getItem("intereuropa_language") || "pt");
+  const insufficient = {
+    pt:"Fundos insuficientes.", de:"Unzureichendes Guthaben.", pl:"Niewystarczające środki.",
+    es:"Fondos insuficientes.", it:"Fondi insufficienti.", el:"Ανεπαρκή κεφάλαια.",
+    sk:"Nedostatok finančných prostriedkov.", hr:"Nedovoljno sredstava.", fr:"Fonds insuffisants.", en:"Insufficient funds."
+  };
+  const errors = {
+    pt:"Verifique os dados introduzidos.", de:"Bitte überprüfen Sie die eingegebenen Angaben.", pl:"Sprawdź wprowadzone dane.",
+    es:"Compruebe los datos introducidos.", it:"Controlla i dati inseriti.", el:"Ελέγξτε τα στοιχεία που καταχωρίσατε.",
+    sk:"Skontrolujte zadané údaje.", hr:"Provjerite unesene podatke.", fr:"Vérifiez les informations saisies.", en:"Please check the information entered."
+  };
+  const amount = Number(String(form.elements.montant.value).trim().replace(",", "."));
+  const name = form.elements.nom_beneficiaire.value.trim();
+  const iban = form.elements.iban_beneficiaire.value.trim().toUpperCase();
+  const bic = form.elements.bic_beneficiaire.value.trim().toUpperCase();
+  const type = form.elements.tipo_transferencia.value;
+  const immediate = form.elements.virement_instantane_demande.checked;
+  const accountHolder = form.elements.nome_titular?.value?.trim() || "";
+
+  if (!approvedRequest || !(Number(approvedRequest.montant_approuve) > 0) ||
+      !Number.isFinite(amount) || amount <= 0 || amount > Number(approvedRequest.montant_approuve)) {
+    if (message) message.textContent = insufficient[lang] || insufficient.pt;
+    return;
+  }
+  if (name.length < 2 || iban.replace(/\s/g, "").length < 15 ||
+      !/^[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bic) || !type) {
+    if (message) message.textContent = errors[lang] || errors.pt;
+    return;
+  }
+
+  transferDraft = {amount,name,iban,bic,type,immediate,accountHolder};
+  if (message) message.textContent = "";
+  abrirConfirmacaoTransferencia();
+}
+
+document.getElementById("transferRequestForm")
+  .addEventListener("submit", enviarPedidoTransferencia);
+document.getElementById("confirmTransferButton")?.addEventListener("click", confirmarAtivacaoTransferencia);
+document.getElementById("confirmationCancelButton")?.addEventListener("click", cancelarConfirmacaoTransferencia);
+
+
+let demoNoticeTimeoutId = null;
+function fecharDemoPanel() {
+  if (demoNoticeTimeoutId) {
+    window.clearTimeout(demoNoticeTimeoutId);
+    demoNoticeTimeoutId = null;
+  }
+  ["demoMorePanel","demoMenuPanel","demoMessagePanel"].forEach(id => {
+    const panel = document.getElementById(id);
+    panel?.classList.add("hidden");
+    panel?.classList.remove("panel-active");
+  });
+  document.getElementById("demoNotice")?.classList.add("hidden");
+  approvedDashboard.classList.remove("panel-mode");
+}
+function abrirDemoPanel(id) {
+  fecharDemoPanel();
+  approvedDashboard.classList.add("panel-mode");
+  const panel = document.getElementById(id);
+  panel?.classList.remove("hidden");
+  panel?.classList.add("panel-active");
+}
+function mostrarDemoAviso(message) {
+  fecharDemoPanel();
+  const box = document.getElementById("demoNotice");
+  if (box) {
+    box.textContent = message;
+    box.classList.remove("hidden");
+    demoNoticeTimeoutId = window.setTimeout(() => {
+      box.classList.add("hidden");
+      approvedDashboard.classList.remove("panel-mode");
+      demoNoticeTimeoutId = null;
+    }, 5000);
+  }
+}
+function executarAcaoDemo(action) {
+  if (action === "mbway") return mostrarDemoAviso("Esta operação não está disponível, uma vez que não tem cartões associados ao MB WAY");
+  if (action === "debit") return mostrarDemoAviso(approvedRequest
+    ? "Activez votre carte pour consulter les informations de votre carte bancaire."
+    : "Commandez votre carte pour profiter de toutes les fonctionnalités de votre espace client.");
+  if (action === "insurance") return mostrarDemoAviso("Pretende contratar um seguro? Contacte a INTEREUROPA para obter mais informações.");
+  if (action === "more") { abrirDemoPanel("demoMorePanel"); return; }
+  if (action === "documents" || action === "load" || action === "configure") return;
+}
+document.addEventListener("click", event => {
+  const actionButton = event.target.closest("[data-demo-action]");
+  if (actionButton) executarAcaoDemo(actionButton.dataset.demoAction);
+});
+document.getElementById("messageIconButton")?.addEventListener("click", () => abrirDemoPanel("demoMessagePanel"));
+document.getElementById("menuIconButton")?.addEventListener("click", () => abrirDemoPanel("demoMenuPanel"));
+
+const clientLanguageSelect = document.getElementById("clientLanguageSelect");
+const openLanguagePicker = document.getElementById("openLanguagePicker");
+if (clientLanguageSelect) {
+  const savedLanguage = localStorage.getItem("intereuropa_language") || "pt";
+  clientLanguageSelect.value = savedLanguage;
+  openLanguagePicker?.addEventListener("click", () => {
+    try {
+      if (typeof clientLanguageSelect.showPicker === "function") clientLanguageSelect.showPicker();
+      else { clientLanguageSelect.focus(); clientLanguageSelect.click(); }
+    } catch (error) {
+      clientLanguageSelect.focus();
+      clientLanguageSelect.click();
+    }
+  });
+  clientLanguageSelect.addEventListener("change", () => {
+    const selectedLanguage = clientLanguageSelect.value || "pt";
+    localStorage.setItem("intereuropa_language", selectedLanguage);
+    document.cookie = "intereuropa_language=" + encodeURIComponent(selectedLanguage) + "; path=/; max-age=31536000; SameSite=Lax";
+    const nextUrl = new URL(window.location.href);
+    nextUrl.searchParams.set("lang", selectedLanguage);
+    window.location.replace(nextUrl.toString());
+  });
+}
+document.getElementById("insuranceButton")?.addEventListener("click", () => executarAcaoDemo("insurance"));
+document.getElementById("simulateCreditButton")?.addEventListener("click", () => {
+  if (approvedRequest) { mostrarDemoAviso("Já existe um financiamento aprovado nesta conta. Não é possível apresentar um novo pedido."); return; }
+  window.location.href = "inscricao.html?source=client";
+});
+
+async function iniciarPagina() {
+
+  // Atualiza o token antes de abrir o painel. Uma conta banida não deve
+  // continuar a entrar com uma sessão antiga depois de atualizar a página.
+  const { data: refreshData, error: refreshError } =
+    await supabaseClient.auth.refreshSession();
+
+  if (refreshError || !refreshData.session) {
+    await supabaseClient.auth.signOut();
+    statusElement.textContent =
+      "A sua sessão terminou ou o acesso à conta está suspenso. Inicie sessão novamente.";
+    requestsMessage.textContent = "";
+    return;
+  }
+
+  const data = refreshData;
+  const error = null;
+
+  if (error || !data.session) {
+
+    statusElement.textContent =
+      "A sua sessão terminou. Inicie sessão novamente.";
+
+    requestsMessage.textContent = "";
+
+    return;
+  }
+
+  currentUser = data.session.user;
+
+  const accountStatus = currentUser?.app_metadata?.intereuropa_status || "active";
+  if (accountStatus === "pending" || accountStatus === "blocked") {
+    await supabaseClient.auth.signOut();
+    statusElement.textContent = accountStatus === "pending"
+      ? "A sua inscrição aguarda confirmação da administração INTEREUROPA."
+      : "O acesso à sua conta está temporariamente bloqueado. Contacte a administração INTEREUROPA.";
+    requestsMessage.textContent = "";
+    return;
+  }
+
+  const { data: identifierRow, error: identifierError } = await supabaseClient
+    .from("client_demo_identifiers")
+    .select("identifier")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+  const identifierElement = document.getElementById("clientDemoIdentifier");
+  const formattedIdentifier = identifierRow?.identifier
+    ? identifierRow.identifier.replace(/(.{4})/g, "$1 ").trim()
+    : (identifierError ? "Identifiant indisponible" : "Identifiant en cours d’attribution");
+  clientDemoIdentifier = formattedIdentifier;
+  clientCardLastFour = identifierRow?.identifier
+    ? String(identifierRow.identifier).replace(/\s+/g, "").slice(-4)
+    : "";
+  if (identifierElement) identifierElement.textContent = formattedIdentifier;
+  const approvedIdentifierElement = document.getElementById("approvedDemoIdentifier");
+  if (approvedIdentifierElement) approvedIdentifierElement.textContent = formattedIdentifier;
+
+  await carregarPedidos();
+}
+
+async function terminarSessao() {
+  const botoes = document.querySelectorAll("#logoutButton");
+  botoes.forEach(botao => { botao.disabled = true; });
+  try {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) throw error;
+    window.location.href = "cliente-demo.html";
+  } catch (error) {
+    console.error("Erro ao terminar sessão:", error);
+    const status = document.getElementById("status");
+    if (status) status.textContent = "Não foi possível terminar a sessão. Tente novamente.";
+    botoes.forEach(botao => { botao.disabled = false; });
+  }
+}
+document.getElementById("logoutButton")?.addEventListener("click", terminarSessao);
+
+let startupTimeoutId;
+
+const startupTimeout = new Promise((_, reject) => {
+  startupTimeoutId = window.setTimeout(() => {
+    reject(new Error("Tempo limite excedido ao ligar ao serviço."));
+  }, 15000);
+});
+
+Promise.race([iniciarPagina(), startupTimeout])
+  .catch(error => {
+    console.error("Erro ao iniciar a área do cliente:", error);
+    if (statusElement) {
+      statusElement.textContent =
+        error && error.message === "Tempo limite excedido ao ligar ao serviço."
+          ? "A ligação está a demorar mais do que o esperado. Verifique a internet e atualize a página."
+          : "Não foi possível carregar todos os dados. Verifique a ligação e atualize a página.";
+    }
+    if (requestsMessage) requestsMessage.textContent = "";
+  })
+  .finally(() => {
+    window.clearTimeout(startupTimeoutId);
+    document.body.classList.add("page-ready");
+  });
+
+</script>
+
+
+<script src="assets/i18n.js?v=20261127q"></script>
+</body>
+</html>
