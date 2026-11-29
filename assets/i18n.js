@@ -2059,7 +2059,7 @@
       const node = walker.currentNode;
       // Um único tradutor gere também o cabeçalho, o painel principal e os painéis internos do cliente.
       if (node.parentElement &&
-          !node.parentElement.closest("script,style,select,option")) nodes.push(node);
+          !node.parentElement.closest("script,style")) nodes.push(node);
     }
     nodes.forEach(node => {
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
@@ -2101,6 +2101,12 @@
         requestsHeading.textContent = translatedHeading;
       }
     }
+    // Re-traduire les valeurs injectées par le formulaire à partir de leur texte source.
+    document.querySelectorAll("[data-i18n-source]").forEach(el => {
+      const source = el.getAttribute("data-i18n-source") || "";
+      const translated = translateText(source, dict);
+      if (el.textContent !== translated) el.textContent = translated;
+    });
     document.querySelectorAll("input,textarea,button,a,img").forEach(el => {
       ["placeholder","title","alt"].forEach(attr => {
         if (!el.hasAttribute(attr)) return;
@@ -2111,6 +2117,10 @@
       });
     });
   }
+  window.intereuropaTranslate = function (source) {
+    const lang = activeLang || getLang();
+    return translateText(String(source || ""), translations[lang] || {});
+  };
   function start() {
     applyLanguage(getLang());
     const observer = new MutationObserver(() => {
@@ -2138,6 +2148,281 @@
     Object.assign(translations[language], entries);
   }
 
+  const transferScreenTranslations = {
+  "en": {
+    "Annuler": "Cancel",
+    "Enviar por conta IE ou IBAN": "Send via IE account or IBAN",
+    "Confirme a operação": "Confirm the operation",
+    "Identificador atribuído à conta": "Identifier assigned to the account",
+    "Nome do beneficiário": "Beneficiary name",
+    "Conta IE ou IBAN": "IE account or IBAN",
+    "Nome do 1º titular da conta": "Name of the 1st account holder",
+    "Tipo de transferência": "Transfer type",
+    "Data de transferência": "Transfer date",
+    "Transferência imediata": "Instant transfer",
+    "Sim": "Yes",
+    "Não": "No",
+    "Confirmar e ativar": "Confirm and activate",
+    "IBAN à ordem": "IBAN to debit",
+    "Tipo de operação": "Operation type",
+    "Escolha o tipo de operação pretendido": "Choose the intended operation type",
+    "Reembolso": "Refund",
+    "Renda": "Rent",
+    "Ordenado": "Salary",
+    "Fornecedor": "Supplier",
+    "Prestações da Segurança Social": "Social Security benefits",
+    "Pensões Nacionais": "National pensions",
+    "Transferência": "Transfer",
+    "Reembolsos do Estado": "State refunds",
+    "Transferência Comercial Transnacional": "Cross-border commercial transfer",
+    "Transferência de Emigrante Transnacional": "Cross-border emigrant transfer",
+    "Transferência de Pensões Transnacional": "Cross-border pension transfer",
+    "Enviar o pedido": "Submit request"
+  },
+  "de": {
+    "Annuler": "Abbrechen",
+    "Enviar por conta IE ou IBAN": "Per IE-Konto oder IBAN senden",
+    "Confirme a operação": "Vorgang bestätigen",
+    "Identificador atribuído à conta": "Dem Konto zugewiesene Kennung",
+    "Nome do beneficiário": "Name des Begünstigten",
+    "Conta IE ou IBAN": "IE-Konto oder IBAN",
+    "Nome do 1º titular da conta": "Name des 1. Kontoinhabers",
+    "Tipo de transferência": "Überweisungsart",
+    "Data de transferência": "Überweisungsdatum",
+    "Transferência imediata": "Echtzeitüberweisung",
+    "Sim": "Ja",
+    "Não": "Nein",
+    "Confirmar e ativar": "Bestätigen und aktivieren",
+    "IBAN à ordem": "IBAN des Auftraggebers",
+    "Tipo de operação": "Vorgangsart",
+    "Escolha o tipo de operação pretendido": "Wählen Sie die gewünschte Vorgangsart",
+    "Reembolso": "Rückerstattung",
+    "Renda": "Miete",
+    "Ordenado": "Gehalt",
+    "Fornecedor": "Lieferant",
+    "Prestações da Segurança Social": "Sozialversicherungsleistungen",
+    "Pensões Nacionais": "Nationale Renten",
+    "Transferência": "Überweisung",
+    "Reembolsos do Estado": "Staatliche Rückerstattungen",
+    "Transferência Comercial Transnacional": "Grenzüberschreitende Geschäftsüberweisung",
+    "Transferência de Emigrante Transnacional": "Grenzüberschreitende Überweisung für Auswanderer",
+    "Transferência de Pensões Transnacional": "Grenzüberschreitende Rentenüberweisung",
+    "Enviar o pedido": "Anfrage senden"
+  },
+  "pl": {
+    "Annuler": "Anuluj",
+    "Enviar por conta IE ou IBAN": "Wyślij przez konto IE lub IBAN",
+    "Confirme a operação": "Potwierdź operację",
+    "Identificador atribuído à conta": "Identyfikator przypisany do konta",
+    "Nome do beneficiário": "Nazwa odbiorcy",
+    "Conta IE ou IBAN": "Konto IE lub IBAN",
+    "Nome do 1º titular da conta": "Imię i nazwisko pierwszego właściciela rachunku",
+    "Tipo de transferência": "Rodzaj przelewu",
+    "Data de transferência": "Data przelewu",
+    "Transferência imediata": "Przelew natychmiastowy",
+    "Sim": "Tak",
+    "Não": "Nie",
+    "Confirmar e ativar": "Potwierdź i aktywuj",
+    "IBAN à ordem": "IBAN nadawcy",
+    "Tipo de operação": "Rodzaj operacji",
+    "Escolha o tipo de operação pretendido": "Wybierz żądany rodzaj operacji",
+    "Reembolso": "Zwrot",
+    "Renda": "Czynsz",
+    "Ordenado": "Wynagrodzenie",
+    "Fornecedor": "Dostawca",
+    "Prestações da Segurança Social": "Świadczenia z ubezpieczenia społecznego",
+    "Pensões Nacionais": "Emerytury krajowe",
+    "Transferência": "Przelew",
+    "Reembolsos do Estado": "Zwroty państwowe",
+    "Transferência Comercial Transnacional": "Transgraniczny przelew handlowy",
+    "Transferência de Emigrante Transnacional": "Transgraniczny przelew emigracyjny",
+    "Transferência de Pensões Transnacional": "Transgraniczny przelew emerytalny",
+    "Enviar o pedido": "Wyślij wniosek"
+  },
+  "es": {
+    "Annuler": "Cancelar",
+    "Enviar por conta IE ou IBAN": "Enviar por cuenta IE o IBAN",
+    "Confirme a operação": "Confirme la operación",
+    "Identificador atribuído à conta": "Identificador asignado a la cuenta",
+    "Nome do beneficiário": "Nombre del beneficiario",
+    "Conta IE ou IBAN": "Cuenta IE o IBAN",
+    "Nome do 1º titular da conta": "Nombre del primer titular de la cuenta",
+    "Tipo de transferência": "Tipo de transferencia",
+    "Data de transferência": "Fecha de transferencia",
+    "Transferência imediata": "Transferencia inmediata",
+    "Sim": "Sí",
+    "Não": "No",
+    "Confirmar e ativar": "Confirmar y activar",
+    "IBAN à ordem": "IBAN de origen",
+    "Tipo de operação": "Tipo de operación",
+    "Escolha o tipo de operação pretendido": "Elija el tipo de operación deseado",
+    "Reembolso": "Reembolso",
+    "Renda": "Alquiler",
+    "Ordenado": "Salario",
+    "Fornecedor": "Proveedor",
+    "Prestações da Segurança Social": "Prestaciones de la Seguridad Social",
+    "Pensões Nacionais": "Pensiones nacionales",
+    "Transferência": "Transferencia",
+    "Reembolsos do Estado": "Reembolsos del Estado",
+    "Transferência Comercial Transnacional": "Transferencia comercial transnacional",
+    "Transferência de Emigrante Transnacional": "Transferencia transnacional de emigrante",
+    "Transferência de Pensões Transnacional": "Transferencia transnacional de pensiones",
+    "Enviar o pedido": "Enviar la solicitud"
+  },
+  "it": {
+    "Annuler": "Annulla",
+    "Enviar por conta IE ou IBAN": "Invia tramite conto IE o IBAN",
+    "Confirme a operação": "Conferma l’operazione",
+    "Identificador atribuído à conta": "Identificativo assegnato al conto",
+    "Nome do beneficiário": "Nome del beneficiario",
+    "Conta IE ou IBAN": "Conto IE o IBAN",
+    "Nome do 1º titular da conta": "Nome del 1° intestatario del conto",
+    "Tipo de transferência": "Tipo di bonifico",
+    "Data de transferência": "Data del bonifico",
+    "Transferência imediata": "Bonifico istantaneo",
+    "Sim": "Sì",
+    "Não": "No",
+    "Confirmar e ativar": "Conferma e attiva",
+    "IBAN à ordem": "IBAN ordinante",
+    "Tipo de operação": "Tipo di operazione",
+    "Escolha o tipo de operação pretendido": "Scegliere il tipo di operazione desiderato",
+    "Reembolso": "Rimborso",
+    "Renda": "Affitto",
+    "Ordenado": "Stipendio",
+    "Fornecedor": "Fornitore",
+    "Prestações da Segurança Social": "Prestazioni della previdenza sociale",
+    "Pensões Nacionais": "Pensioni nazionali",
+    "Transferência": "Bonifico",
+    "Reembolsos do Estado": "Rimborsi statali",
+    "Transferência Comercial Transnacional": "Bonifico commerciale transnazionale",
+    "Transferência de Emigrante Transnacional": "Bonifico transnazionale per emigranti",
+    "Transferência de Pensões Transnacional": "Bonifico pensionistico transnazionale",
+    "Enviar o pedido": "Invia la richiesta"
+  },
+  "el": {
+    "Annuler": "Ακύρωση",
+    "Enviar por conta IE ou IBAN": "Αποστολή μέσω λογαριασμού IE ή IBAN",
+    "Confirme a operação": "Επιβεβαιώστε τη συναλλαγή",
+    "Identificador atribuído à conta": "Αναγνωριστικό που αποδόθηκε στον λογαριασμό",
+    "Nome do beneficiário": "Όνομα δικαιούχου",
+    "Conta IE ou IBAN": "Λογαριασμός IE ή IBAN",
+    "Nome do 1º titular da conta": "Όνομα 1ου δικαιούχου λογαριασμού",
+    "Tipo de transferência": "Τύπος μεταφοράς",
+    "Data de transferência": "Ημερομηνία μεταφοράς",
+    "Transferência imediata": "Άμεση μεταφορά",
+    "Sim": "Ναι",
+    "Não": "Όχι",
+    "Confirmar e ativar": "Επιβεβαίωση και ενεργοποίηση",
+    "IBAN à ordem": "IBAN εντολέα",
+    "Tipo de operação": "Τύπος συναλλαγής",
+    "Escolha o tipo de operação pretendido": "Επιλέξτε τον επιθυμητό τύπο συναλλαγής",
+    "Reembolso": "Επιστροφή χρημάτων",
+    "Renda": "Ενοίκιο",
+    "Ordenado": "Μισθός",
+    "Fornecedor": "Προμηθευτής",
+    "Prestações da Segurança Social": "Παροχές κοινωνικής ασφάλισης",
+    "Pensões Nacionais": "Εθνικές συντάξεις",
+    "Transferência": "Μεταφορά",
+    "Reembolsos do Estado": "Κρατικές επιστροφές",
+    "Transferência Comercial Transnacional": "Διασυνοριακή εμπορική μεταφορά",
+    "Transferência de Emigrante Transnacional": "Διασυνοριακή μεταφορά μετανάστη",
+    "Transferência de Pensões Transnacional": "Διασυνοριακή μεταφορά σύνταξης",
+    "Enviar o pedido": "Αποστολή αιτήματος"
+  },
+  "sk": {
+    "Annuler": "Zrušiť",
+    "Enviar por conta IE ou IBAN": "Odoslať cez účet IE alebo IBAN",
+    "Confirme a operação": "Potvrďte operáciu",
+    "Identificador atribuído à conta": "Identifikátor priradený k účtu",
+    "Nome do beneficiário": "Meno príjemcu",
+    "Conta IE ou IBAN": "Účet IE alebo IBAN",
+    "Nome do 1º titular da conta": "Meno 1. majiteľa účtu",
+    "Tipo de transferência": "Typ prevodu",
+    "Data de transferência": "Dátum prevodu",
+    "Transferência imediata": "Okamžitý prevod",
+    "Sim": "Áno",
+    "Não": "Nie",
+    "Confirmar e ativar": "Potvrdiť a aktivovať",
+    "IBAN à ordem": "IBAN odosielateľa",
+    "Tipo de operação": "Typ operácie",
+    "Escolha o tipo de operação pretendido": "Vyberte požadovaný typ operácie",
+    "Reembolso": "Vrátenie platby",
+    "Renda": "Nájomné",
+    "Ordenado": "Mzda",
+    "Fornecedor": "Dodávateľ",
+    "Prestações da Segurança Social": "Dávky sociálneho zabezpečenia",
+    "Pensões Nacionais": "Národné dôchodky",
+    "Transferência": "Prevod",
+    "Reembolsos do Estado": "Štátne refundácie",
+    "Transferência Comercial Transnacional": "Cezhraničný obchodný prevod",
+    "Transferência de Emigrante Transnacional": "Cezhraničný prevod emigranta",
+    "Transferência de Pensões Transnacional": "Cezhraničný dôchodkový prevod",
+    "Enviar o pedido": "Odoslať žiadosť"
+  },
+  "hr": {
+    "Annuler": "Odustani",
+    "Enviar por conta IE ou IBAN": "Pošalji putem IE računa ili IBAN-a",
+    "Confirme a operação": "Potvrdite operaciju",
+    "Identificador atribuído à conta": "Identifikator dodijeljen računu",
+    "Nome do beneficiário": "Ime primatelja",
+    "Conta IE ou IBAN": "IE račun ili IBAN",
+    "Nome do 1º titular da conta": "Ime 1. vlasnika računa",
+    "Tipo de transferência": "Vrsta prijenosa",
+    "Data de transferência": "Datum prijenosa",
+    "Transferência imediata": "Instantni prijenos",
+    "Sim": "Da",
+    "Não": "Ne",
+    "Confirmar e ativar": "Potvrdi i aktiviraj",
+    "IBAN à ordem": "IBAN nalogodavca",
+    "Tipo de operação": "Vrsta operacije",
+    "Escolha o tipo de operação pretendido": "Odaberite željenu vrstu operacije",
+    "Reembolso": "Povrat",
+    "Renda": "Najam",
+    "Ordenado": "Plaća",
+    "Fornecedor": "Dobavljač",
+    "Prestações da Segurança Social": "Naknade socijalnog osiguranja",
+    "Pensões Nacionais": "Nacionalne mirovine",
+    "Transferência": "Prijenos",
+    "Reembolsos do Estado": "Državni povrati",
+    "Transferência Comercial Transnacional": "Prekogranični poslovni prijenos",
+    "Transferência de Emigrante Transnacional": "Prekogranični prijenos za emigrante",
+    "Transferência de Pensões Transnacional": "Prekogranični prijenos mirovina",
+    "Enviar o pedido": "Pošalji zahtjev"
+  },
+  "fr": {
+    "Annuler": "Annuler",
+    "Enviar por conta IE ou IBAN": "Envoyer par compte IE ou IBAN",
+    "Confirme a operação": "Confirmez l’opération",
+    "Identificador atribuído à conta": "Identifiant attribué au compte",
+    "Nome do beneficiário": "Nom du bénéficiaire",
+    "Conta IE ou IBAN": "Compte IE ou IBAN",
+    "Nome do 1º titular da conta": "Nom du 1er titulaire du compte",
+    "Tipo de transferência": "Type de transfert",
+    "Data de transferência": "Date du transfert",
+    "Transferência imediata": "Virement instantané",
+    "Sim": "Oui",
+    "Não": "Non",
+    "Confirmar e ativar": "Confirmer et activer",
+    "IBAN à ordem": "IBAN à débiter",
+    "Tipo de operação": "Type d’opération",
+    "Escolha o tipo de operação pretendido": "Choisissez le type d’opération souhaité",
+    "Reembolso": "Remboursement",
+    "Renda": "Loyer",
+    "Ordenado": "Salaire",
+    "Fornecedor": "Fournisseur",
+    "Prestações da Segurança Social": "Prestations de la Sécurité sociale",
+    "Pensões Nacionais": "Pensions nationales",
+    "Transferência": "Virement",
+    "Reembolsos do Estado": "Remboursements de l’État",
+    "Transferência Comercial Transnacional": "Virement commercial transnational",
+    "Transferência de Emigrante Transnacional": "Virement transnational d’émigrant",
+    "Transferência de Pensões Transnacional": "Virement transnational de pension",
+    "Enviar o pedido": "Envoyer la demande"
+  }
+};
+  for (const [language, entries] of Object.entries(transferScreenTranslations)) {
+    Object.assign(translations[language], entries);
+  }
   const transferFlowTranslations = {
   "pt": {
     "Tipo de operação": "Tipo de operação",
