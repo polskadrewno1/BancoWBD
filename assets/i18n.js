@@ -1531,6 +1531,24 @@
     hr: {"Conta autenticada":"Račun je potvrđen","Os meus pedidos de financiamento":"Moji zahtjevi za financiranje","Consulte todos os detalhes dos pedidos que enviou.":"Pogledajte sve pojedinosti zahtjeva koje ste poslali.","Ainda não tem pedidos registados.":"Još nemate registriranih zahtjeva.","Nova solicitação de financiamento":"Novi zahtjev za financiranje","INTEREUROPA — SOLUÇÕES FINANCEIRAS":"INTEREUROPA — FINANCIJSKA RJEŠENJA","© 2026 — estabilidade financeira de cada cliente":"© 2026 — financijska stabilnost svakog klijenta","Terminar sessão":"Odjava","Bem-vindo à sua área pessoal":"Dobro došli u svoj osobni prostor","SOLUÇÕES FINANCEIRAS":"FINANCIJSKA RJEŠENJA","Ordem de transferência":"Nalog za prijenos"},
     fr: {"Conta autenticada":"Compte authentifié","Os meus pedidos de financiamento":"Mes demandes de financement","Consulte todos os detalhes dos pedidos que enviou.":"Consultez tous les détails des demandes que vous avez envoyées.","Ainda não tem pedidos registados.":"Vous n’avez encore aucune demande enregistrée.","Nova solicitação de financiamento":"Nouvelle demande de financement","INTEREUROPA — SOLUÇÕES FINANCEIRAS":"INTEREUROPA — SOLUTIONS FINANCIÈRES","© 2026 — estabilidade financeira de cada cliente":"© 2026 — stabilité financière de chaque client","Terminar sessão":"Se déconnecter","Bem-vindo à sua área pessoal":"Bienvenue dans votre espace personnel","SOLUÇÕES FINANCEIRAS":"SOLUTIONS FINANCIÈRES","Ordem de transferência":"Ordre de virement"}
   }
+  // Traduction globale du seul sous-titre « SOLUÇÕES FINANCEIRAS ».
+  // Les autres clés et traductions existantes restent inchangées.
+  const financeSubtitleTranslations = {
+    pt: "SOLUÇÕES FINANCEIRAS",
+    en: "FINANCIAL SOLUTIONS",
+    de: "FINANZLÖSUNGEN",
+    pl: "ROZWIĄZANIA FINANSOWE",
+    es: "SOLUCIONES FINANCIERAS",
+    it: "SOLUZIONI FINANZIARIE",
+    el: "ΧΡΗΜΑΤΟΟΙΚΟΝΟΜΙΚΕΣ ΛΥΣΕΙΣ",
+    sk: "FINANČNÉ RIEŠENIA",
+    hr: "FINANCIJSKA RJEŠENJA",
+    fr: "SOLUTIONS FINANCIÈRES"
+  };
+  Object.keys(financeSubtitleTranslations).forEach(lang => {
+    if (translations[lang]) translations[lang]["SOLUÇÕES FINANCEIRAS"] = financeSubtitleTranslations[lang];
+  });
+
   const clientDashboardPanelTranslations = {
     pt: {
       "Transfert international avec IBAN":"Transferência internacional com IBAN","Transfert international avec IBAN ou numéro de compte":"Transferência internacional com IBAN ou número de conta","Conta interna":"Conta interna","Montante aprovado":"Montante aprovado","Identificador fictício atribuído":"Identificador fictício atribuído","Identifiant fictif — ce n’est pas un IBAN bancaire et il ne permet pas d’effectuer des virements.":"Identificador fictício — não é um IBAN bancário e não permite efetuar transferências.","Nom":"Nome","IBAN":"IBAN","BIC":"BIC","Montant":"Montante","Virement instantané":"Transferência imediata","Envoyer la demande":"Enviar pedido","Historique":"Histórico","Vous n’avez encore effectué aucun transfert. L’historique de vos prochaines transactions s’affichera ici dès que des opérations auront été enregistrées.":"Ainda não efetuou qualquer transferência. O histórico das suas próximas transações será apresentado aqui assim que forem registadas operações.","Assistance INTEREUROPA":"Assistência INTEREUROPA","Vous avez besoin d'aide concernant votre compte ou votre financement ?":"Precisa de ajuda com a sua conta ou o seu financiamento?","Notre service d'assistance est à votre disposition pour vous accompagner et répondre à vos questions.":"O nosso serviço de assistência está disponível para o acompanhar e responder às suas perguntas.","Pour toute demande d'information concernant :":"Para qualquer pedido de informação sobre:","Votre espace personnel ;":"A sua área pessoal;","Le statut de votre financement ;":"O estado do seu financiamento;","L'activation de votre transfert ;":"A ativação da sua transferência;","Le suivi de vos demandes.":"O acompanhamento dos seus pedidos.","Veuillez contacter le service d'assistance INTEREUROPA à l'adresse suivante :":"Contacte o serviço de assistência INTEREUROPA através do seguinte endereço:","Retour":"Voltar","Sair":"Sair"
