@@ -2122,6 +2122,22 @@
     observer.observe(document.body, {childList:true,subtree:true});
   }
 
+  // Footer text is a single text node including the copyright prefix.
+  const footerTranslations = {
+    en: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — Financial stability for every client"},
+    fr: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — La stabilité financière de chaque client"},
+    de: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — Finanzielle Stabilität jedes Kunden"},
+    pl: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — Stabilność finansowa każdego klienta"},
+    es: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — Estabilidad financiera de cada cliente"},
+    it: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — Stabilità finanziaria di ogni cliente"},
+    el: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — Οικονομική σταθερότητα για κάθε πελάτη"},
+    sk: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — Finančná stabilita každého klienta"},
+    hr: {"© 2026 — estabilidade financeira de cada cliente":"© 2026 — Financijska stabilnost svakog klijenta"}
+  };
+  for (const [language, entries] of Object.entries(footerTranslations)) {
+    Object.assign(translations[language], entries);
+  }
+
   const transferFlowTranslations = {
   "pt": {
     "Tipo de operação": "Tipo de operação",
