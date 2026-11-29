@@ -538,6 +538,17 @@ async function carregarPedidosDoContrato(userId) {
   }
 }
 
+function completarTextoContrato(texto) {
+  let result = String(texto || "").trim();
+  const prefix = "Documentos Digitais\nContrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.";
+  if (!result.includes("Documentos Digitais")) result = prefix + "\n\n" + result;
+  if (!result.includes("Total estimado a pagar:")) result += "\nTotal estimado a pagar: {{total}}";
+  if (!result.includes("Juros estimados:")) result += "\nJuros estimados: {{juros}}";
+  if (!result.includes("Texto da caixa de confirmação:")) result += "\nTexto da caixa de confirmação: A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.";
+  if (!result.includes("Texto do botão de confirmação:")) result += "\nTexto do botão de confirmação: Registar consulta";
+  return result;
+}
+
 function selecionarPedidoContrato(requestId) {
   const item = contractRequests.find(row => String(row.id) === String(requestId));
   selectedContractRequest = item || null;
@@ -550,7 +561,7 @@ function selecionarPedidoContrato(requestId) {
     button.disabled = true;
     return;
   }
-  editor.value = typeof item.contrato_texto === "string" && item.contrato_texto.trim() ? item.contrato_texto : TEXTO_CONTRATO_PADRAO;
+  editor.value = completarTextoContrato(typeof item.contrato_texto === "string" && item.contrato_texto.trim() ? item.contrato_texto : TEXTO_CONTRATO_PADRAO);
   editor.disabled = false;
   const ready = item.statut === "aprovada" && item.fundos_disponibilizados === true && Number(item.montant_approuve) > 0;
   button.disabled = !ready;
