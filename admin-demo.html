@@ -914,6 +914,47 @@ async function carregarPedidos() {
     adicionarCampo(card, "Autorização de visualização",
       pedido.contrato_visivel === true ? "Autorizada" : "Ainda não autorizada");
 
+    const documentAccessButton = document.createElement("button");
+    documentAccessButton.type = "button";
+    documentAccessButton.textContent = pedido.contrato_visivel === true
+      ? "Retirar autorização do contrato"
+      : "Autorizar e disponibilizar contrato ao cliente";
+    documentAccessButton.style.marginTop = "10px";
+    const canShowDocument = pedido.statut === "aprovada" &&
+      pedido.fundos_disponibilizados === true &&
+      Number(pedido.montant_approuve) > 0;
+    documentAccessButton.disabled = !canShowDocument;
+    if (!canShowDocument) {
+      const requirement = document.createElement("p");
+      requirement.className = "message";
+      requirement.textContent = "Para disponibilizar o contrato, confirme primeiro o estado Aprovado, um montante aprovado superior a zero e a disponibilização dos fundos.";
+      card.appendChild(requirement);
+    }
+    documentAccessButton.addEventListener("click", async () => {
+      if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+        alert("Acesso não autorizado.");
+        return;
+      }
+      const next = pedido.contrato_visivel !== true;
+      if (!confirm(next
+        ? "Confirma que pretende autorizar e disponibilizar este contrato ao cliente?"
+        : "Confirma que pretende retirar o acesso a este contrato?")) return;
+      documentAccessButton.disabled = true;
+      const { error } = await client.from("demandes_financement")
+        .update({ contrato_visivel: next })
+        .eq("id", pedido.id);
+      if (error) {
+        alert("Não foi possível alterar a autorização: " + error.message);
+        documentAccessButton.disabled = false;
+        return;
+      }
+      alert(next
+        ? "Contrato autorizado e disponibilizado na área do cliente. O cliente deverá atualizar a área pessoal para o visualizar."
+        : "A autorização do contrato foi retirada.");
+      await carregarPedidos();
+    });
+    card.appendChild(documentAccessButton);
+
     const label = document.createElement("label");
     label.textContent = "Alterar estado: ";
     label.htmlFor = "estado-" + pedido.id;
