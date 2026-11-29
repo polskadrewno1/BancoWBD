@@ -51,5 +51,17 @@ renderedContract=renderedContract
 .replace(/(?:^|\\n)\\s*AIDE DU BÉNÉFICIAIRE[^\\n]*\\n[\\s\\S]*$/gi,"")
 .replace(/^.*(?:Ce tableau est basé sur un taux annuel nominal|Le numéro de référence individuel de la demande figure dans le document|O número de referência individual da solicitação figura no documento|Le bénéficiaire déclare que le document est conforme aux conditions générales de consultation).*$/gim,"")
 .trim();
+// Reposiciona o Artigo 3 imediatamente depois dos dados do Artigo 2.
+renderedContract=renderedContract.replace(/(?:^|\\n)\\s*ARTIGO\\s+3(?:\\.º|º)?\\s*[—–-][^\\n]*(?:\\n(?!\\s*(?:ARTIGO|ARTICLE)\\s+\\d)[^\\n]*)*/gi,"").trim();
+const artigo3Novo="\\n\\nARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT"+dadosCreditoContrato;
+const artigo2Fim=renderedContract.search(/\\n\\s*(?:ARTIGO|ARTICLE)\\s+\\d/i);
+const artigo2Inicio=renderedContract.search(/(?:ARTIGO|ARTICLE)\\s+2(?:\\.º|º)?\\s*[—–-]/i);
+if(artigo2Inicio>=0){
+ const proximoArtigo=renderedContract.slice(artigo2Inicio).search(/\\n\\s*(?:ARTIGO|ARTICLE)\\s+(?!2(?:\\.º|º)?\\b)\\d/i);
+ const fim=proximoArtigo>=0?artigo2Inicio+proximoArtigo:renderedContract.length;
+ renderedContract=renderedContract.slice(0,fim).trimEnd()+artigo3Novo+renderedContract.slice(fim);
+}else{
+ renderedContract+=artigo3Novo;
+}
 document.getElementById("editableContractBody").textContent=renderedContract;document.querySelector("#check").parentElement.querySelector("span").textContent=checkboxText;document.getElementById("record").textContent=buttonText;["fixedContractHeading","fixedContractSubtitle","defaultArticle1","defaultArticle2","defaultArticle3","defaultArticle4","defaultArticle5","fixedAmortizationHeading","fixedAmortizationIntro","fixedAmortizationFootnote","fixedSignatureHeading","fixedSignatureParagraph"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("hidden");});const check=document.getElementById("check"),btn=document.getElementById("record");check.addEventListener("change",()=>btn.disabled=!check.checked);btn.addEventListener("click",()=>{sessionStorage.setItem("ie_doc_view_"+u.id+"_"+data.id,JSON.stringify({version:"SIM-1.0",viewedAt:new Date().toISOString()}));document.getElementById("result").textContent="Consulta registada nesta sessão.";btn.disabled=true;});}init().catch(e=>{console.error(e);document.getElementById("loading").textContent="Não foi possível carregar os dados. Atualize a página.";});
 </script></body></html>
