@@ -2848,6 +2848,23 @@
     }
   };
 
+  // Traduction du libellé du menu « Carte » dans les dix langues.
+  const menuTranslations = {
+    pt: { "Carte": "Cartão" },
+    de: { "Carte": "Karte" },
+    pl: { "Carte": "Karta" },
+    es: { "Carte": "Tarjeta" },
+    it: { "Carte": "Carta" },
+    el: { "Carte": "Κάρτα" },
+    sk: { "Carte": "Karta" },
+    hr: { "Carte": "Kartica" },
+    fr: { "Carte": "Carte" },
+    en: { "Carte": "Card" }
+  };
+  for (const [language, entries] of Object.entries(menuTranslations)) {
+    Object.assign(translations[language], entries);
+  }
+
   for (const [language, entries] of Object.entries(savingsTranslations)) {
     Object.assign(translations[language], entries);
   }
