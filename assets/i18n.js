@@ -2029,6 +2029,13 @@
     const trimmed = value.trim();
     if (!trimmed) return value;
     const normalized = trimmed.replace(/\s+/g, " ");
+    if (value.includes("\\n")) {
+      const translatedLines = value.split("\\n").map(line => {
+        const clean = line.trim();
+        return clean ? (dict[clean] || line) : line;
+      });
+      return translatedLines.join("\\n");
+    }
     const leading = value.match(/^\s*/)[0];
     const trailing = value.match(/\s*$/)[0];
     if (dict[normalized]) return leading + dict[normalized] + trailing;
