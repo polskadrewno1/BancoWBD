@@ -1435,7 +1435,27 @@ function executarAcaoDemo(action) {
     return;
   }
   if (action === "more") { abrirDemoPanel("demoMorePanel"); return; }
-  if (action === "documents") { window.location.href = "documentos-digitais.html"; return; }
+  if (action === "documents") {
+    (async () => {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (!session) { window.location.href = "cliente-demo.html"; return; }
+      const { data, error } = await supabaseClient
+        .from("demandes_financement")
+        .select("id,contrato_visivel")
+        .eq("user_id", session.user.id)
+        .eq("statut", "aprovada")
+        .order("date_creation", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error || !data || data.contrato_visivel !== true) {
+        const msg = "Esta secção ficará disponível quando a administração autorizar a visualização do documento para o seu pedido aprovado.";
+        mostrarDemoAviso(window.intereuropaTranslate ? window.intereuropaTranslate(msg) : msg);
+        return;
+      }
+      window.location.href = "documentos-digitais.html";
+    })();
+    return;
+  }
 }
 document.addEventListener("click", event => {
   const actionButton = event.target.closest("[data-demo-action]");
