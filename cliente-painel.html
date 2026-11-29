@@ -785,10 +785,10 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
         <label for="instantTransferChoice" style="display:flex;align-items:center;gap:10px;margin:8px 0 15px;font-weight:600;">
           <input id="instantTransferChoice" name="virement_instantane_demande" type="checkbox" value="true"
             style="width:20px;height:20px;flex:0 0 auto;">
-          Virement instantané
+          Transferência imediata
         </label>
         <p id="transferFormMessage" class="notice" role="status" aria-live="polite"></p>
-        <button id="transferSubmitButton" type="submit">Envoyer la demande</button>
+        <button id="transferSubmitButton" type="submit">Enviar o pedido</button>
       </form>
     </div>
 
@@ -810,13 +810,13 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
     </section>
 
     <div id="transferResultView" class="hidden transfer-timeline-card" role="status" aria-live="polite">
-      <h2>Activation du virement en attente</h2>
-      <p class="transfer-intro">Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.</p>
+      <h2>Acompanhamento da transferência</h2>
+      <p class="transfer-intro">Esta página apresenta o acompanhamento demonstrativo do pedido. A transferência ainda não foi executada e os fundos não foram disponibilizados.</p>
       <ol class="transfer-timeline">
         <li class="done"><strong>Pedido simulado</strong></li>
-        <li class="done"><strong>Examen de la demande</strong></li>
-        <li class="current"><strong>Activation en attente</strong><p>Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.</p></li>
-        <li><strong>Compte destinataire</strong><p>IBAN : <span id="transferRecipientIban">—</span></p></li>
+        <li class="done"><strong>Exame da transferência</strong></li>
+        <li class="current"><strong>Transferência pendente</strong><p>O pedido está pendente de análise. Não existe uma percentagem de ativação confirmada. Consulte a administração para obter informações.</p></li>
+        <li><strong>Conta de destino</strong><p>IBAN: <span id="transferRecipientIban">—</span></p></li>
       </ol>
       <button type="button" class="backButton" onclick="voltarInicio()">Retour</button>
     </div>
