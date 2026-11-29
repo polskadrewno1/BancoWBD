@@ -654,9 +654,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
     <button type="button" class="reference-shortcut" data-demo-action="mbway">
       <span class="reference-shortcut-icon reference-mbway">MB WAY</span><span>MB WAY</span>
     </button>
-    <button type="button" class="reference-shortcut" data-demo-action="documents">
-      <span class="reference-shortcut-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12zM29 5v10h9M17 30c0-5 8-7 11-2 5-2 9 5 5 9H18c-5-1-5-6-1-7" /></svg></span><span>Documentos<br>Digitais</span>
-    </button>
+
     <button type="button" class="reference-shortcut" data-demo-action="more">
       <span class="reference-shortcut-icon reference-more">•••</span><span>Mais opções</span>
     </button>
@@ -702,7 +700,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
     <div class="demo-menu-list">
       <button type="button" data-demo-action="mbway">MB WAY</button>
       <button type="button" data-demo-action="simulate-credit">Simular Crédito Pessoal</button>
-      <button type="button" data-demo-action="documents">Documentos Digitais</button>
+      <button type="button" id="menuDocumentsButton" class="hidden" data-demo-action="documents">Documentos Digitais</button>
       <button type="button" data-demo-action="more">Mais opções</button>
       <button type="button" data-demo-action="insurance">Contratar Seguros</button>
       <button type="button" data-demo-action="debit">Carte</button>
@@ -1043,6 +1041,11 @@ function mostrarAccueilClient(pedido, nomClient) {
   approvedRequest = pedido && pedido.statut === "aprovada" &&
     Number(pedido.montant_approuve) > 0 ? pedido : null;
 
+  const menuDocumentsButton = document.getElementById("menuDocumentsButton");
+  if (menuDocumentsButton) {
+    menuDocumentsButton.classList.toggle("hidden", !approvedRequest || approvedRequest.contrato_visivel !== true);
+  }
+
   document.body.classList.add("approved-view");
   normalDashboard.classList.add("hidden");
   approvedDashboard.classList.remove("hidden");
@@ -1202,6 +1205,7 @@ async function carregarPedidos() {
       telefone,
       objet_demande,
       statut,
+      contrato_visivel,
       date_creation,
       iban,
       bic,
