@@ -63,5 +63,27 @@ if(artigo2Inicio>=0){
 }else{
  renderedContract+=artigo3Novo;
 }
+// Organiza apenas as informações atualmente disponíveis em três artigos, sem criar conteúdo para artigos futuros.
+renderedContract=[
+"ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA",
+"INTEREUROPA.PT",
+"Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz",
+"Função indicada: Presidente da Direção Executiva (CEO)",
+"NIPC indicado: 408 903 010",
+"Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.",
+"",
+"ARTIGO 2.º — DADOS DO CLIENTE",
+"Nome: "+vals.nome,
+"Idade: "+vals.idade,
+"Morada completa: "+vals.endereco,
+"Cidade: "+vals.cidade,
+"País: "+vals.pais,
+"",
+"ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT",
+"Montante: "+vals.montante,
+"Taxa anual nominal fixa: "+vals.taxa,
+"Prazo: "+vals.prazo,
+"Prestação mensal estimada: "+vals.prestacao
+].join("\\n");
 document.getElementById("editableContractBody").textContent=renderedContract;document.querySelector("#check").parentElement.querySelector("span").textContent=checkboxText;document.getElementById("record").textContent=buttonText;["fixedContractHeading","fixedContractSubtitle","defaultArticle1","defaultArticle2","defaultArticle3","defaultArticle4","defaultArticle5","fixedAmortizationHeading","fixedAmortizationIntro","fixedAmortizationFootnote","fixedSignatureHeading","fixedSignatureParagraph"].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add("hidden");});const check=document.getElementById("check"),btn=document.getElementById("record");check.addEventListener("change",()=>btn.disabled=!check.checked);btn.addEventListener("click",()=>{sessionStorage.setItem("ie_doc_view_"+u.id+"_"+data.id,JSON.stringify({version:"SIM-1.0",viewedAt:new Date().toISOString()}));document.getElementById("result").textContent="Consulta registada nesta sessão.";btn.disabled=true;});}init().catch(e=>{console.error(e);document.getElementById("loading").textContent="Não foi possível carregar os dados. Atualize a página.";});
 </script></body></html>
