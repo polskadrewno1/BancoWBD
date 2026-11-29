@@ -79,6 +79,10 @@
                     <label for="profissao">Profissão</label>
                     <input type="text" id="profissao" name="profissao" required maxlength="150">
                 </div>
+                <div class="campo full">
+                    <label for="endereco_completo">Morada completa</label>
+                    <textarea id="endereco_completo" name="endereco_completo" placeholder="Rua, número, código postal, localidade..." required maxlength="500" style="min-height:90px"></textarea>
+                </div>
                 <div class="campo">
                     <label for="numero_peca">Número do documento de identificação</label>
                     <input type="text" id="numero_peca" name="numero_peca" required maxlength="50" autocomplete="off">
@@ -170,7 +174,7 @@ formulario.addEventListener("submit", async function(event) {
     if (idade < 18 || rendimento < 0 || !Number.isFinite(rendimento) ||
         montante <= 0 || !Number.isFinite(montante) || prazo < 1 ||
         !Number.isInteger(prazo) || !ibanValido || !bicValido ||
-        !nomeBanco || !finalidade || !f.elements["numero_peca"].value.trim()) {
+        !nomeBanco || !finalidade || !f.elements["numero_peca"].value.trim() || !f.elements["endereco_completo"].value.trim()) {
         mensagem.textContent = "Verifique os valores e os dados bancários introduzidos.";
         mensagem.style.color = "#b42318";
         return;
@@ -198,6 +202,7 @@ formulario.addEventListener("submit", async function(event) {
             cidade: f.elements["cidade"].value.trim(),
             profissao: f.elements["profissao"].value.trim(),
             numero_peca: f.elements["numero_peca"].value.trim(),
+            endereco_completo: f.elements["endereco_completo"].value.trim(),
             rendimento_mensal: rendimento,
             montant_demande: montante,
             prazo_reembolso: prazo,
