@@ -3554,7 +3554,7 @@
       "Total estimado a pagar:":"Εκτιμώμενο συνολικό πληρωτέο:","Juros estimados:":"Εκτιμώμενοι τόκοι:",
       "TABELA DE DEPRECIAÇÃO":"ΠΙΝΑΚΑΣ ΑΠΟΠΛΗΡΩΜΗΣ","Mês":"Μήνας","Prestação":"Δόση","Juros":"Τόκοι","Capital":"Κεφάλαιο","Saldo restante":"Υπόλοιπο",
       "Página 1 de 3 do contrato":"Σελίδα 1 από 3 της σύμβασης","Página 2 de 3 do contrato":"Σελίδα 2 από 3 της σύμβασης",
-      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"ΣΧΕΔΙΟ ΣΥΜΒΑΤΙΚΩΝ ΟΡΩΝ — ΠΡΟΣ ΕΠΙΚΥΡΩΣΗ",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"2-ΣΧΕΔΙΟ ΣΥΜΒΑΤΙΚΩΝ ΟΡΩΝ — ΠΡΟΣ ΕΠΙΚΥΡΩΣΗ",
       "Page 3 de 3 — Projet de clauses à valider":"Σελίδα 3 από 3 — Σχέδιο όρων προς επικύρωση",
       "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Η επιβεβαίωσή μου θα καταγραφεί ηλεκτρονικά και θα συνδεθεί με τον λογαριασμό μου, την έκδοση του εγγράφου και την ημερομηνία και ώρα της ενέργειας.",
       "Registar consulta":"Καταχώριση προβολής","ASSINATURA DO BENEFICIÁRIO":"ΕΠΙΒΕΒΑΙΩΣΗ ΔΙΚΑΙΟΥΧΟΥ","Voltar à área de cliente":"Επιστροφή στην περιοχή πελάτη"
