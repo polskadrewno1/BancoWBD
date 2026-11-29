@@ -3384,6 +3384,15 @@
       "Confirmo que consultei este documento de demonstração.":"Potvrđujem da sam pregledao ovaj demonstracijski dokument."
     }
   };
+  const documentWatermarkTranslations = {
+    pt:"SIMULAÇÃO", en:"SIMULATION", fr:"SIMULATION", de:"SIMULATION",
+    pl:"SYMULACJA", es:"SIMULACIÓN", it:"SIMULAZIONE", el:"ΠΡΟΣΟΜΟΙΩΣΗ",
+    sk:"SIMULÁCIA", hr:"SIMULACIJA"
+  };
+  for (const [language, value] of Object.entries(documentWatermarkTranslations)) {
+    translations[language]["SIMULAÇÃO"] = value;
+  }
+
   for (const [language, entries] of Object.entries(documentPageExtraTranslations)) {
     Object.assign(translations[language], entries);
   }
