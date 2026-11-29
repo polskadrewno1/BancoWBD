@@ -2109,6 +2109,13 @@
       }
     });
 
+    // Traduit le titre de la première page du contrat dans la langue active.
+    const contractPageOneHeading = document.querySelector("#docs > section.paper:first-of-type > .center");
+    const contractPageOneHeadingSource = "CONTRATO DE EMPRÉSTIMO ELETRÓNICO";
+    if (contractPageOneHeading) {
+      contractPageOneHeading.textContent = dict["Contrato de Empréstimo Eletrónico"] || contractPageOneHeadingSource;
+    }
+
     // Force explicitement le titre de la troisième page du contrat dans la langue active.
     const contractPageThreeHeading = document.querySelector("#docs > section.paper:nth-of-type(3) > .center");
     const contractPageThreeHeadingSource = "CONTRATO DE EMPRÉSTIMO ELETRÓNICO";
