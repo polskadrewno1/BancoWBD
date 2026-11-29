@@ -15,7 +15,7 @@
 <div class="article" id="defaultArticle3"><b>ARTIGO 2.º — CONFIGURAÇÕES DE CRÉDITO</b><div class="grid"><div class="field">Montante: <span id="amount"></span></div><div class="field">Taxa anual nominal fixa: 3%</div><div class="field">Prazo: <span id="term"></span></div><div class="field">Prestação mensal estimada: <span id="payment"></span></div></div></div>
 <div class="article" id="defaultArticle4"><b>ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT</b><p>Le tableau d’amortissement est calculé en fonction du montant total approuvé pour le financement et de la durée de remboursement, au taux d’intérêt annuel de 3 %.</p></div>
 <div class="article" id="defaultArticle5"><b>ARTIGO 4.º — LIBERE-O DO CONTRATO DE EMPRÉSTIMO</b><div>Liberte acima. Fundamento legal para o cumprimento do presente contrato: <span id="reference"></span></div></div><p class="muted">Página 1 de 3 do contrato</p></section>
-<section class="paper"><h2 id="fixedAmortizationHeading">TABELA DE DEPRECIAÇÃO</h2><p id="fixedAmortizationIntro">Resumo e primeiras prestações da simulação.</p><div class="grid" id="amortizationTotals" style="display:none"><div class="field">Total estimado a pagar: <span id="total"></span></div><div class="field">Juros estimados: <span id="interest"></span></div></div>
+<section class="paper"><h2 id="fixedAmortizationHeading">TABELA DE DEPRECIAÇÃO</h2><p id="fixedAmortizationIntro">Resumo e primeiras prestações da intereuropa.</p><div class="grid" id="amortizationTotals" style="display:none"><div class="field">Total estimado a pagar: <span id="total"></span></div><div class="field">Juros estimados: <span id="interest"></span></div></div>
 <div style="overflow:auto;margin-top:16px"><table><thead><tr><th>Mês</th><th>Prestação</th><th>Juros</th><th>Capital</th><th>Saldo restante</th></tr></thead><tbody id="rows"></tbody></table></div><p class="muted" id="fixedAmortizationFootnote">São apresentadas as primeiras 12 parcelas. Os valores são arredondados para o cêntimo mais próximo; o pagamento inicia-se 6 meses após a obtenção do empréstimo.</p><p class="muted">Página 2 de 3 do contrato</p></section>
 <section class="paper">
 <div class="center" style="font-size:20px">PROJET DE CLAUSES CONTRACTUELLES — À VALIDER</div>
@@ -45,7 +45,7 @@ if(/(?:ARTIGO|ARTICLE)\s+2(?:\.º|º)?\s*[—–-]/i.test(renderedContract)){
  renderedContract=renderedContract.replace(/((?:ARTIGO|ARTICLE)\s+2(?:\.º|º)?\s*[—–-][^\n]*)/i,"$1"+dadosClienteContrato);
 }else{renderedContract+="\n\nARTIGO 2.º — DADOS DO CLIENTE"+dadosClienteContrato;}
 renderedContract=renderedContract.replace(/ARTIGO\s+2(?:\.º|º)?\s*[—–-]\s*CONFIGURAÇÕES DE CRÉDITO/gi,"ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT");
-renderedContract=renderedContract.replace(/ARTIGO\s+3(?:\.º|º)?\s*[—–-]\s*(?:NOTA SOBRE A SIMULAÇÃO|MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT)/gi,"ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT");
+renderedContract=renderedContract.replace(/ARTIGO\s+3(?:\.º|º)?\s*[—–-]\s*(?:NOTA SOBRE A BANCO INTEREUROPA|MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT)/gi,"ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT");
 if(/(?:ARTIGO|ARTICLE)\s+3(?:\.º|º)?\s*[—–-]/i.test(renderedContract)){
  renderedContract=renderedContract.replace(/((?:ARTIGO|ARTICLE)\s+3(?:\.º|º)?\s*[—–-][^\n]*)/i,"$1\nLe tableau d’amortissement est calculé en fonction du montant total approuvé pour le financement et de la durée de remboursement, au taux d’intérêt annuel de 3 %."+dadosCreditoContrato);
 }else{
