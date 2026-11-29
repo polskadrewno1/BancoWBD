@@ -554,7 +554,7 @@ async function carregarClientes() {
     return;
   }
 
-  clients.forEach((clientData, index) => {
+  for (const [index, clientData] of clients.entries()) {
     const card = document.createElement("article");
     card.className = "request";
 
@@ -742,7 +742,7 @@ async function carregarClientes() {
 
     card.appendChild(actions);
     clientsList.appendChild(card);
-  });
+  }
 }
 
 async function carregarPedidos() {
