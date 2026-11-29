@@ -7,438 +7,171 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .pedido-page {
-            max-width: 850px;
-            margin: 35px auto;
-            padding: 0 18px;
-        }
-
-        .pedido-intro {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-
-        .pedido-intro .tag {
-            display: inline-block;
-            margin-bottom: 10px;
-        }
-
-        .pedido-intro h1 {
-            color: #10284d;
-            font-size: 34px;
-            margin-bottom: 12px;
-        }
-
-        .pedido-intro p {
-            color: #607089;
-            max-width: 650px;
-            margin: auto;
-        }
-
-        .pedido-card {
-            background: #ffffff;
-            padding: 35px;
-            border-radius: 18px;
-            border: 1px solid #e3e9f1;
-            box-shadow: 0 12px 35px rgba(16, 40, 77, 0.08);
-        }
-
-        .pedido-card h2 {
-            color: #10284d;
-            font-size: 21px;
-            margin-bottom: 8px;
-        }
-
-        .pedido-description {
-            color: #73829a;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
-
-        .pedido-section {
-            margin-top: 30px;
-            padding-top: 24px;
-            border-top: 1px solid #e3e9f1;
-        }
-
-        .pedido-section h2 {
-            margin-bottom: 8px;
-        }
-
-        .pedido-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-        }
-
-        .campo {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            min-width: 0;
-        }
-
-        .campo.full {
-            grid-column: 1 / -1;
-        }
-
-        .campo label {
-            color: #263b59;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .campo input,
-        .campo textarea {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 13px 14px;
-            border: 1px solid #dce4ef;
-            border-radius: 9px;
-            background: #fbfcfe;
-            color: #17243a;
-            font-family: Arial, sans-serif;
-            font-size: 15px;
-            outline: none;
-        }
-
-        .campo input:focus,
-        .campo textarea:focus {
-            border-color: #2863a4;
-            box-shadow: 0 0 0 3px rgba(40, 99, 164, 0.10);
-            background: #ffffff;
-        }
-
-        .campo textarea {
-            resize: vertical;
-            min-height: 130px;
-        }
-
-        .consentimento {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            margin: 25px 0;
-            color: #607089;
-            font-size: 13px;
-        }
-
-        .consentimento input {
-            margin-top: 4px;
-        }
-
-        .pedido-botao {
-            width: 100%;
-            border: none;
-            border-radius: 9px;
-            padding: 15px;
-            background: #17447e;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .pedido-botao:hover {
-            background: #10284d;
-        }
-
-        .pedido-botao:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-
-        #mensagem {
-            margin-top: 18px;
-            text-align: center;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        .pedido-aviso {
-            margin-top: 22px;
-            padding: 15px;
-            border-radius: 10px;
-            background: #f1f5fb;
-            color: #607089;
-            font-size: 13px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px 15px;
-            color: #73829a;
-            font-size: 13px;
-        }
-
-        @media (max-width: 600px) {
-            .pedido-page {
-                margin: 20px auto;
-                padding: 0 12px;
-            }
-
-            .pedido-intro h1 {
-                font-size: 27px;
-            }
-
-            .pedido-card {
-                padding: 22px 17px;
-            }
-
-            .pedido-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .campo.full {
-                grid-column: auto;
-            }
+        .pedido-page { max-width:850px; margin:35px auto; padding:0 18px; }
+        .pedido-intro { text-align:center; margin-bottom:28px; }
+        .pedido-intro .tag { display:inline-block; margin-bottom:10px; }
+        .pedido-intro h1 { color:#10284d; font-size:34px; margin-bottom:12px; }
+        .pedido-intro p { color:#607089; max-width:650px; margin:auto; }
+        .pedido-card { background:#fff; padding:35px; border-radius:18px; border:1px solid #e3e9f1; box-shadow:0 12px 35px rgba(16,40,77,.08); }
+        .pedido-card h2 { color:#10284d; font-size:21px; margin-bottom:8px; }
+        .pedido-description { color:#73829a; font-size:14px; margin-bottom:25px; }
+        .pedido-section { margin-top:30px; padding-top:24px; border-top:1px solid #e3e9f1; }
+        .pedido-section h2 { margin-bottom:8px; }
+        .pedido-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+        .campo { display:flex; flex-direction:column; gap:7px; min-width:0; }
+        .campo.full { grid-column:1 / -1; }
+        .campo label { color:#263b59; font-size:14px; font-weight:bold; }
+        .campo input,.campo textarea { width:100%; box-sizing:border-box; padding:13px 14px; border:1px solid #dce4ef; border-radius:9px; background:#fbfcfe; color:#17243a; font-family:Arial,sans-serif; font-size:15px; outline:none; }
+        .campo input:focus,.campo textarea:focus { border-color:#2863a4; box-shadow:0 0 0 3px rgba(40,99,164,.10); background:#fff; }
+        .campo textarea { resize:vertical; min-height:130px; }
+        .consentimento { display:flex; align-items:flex-start; gap:10px; margin:25px 0; color:#607089; font-size:13px; }
+        .consentimento input { margin-top:4px; }
+        .pedido-botao { width:100%; border:none; border-radius:9px; padding:15px; background:#17447e; color:white; font-size:16px; font-weight:bold; cursor:pointer; }
+        .pedido-botao:hover { background:#10284d; }
+        .pedido-botao:disabled { opacity:.6; cursor:not-allowed; }
+        #mensagem { margin-top:18px; text-align:center; font-size:14px; font-weight:bold; }
+        .pedido-aviso { margin-top:22px; padding:15px; border-radius:10px; background:#f1f5fb; color:#607089; font-size:13px; }
+        footer { text-align:center; padding:25px 15px; color:#73829a; font-size:13px; }
+        @media(max-width:600px) {
+            .pedido-page { margin:20px auto; padding:0 12px; }
+            .pedido-intro h1 { font-size:27px; }
+            .pedido-card { padding:22px 17px; }
+            .pedido-grid { grid-template-columns:1fr; }
+            .campo.full { grid-column:auto; }
         }
     </style>
 </head>
-
 <body>
-
 <header>
     <div class="logo">
         <span>W</span>
-        <div>
-            <strong>INTEREUROPA</strong>
-            <small>SOLUÇÕES FINANCEIRAS</small>
-        </div>
+        <div><strong>INTEREUROPA</strong><small>SOLUÇÕES FINANCEIRAS</small></div>
     </div>
 </header>
-
 <main class="pedido-page">
-
     <section class="pedido-intro">
         <span class="tag">INTEREUROPA · FINANCIAMENTO</span>
         <h1>Pedido de financiamento</h1>
-        <p>
-            Preencha cuidadosamente os seus dados para apresentar
-            o seu pedido à nossa equipa.
-        </p>
+        <p>Preencha cuidadosamente os seus dados para apresentar o seu pedido à nossa equipa.</p>
     </section>
-
     <section class="pedido-card">
-
         <h2>Informações do requerente</h2>
-        <p class="pedido-description">
-            Preencha os campos necessários para apresentar o seu pedido.
-        </p>
-
+        <p class="pedido-description">Preencha os campos necessários para apresentar o seu pedido.</p>
         <form id="formulario">
-
             <div class="pedido-grid">
-
                 <div class="campo full">
                     <label for="nome_completo">Nome completo</label>
-                    <input type="text" id="nome_completo"
-                           name="nome_completo" required maxlength="150">
+                    <input type="text" id="nome_completo" name="nome_completo" required maxlength="150">
                 </div>
-
                 <div class="campo">
                     <label for="idade">Idade</label>
-                    <input type="number" id="idade"
-                           name="idade" min="18" max="120" required>
+                    <input type="number" id="idade" name="idade" min="18" max="120" required>
                 </div>
-
                 <div class="campo">
                     <label for="pais">País</label>
-                    <input type="text" id="pais"
-                           name="pais" required maxlength="100">
+                    <input type="text" id="pais" name="pais" required maxlength="100">
                 </div>
-
                 <div class="campo">
                     <label for="cidade">Cidade</label>
-                    <input type="text" id="cidade"
-                           name="cidade" required maxlength="100">
+                    <input type="text" id="cidade" name="cidade" required maxlength="100">
                 </div>
-
                 <div class="campo">
                     <label for="profissao">Profissão</label>
-                    <input type="text" id="profissao"
-                           name="profissao" required maxlength="150">
+                    <input type="text" id="profissao" name="profissao" required maxlength="150">
                 </div>
-
                 <div class="campo">
-                    <label for="rendimento_mensal">
-                        Rendimento mensal aproximado (€)
-                    </label>
-                    <input type="number" id="rendimento_mensal"
-                           name="rendimento_mensal" min="0"
-                           step="0.01" required>
+                    <label for="numero_peca">Número da peça de identificação</label>
+                    <input type="text" id="numero_peca" name="numero_peca" required maxlength="50" autocomplete="off">
                 </div>
-
+                <div class="campo">
+                    <label for="rendimento_mensal">Rendimento mensal aproximado (€)</label>
+                    <input type="number" id="rendimento_mensal" name="rendimento_mensal" min="0" step="0.01" required>
+                </div>
                 <div class="campo">
                     <label for="montante">Montante pretendido (€)</label>
-                    <input type="number" id="montante"
-                           name="montante" min="1"
-                           step="0.01" required>
+                    <input type="number" id="montante" name="montante" min="1" step="0.01" required>
                 </div>
-
                 <div class="campo">
-                    <label for="prazo_reembolso">
-                        Prazo de reembolso (meses)
-                    </label>
-                    <input type="number" id="prazo_reembolso"
-                           name="prazo_reembolso" min="1"
-                           max="600" required>
+                    <label for="prazo_reembolso">Prazo de reembolso (meses)</label>
+                    <input type="number" id="prazo_reembolso" name="prazo_reembolso" min="1" max="600" required>
                 </div>
-
                 <div class="campo">
                     <label for="email_contacto">Endereço de e-mail</label>
-                    <input type="email" id="email_contacto"
-                           name="email_contacto" required maxlength="200">
+                    <input type="email" id="email_contacto" name="email_contacto" required maxlength="200">
                 </div>
-
                 <div class="campo">
-                    <label for="telefone">
-                        Contacto telefónico / WhatsApp
-                    </label>
-                    <input type="tel" id="telefone"
-                           name="telefone" required maxlength="40">
+                    <label for="telefone">Contacto telefónico / WhatsApp</label>
+                    <input type="tel" id="telefone" name="telefone" required maxlength="40">
                 </div>
-
                 <div class="campo full">
-                    <label for="finalidade">
-                        Finalidade do financiamento
-                    </label>
-                    <textarea id="finalidade" name="finalidade"
-                              placeholder="Explique para que pretende utilizar o financiamento..."
-                              required maxlength="3000"></textarea>
+                    <label for="finalidade">Finalidade do financiamento</label>
+                    <textarea id="finalidade" name="finalidade" placeholder="Explique para que pretende utilizar o financiamento..." required maxlength="3000"></textarea>
                 </div>
-
             </div>
-
             <div class="pedido-section">
                 <h2>Dados bancários</h2>
-                <p class="pedido-description">
-                    Indique os dados da sua conta bancária. Estes dados
-                    serão utilizados apenas para os fins devidamente
-                    informados e autorizados.
-                </p>
-
+                <p class="pedido-description">Indique os dados da sua conta bancária. Estes dados serão utilizados apenas para os fins devidamente informados e autorizados.</p>
                 <div class="pedido-grid">
-
                     <div class="campo full">
                         <label for="iban">IBAN</label>
-                        <input type="text" id="iban" name="iban"
-                               placeholder="Ex.: PT50..."
-                               autocomplete="off"
-                               maxlength="34" required>
+                        <input type="text" id="iban" name="iban" placeholder="Ex.: PT50..." autocomplete="off" maxlength="34" required>
                     </div>
-
                     <div class="campo">
                         <label for="bic">BIC / SWIFT</label>
-                        <input type="text" id="bic" name="bic"
-                               placeholder="Código BIC / SWIFT"
-                               autocomplete="off"
-                               maxlength="11" required>
+                        <input type="text" id="bic" name="bic" placeholder="Código BIC / SWIFT" autocomplete="off" maxlength="11" required>
                     </div>
-
                     <div class="campo">
                         <label for="nome_banco">Nome do banco</label>
-                        <input type="text" id="nome_banco"
-                               name="nome_banco"
-                               placeholder="Nome da instituição bancária"
-                               maxlength="150" required>
+                        <input type="text" id="nome_banco" name="nome_banco" placeholder="Nome da instituição bancária" maxlength="150" required>
                     </div>
-
                 </div>
             </div>
-
             <label class="consentimento">
                 <input type="checkbox" name="consentimento" required>
-                <span>
-                    Autorizo o tratamento dos meus dados pessoais e
-                    bancários para os fins descritos na informação
-                    de privacidade da entidade responsável.
-                </span>
+                <span>Autorizo o tratamento dos meus dados pessoais e bancários para os fins descritos na informação de privacidade da entidade responsável.</span>
             </label>
-
-            <button class="pedido-botao" type="submit">
-                Enviar candidatura
-            </button>
-
+            <button class="pedido-botao" type="submit">Enviar candidatura</button>
             <p id="mensagem" role="status" aria-live="polite"></p>
-
         </form>
-
         <div class="pedido-aviso">
             <strong>Informação importante:</strong>
             Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.
         </div>
-
     </section>
-
 </main>
-
-<footer>
-    © 2026 INTEREUROPA. Todos os direitos reservados.
-</footer>
-
+<footer>© 2026 INTEREUROPA. Todos os direitos reservados.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-const SUPABASE_URL =
-    "https://mzrxzuwtndegpwcbkwhj.supabase.co";
-
-const SUPABASE_KEY =
-    "sb_publishable_WXC0WbSEvvnhcrR6-7VUSw_kABFoXYU";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
+const SUPABASE_URL = "https://mzrxzuwtndegpwcbkwhj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_WXC0WbSEvvnhcrR6-7VUSw_kABFoXYU";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const formulario = document.getElementById("formulario");
 const mensagem = document.getElementById("mensagem");
 const botao = formulario.querySelector("button");
 
 formulario.addEventListener("submit", async function(event) {
-
     event.preventDefault();
     mensagem.textContent = "";
-
-    if (!formulario.reportValidity()) {
-        return;
-    }
+    if (!formulario.reportValidity()) return;
 
     const f = formulario;
-
     const idade = Number(f.elements["idade"].value);
     const rendimento = Number(f.elements["rendimento_mensal"].value);
     const montante = Number(f.elements["montante"].value);
     const prazo = Number(f.elements["prazo_reembolso"].value);
-
-    const iban = f.elements["iban"].value
-        .replace(/\s+/g, "").toUpperCase();
-
-    const bic = f.elements["bic"].value
-        .trim().toUpperCase();
-
+    const iban = f.elements["iban"].value.replace(/\s+/g, "").toUpperCase();
+    const bic = f.elements["bic"].value.trim().toUpperCase();
     const nomeBanco = f.elements["nome_banco"].value.trim();
-
     const finalidade = f.elements["finalidade"].value.trim();
 
     const ibanValido = /^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$/.test(iban);
     const bicValido = /^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(bic);
 
-    if (
-        idade < 18 ||
-        rendimento < 0 ||
-        !Number.isFinite(rendimento) ||
-        montante <= 0 ||
-        !Number.isFinite(montante) ||
-        prazo < 1 ||
-        !Number.isInteger(prazo) ||
-        !ibanValido ||
-        !bicValido ||
-        !nomeBanco ||
-        !finalidade
-    ) {
-        mensagem.textContent =
-            "Verifique os valores e os dados bancários introduzidos.";
+    if (idade < 18 || rendimento < 0 || !Number.isFinite(rendimento) ||
+        montante <= 0 || !Number.isFinite(montante) || prazo < 1 ||
+        !Number.isInteger(prazo) || !ibanValido || !bicValido ||
+        !nomeBanco || !finalidade || !f.elements["numero_peca"].value.trim()) {
+        mensagem.textContent = "Verifique os valores e os dados bancários introduzidos.";
         mensagem.style.color = "#b42318";
         return;
     }
@@ -447,25 +180,15 @@ formulario.addEventListener("submit", async function(event) {
     botao.textContent = "A enviar...";
 
     try {
-
-        const { data: sessaoData, error: erroSessao } =
-            await supabaseClient.auth.getSession();
-
-        if (erroSessao) {
-            throw erroSessao;
-        }
-
+        const { data: sessaoData, error: erroSessao } = await supabaseClient.auth.getSession();
+        if (erroSessao) throw erroSessao;
         const utilizador = sessaoData.session?.user ?? null;
 
-const veioDaAreaCliente =
-    new URLSearchParams(window.location.search)
-    .get("source") === "client";
-
-if (veioDaAreaCliente && !utilizador) {
-    throw new Error(
-        "Sessão não encontrada. Inicie sessão novamente na sua área de cliente."
-    );
-}
+        const veioDaAreaCliente =
+            new URLSearchParams(window.location.search).get("source") === "client";
+        if (veioDaAreaCliente && !utilizador) {
+            throw new Error("Sessão não encontrada. Inicie sessão novamente na sua área de cliente.");
+        }
 
         const pedido = {
             user_id: utilizador ? utilizador.id : null,
@@ -474,6 +197,7 @@ if (veioDaAreaCliente && !utilizador) {
             pais: f.elements["pais"].value.trim(),
             cidade: f.elements["cidade"].value.trim(),
             profissao: f.elements["profissao"].value.trim(),
+            numero_peca: f.elements["numero_peca"].value.trim(),
             rendimento_mensal: rendimento,
             montant_demande: montante,
             prazo_reembolso: prazo,
@@ -485,39 +209,23 @@ if (veioDaAreaCliente && !utilizador) {
             nome_banco: nomeBanco
         };
 
-        const { error } = await supabaseClient
-            .from("demandes_financement")
-            .insert([pedido]);
-
-        if (error) {
-            throw error;
-        }
+        const { error } = await supabaseClient.from("demandes_financement").insert([pedido]);
+        if (error) throw error;
 
         const idiomaAtual =
             new URLSearchParams(window.location.search).get("lang") ||
-            localStorage.getItem("intereuropa-language") ||
-            "pt";
-        window.location.href =
-            "pedido-confirmado.html?lang=" + encodeURIComponent(idiomaAtual);
-
+            localStorage.getItem("intereuropa-language") || "pt";
+        window.location.href = "pedido-confirmado.html?lang=" + encodeURIComponent(idiomaAtual);
     } catch (error) {
-
         console.error("Erro ao enviar candidatura:", error);
-
-        mensagem.textContent =
-    "Erro: " + (error.message || "Erro desconhecido");
-
+        mensagem.textContent = "Erro: " + (error.message || "Erro desconhecido");
         mensagem.style.color = "#b42318";
-
     } finally {
-
         botao.disabled = false;
         botao.textContent = "Enviar candidatura";
-
     }
-
 });
 </script>
-
-<script src="assets/i18n.js?v=20261121d"></script></body>
+<script src="assets/i18n.js?v=20261121d"></script>
+</body>
 </html>
