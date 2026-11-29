@@ -2947,7 +2947,7 @@
     "São apresentadas as primeiras 12 parcelas. Os valores são arredondados para o cêntimo mais próximo; o pagamento inicia-se 6 meses após a obtenção do empréstimo.": "São apresentadas as primeiras 12 parcelas. Os valores são arredondados para o cêntimo mais próximo; o pagamento inicia-se 6 meses após a obtenção do empréstimo.",
     "Página 2 de 2 do contrato de empréstimo legal": "Página 2 de 2 do contrato de empréstimo legal",
     "ASSINATURA DO BENEFICIÁRIO": "ASSINATURA DO BENEFICIÁRIO",
-    "Registar consulta": "Registar consulta",
+    "Registar consulta":
     "Não foi possível carregar os dados. Atualize a página.": "Não foi possível carregar os dados. Atualize a página."
   },
   "en": {
