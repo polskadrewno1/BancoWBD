@@ -799,13 +799,13 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       </div>
       <h2 id="transferConfirmTitle">Confirme a operação</h2>
       <p class="transfer-confirm-amount" id="confirmTransferAmount">—</p>
-      <div class="transfer-confirm-row"><span>Identificador atribuído à conta</span><strong id="confirmOwnIban">—</strong></div>
-      <div class="transfer-confirm-row"><span>Nome do beneficiário</span><strong id="confirmRecipientName">—</strong></div>
-      <div class="transfer-confirm-row"><span>Conta IE ou IBAN</span><strong id="confirmRecipientIban">—</strong></div>
-      <div class="transfer-confirm-row"><span>Nome do 1º titular da conta</span><strong id="confirmAccountHolder">—</strong></div>
-      <div class="transfer-confirm-row"><span>Tipo de transferência</span><strong id="confirmTransferType">—</strong></div>
-      <div class="transfer-confirm-row"><span>Data de transferência</span><strong id="confirmTransferDate">—</strong></div>
-      <div class="transfer-confirm-row"><span>Transferência imediata</span><strong id="confirmImmediateTransfer">Não</strong></div>
+      <div class="transfer-confirm-row"><span>Identificador atribuído à conta</span><strong id="confirmOwnIban" data-i18n-source="">—</strong></div>
+      <div class="transfer-confirm-row"><span>Nome do beneficiário</span><strong id="confirmRecipientName" data-i18n-source="">—</strong></div>
+      <div class="transfer-confirm-row"><span>Conta IE ou IBAN</span><strong id="confirmRecipientIban" data-i18n-source="">—</strong></div>
+      <div class="transfer-confirm-row"><span>Nome do 1º titular da conta</span><strong id="confirmAccountHolder" data-i18n-source="">—</strong></div>
+      <div class="transfer-confirm-row"><span>Tipo de transferência</span><strong id="confirmTransferType" data-i18n-source="">—</strong></div>
+      <div class="transfer-confirm-row"><span>Data de transferência</span><strong id="confirmTransferDate" data-i18n-source="">—</strong></div>
+      <div class="transfer-confirm-row"><span>Transferência imediata</span><strong id="confirmImmediateTransfer" data-i18n-source="">Não</strong></div>
       <button id="confirmTransferButton" type="button" class="transfer-confirm-button">Confirmar e ativar</button>
     </section>
 
@@ -1288,9 +1288,17 @@ function abrirConfirmacaoTransferencia() {
   const accountOwnerName = currentUser?.user_metadata?.full_name ||
     currentUser?.user_metadata?.name || approvedRequest?.nome_completo || "";
   document.getElementById("confirmAccountHolder").textContent = accountOwnerName || "—";
-  document.getElementById("confirmTransferType").textContent = transferDraft.type;
-  document.getElementById("confirmTransferDate").textContent = new Date().toLocaleDateString("pt-PT");
-  document.getElementById("confirmImmediateTransfer").textContent = transferDraft.immediate ? "Sim" : "Não";
+  const typeValue = document.getElementById("confirmTransferType");
+  typeValue.dataset.i18nSource = transferDraft.type;
+  typeValue.textContent = window.intereuropaTranslate ? window.intereuropaTranslate(transferDraft.type) : transferDraft.type;
+  const dateValue = document.getElementById("confirmTransferDate");
+  const dateSource = new Date().toLocaleDateString("pt-PT");
+  dateValue.dataset.i18nSource = dateSource;
+  dateValue.textContent = dateSource;
+  const immediateValue = document.getElementById("confirmImmediateTransfer");
+  const immediateSource = transferDraft.immediate ? "Sim" : "Não";
+  immediateValue.dataset.i18nSource = immediateSource;
+  immediateValue.textContent = window.intereuropaTranslate ? window.intereuropaTranslate(immediateSource) : immediateSource;
   document.getElementById("transferFormView").classList.add("hidden");
   document.getElementById("transferConfirmView").classList.remove("hidden");
   document.getElementById("transferResultView").classList.add("hidden");
