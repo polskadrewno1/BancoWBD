@@ -2070,7 +2070,25 @@
     }
     nodes.forEach(node => {
       if (!originalTextNodes.has(node)) originalTextNodes.set(node, node.nodeValue);
-      node.nodeValue = translateText(originalTextNodes.get(node), dict);
+      const original = originalTextNodes.get(node);
+      if (node.parentElement && node.parentElement.closest("#editableContractBody") && original.includes("\n")) {
+        // Translate only the labels at the start of each dynamic line on page 1,
+        // preserving the customer's values exactly as displayed.
+        node.nodeValue = original.split("\n").map(line => {
+          const clean = line.trim();
+          if (!clean) return line;
+          if (dict[clean]) return line.replace(clean, dict[clean]);
+          for (const source of Object.keys(dict)) {
+            if (source.endsWith(":") && clean.startsWith(source)) {
+              const leading = line.match(/^\s*/)[0];
+              return leading + dict[source] + clean.slice(source.length);
+            }
+          }
+          return line;
+        }).join("\n");
+      } else {
+        node.nodeValue = translateText(original, dict);
+      }
     });
 
     // Le libellé « Carte » du menu est actualisé explicitement à chaque changement de langue.
