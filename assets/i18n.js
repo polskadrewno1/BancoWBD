@@ -2113,7 +2113,7 @@
     const contractPageThreeHeading = document.querySelector("#docs > section.paper:nth-of-type(3) > .center");
     const contractPageThreeHeadingSource = "CONTRATO DE EMPRÉSTIMO ELETRÓNICO";
     if (contractPageThreeHeading) {
-      contractPageThreeHeading.textContent = dict[contractPageThreeHeadingSource] || contractPageThreeHeadingSource;
+      contractPageThreeHeading.textContent = dict["Contrato de Empréstimo Eletrónico"] || dict[contractPageThreeHeadingSource] || contractPageThreeHeadingSource;
     }
 
     // Le libellé « Carte » du menu est actualisé explicitement à chaque changement de langue.
