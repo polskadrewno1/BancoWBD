@@ -2116,13 +2116,6 @@
       contractPageThreeHeading.textContent = dict["Contrato de Empréstimo Eletrónico"] || dict[contractPageThreeHeadingSource] || contractPageThreeHeadingSource;
     }
 
-    // Le libellé « Carte » du menu est actualisé explicitement à chaque changement de langue.
-    const debitMenuButton = document.querySelector('button[data-demo-action="debit"]');
-    if (debitMenuButton) {
-      const cardLabel = dict["Carte"] || "Carte";
-      if (debitMenuButton.textContent.trim() !== cardLabel) debitMenuButton.textContent = cardLabel;
-    }
-
     // Tradução direta do texto do aviso, independentemente do processamento geral dos nós.
     const fundingNoticeSource = "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.";
     const fundingNotice = document.querySelector(".pedido-aviso");
