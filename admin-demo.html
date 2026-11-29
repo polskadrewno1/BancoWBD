@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Administração | INTEREUROPA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <style>
 * { box-sizing: border-box; }
@@ -619,6 +620,125 @@ async function carregarClientes() {
       addAction("Desbloquear cliente", "unblock",
         "Desbloquear este cliente e reativar o acesso à conta?");
     }
+
+    // Controlo individual da visibilidade do documento de simulação.
+    const docPanel = document.createElement("div");
+    docPanel.className = "bank-section";
+    docPanel.style.marginTop = "14px";
+    const docTitle = document.createElement("h4");
+    docTitle.textContent = "Documento digital do cliente";
+    docPanel.appendChild(docTitle);
+    const docStatus = document.createElement("p");
+    docStatus.textContent = "A verificar pedido aprovado...";
+    docPanel.appendChild(docStatus);
+    const docActions = document.createElement("div");
+    docActions.style.display = "flex";
+    docActions.style.flexWrap = "wrap";
+    docActions.style.gap = "8px";
+    docPanel.appendChild(docActions);
+
+    const { data: approvedDoc, error: approvedDocError } = await client
+      .from("demandes_financement")
+      .select("id,user_id,nome_completo,idade,pais,cidade,montant_approuve,prazo_reembolso,statut,contrato_visivel,date_creation")
+      .eq("user_id", clientData.id)
+      .eq("statut", "aprovada")
+      .order("date_creation", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (approvedDocError) {
+      docStatus.textContent = "Não foi possível verificar o documento: " + approvedDocError.message;
+    } else if (!approvedDoc) {
+      docStatus.textContent = "Sem pedido aprovado. O documento permanece indisponível.";
+    } else {
+      const visible = approvedDoc.contrato_visivel === true;
+      docStatus.textContent = visible
+        ? "Acesso ao documento: autorizado pelo administrador."
+        : "Acesso ao documento: não autorizado.";
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.textContent = visible ? "Retirar acesso ao documento" : "Autorizar visualização do documento";
+      toggle.addEventListener("click", async () => {
+        if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+          alert("Acesso não autorizado.");
+          return;
+        }
+        const next = !visible;
+        if (!confirm(next
+          ? "Autorizar este cliente a consultar a simulação do financiamento aprovado?"
+          : "Retirar a autorização de consulta deste documento?")) return;
+        toggle.disabled = true;
+        const { error } = await client.from("demandes_financement")
+          .update({ contrato_visivel: next })
+          .eq("id", approvedDoc.id);
+        if (error) {
+          alert("Não foi possível alterar a autorização: " + error.message);
+          toggle.disabled = false;
+          return;
+        }
+        await carregarClientes();
+      });
+      docActions.appendChild(toggle);
+
+      const pdfButton = document.createElement("button");
+      pdfButton.type = "button";
+      pdfButton.textContent = "Descarregar PDF";
+      pdfButton.addEventListener("click", () => {
+        if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+          alert("Acesso não autorizado.");
+          return;
+        }
+        if (!window.jspdf?.jsPDF) {
+          alert("Não foi possível carregar o gerador de PDF. Atualize a página.");
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+        const euro = value => Number(value || 0).toLocaleString("pt-PT", {style:"currency",currency:"EUR"});
+        const amount = Number(approvedDoc.montant_approuve || 0);
+        const months = Math.max(1, Math.floor(Number(approvedDoc.prazo_reembolso) || 1));
+        const rate = 0.03 / 12;
+        const payment = rate === 0 ? amount / months : amount * rate / (1 - Math.pow(1 + rate, -months));
+        let y = 18;
+        const line = (txt, size=11) => {
+          pdf.setFontSize(size);
+          const wrapped = pdf.splitTextToSize(String(txt), 175);
+          if (y + wrapped.length * 6 > 280) { pdf.addPage(); y = 18; }
+          pdf.text(wrapped, 17, y);
+          y += wrapped.length * 6 + 2;
+        };
+        pdf.setFont("helvetica","bold");
+        line("INTEREUROPA — CÓPIA DE SIMULAÇÃO FINANCEIRA",16);
+        pdf.setFont("helvetica","normal");
+        line("DOCUMENTO DEMONSTRATIVO — NÃO É CONTRATO, APROVAÇÃO LEGAL OU COMPROVATIVO DE DESEMBOLSO",9);
+        line("Cliente: " + (approvedDoc.nome_completo || clientData.nome || "—"));
+        line("E-mail: " + (clientData.email || "—"));
+        line("Pedido: " + approvedDoc.id);
+        line("Estado registado: " + approvedDoc.statut);
+        line("Montante aprovado registado: " + euro(amount));
+        line("Montante disponível: não determinado por este documento");
+        line("Prazo indicado: " + months + " meses");
+        line("Taxa nominal anual usada apenas para simulação: 3%");
+        line("Prestação mensal estimada: " + euro(payment));
+        line("");
+        line("PLANO DE AMORTIZAÇÃO ESTIMADO",13);
+        line("Mês       Prestação       Juros       Capital       Saldo");
+        let balance = amount;
+        for (let m=1; m<=months; m++) {
+          const interest = balance * rate;
+          let capital = payment - interest;
+          let installment = payment;
+          if (m === months) { capital = balance; installment = capital + interest; }
+          balance = Math.max(0, balance - capital);
+          if (m <= 12) line([String(m).padEnd(9), euro(installment).padEnd(17), euro(interest).padEnd(14), euro(capital).padEnd(15), euro(balance)].join(" "));
+        }
+        line("");
+        line("Esta cópia contém dados fornecidos para fins de demonstração e cálculo estimativo. Não constitui proposta vinculativa, contrato de crédito, assinatura, garantia de concessão ou confirmação de transferência de fundos.");
+        pdf.save("simulacao-" + String(clientData.id).slice(0,8) + ".pdf");
+      });
+      docActions.appendChild(pdfButton);
+    }
+    card.appendChild(docPanel);
 
     card.appendChild(actions);
     clientsList.appendChild(card);
