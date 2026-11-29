@@ -701,10 +701,10 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
     <h2>Menu</h2>
     <div class="demo-menu-list">
       <button type="button" data-demo-action="mbway">MB WAY</button>
-      <button type="button" data-demo-action="load">Carregar</button>
+      <button type="button" data-demo-action="simulate-credit">Simular Crédito Pessoal</button>
       <button type="button" data-demo-action="documents">Documentos Digitais</button>
       <button type="button" data-demo-action="more">Mais opções</button>
-      <button type="button" data-demo-action="configure">Configure o que vê</button>
+      <button type="button" data-demo-action="insurance">Contratar Seguros</button>
       <button type="button" data-demo-action="debit">Débito | *8539</button>
     </div>
     <div class="demo-menu-account-actions">
@@ -806,7 +806,8 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       <div class="transfer-confirm-row"><span>Tipo de transferência</span><strong id="confirmTransferType" data-i18n-source="">—</strong></div>
       <div class="transfer-confirm-row"><span>Data de transferência</span><strong id="confirmTransferDate" data-i18n-source="">—</strong></div>
       <div class="transfer-confirm-row"><span>Transferência imediata</span><strong id="confirmImmediateTransfer" data-i18n-source="">Não</strong></div>
-      <button id="confirmTransferButton" type="button" class="transfer-confirm-button">Confirmar e ativar</button>
+      <button id="confirmTransferButton" type="button" class="transfer-confirm-button">Continuar</button>
+      <p id="transferConfirmMessage" class="notice" role="status" aria-live="polite"></p>
     </section>
 
     <div id="transferResultView" class="hidden transfer-timeline-card" role="status" aria-live="polite">
@@ -1319,6 +1320,19 @@ function cancelarConfirmacaoTransferencia() {
 
 function confirmarAtivacaoTransferencia() {
   if (!transferDraft) return;
+  const lang = transferDraft.lang || localStorage.getItem("intereuropa_language") || "pt";
+  const insufficient = {
+    pt:"Fundos insuficientes.", de:"Unzureichendes Guthaben.", pl:"Niewystarczające środki.",
+    es:"Fondos insuficientes.", it:"Fondi insufficienti.", el:"Ανεπαρκή κεφάλαια.",
+    sk:"Nedostatok finančných prostriedkov.", hr:"Nedovoljno sredstava.", fr:"Fonds insuffisants.", en:"Insufficient funds."
+  };
+  const available = approvedRequest ? Number(approvedRequest.montant_approuve) : 0;
+  const message = document.getElementById("transferConfirmMessage");
+  if (!(available > 0) || transferDraft.amount > available) {
+    if (message) message.textContent = insufficient[lang] || insufficient.pt;
+    return;
+  }
+  if (message) message.textContent = "";
   const recipientIbanElement = document.getElementById("transferRecipientIban");
   if (recipientIbanElement) recipientIbanElement.textContent = formatIbanDisplay(transferDraft.iban);
   document.getElementById("transferConfirmView").classList.add("hidden");
@@ -1352,9 +1366,8 @@ async function enviarPedidoTransferencia(event) {
   const accountHolder = currentUser?.user_metadata?.full_name ||
     currentUser?.user_metadata?.name || approvedRequest?.nome_completo || "";
 
-  if (!approvedRequest || !(Number(approvedRequest.montant_approuve) > 0) ||
-      !Number.isFinite(amount) || amount <= 0 || amount > Number(approvedRequest.montant_approuve)) {
-    if (message) message.textContent = insufficient[lang] || insufficient.pt;
+  if (!Number.isFinite(amount) || amount <= 0) {
+    if (message) message.textContent = errors[lang] || errors.pt;
     return;
   }
   if (name.length < 2 || iban.replace(/\s/g, "").length < 15 ||
@@ -1363,7 +1376,9 @@ async function enviarPedidoTransferencia(event) {
     return;
   }
 
-  transferDraft = {amount,name,iban,bic,type,immediate,accountHolder};
+  transferDraft = {amount,name,iban,bic,type,immediate,accountHolder,lang};
+  const confirmMessage = document.getElementById("transferConfirmMessage");
+  if (confirmMessage) confirmMessage.textContent = "";
   if (message) message.textContent = "";
   abrirConfirmacaoTransferencia();
 }
@@ -1414,8 +1429,13 @@ function executarAcaoDemo(action) {
     ? "Activez votre carte pour consulter les informations de votre carte bancaire."
     : "Commandez votre carte pour profiter de toutes les fonctionnalités de votre espace client.");
   if (action === "insurance") return mostrarDemoAviso("Pretende contratar um seguro? Contacte a INTEREUROPA para obter mais informações.");
+  if (action === "simulate-credit") {
+    if (approvedRequest) return mostrarDemoAviso("Já existe um financiamento aprovado nesta conta. Não é possível apresentar um novo pedido.");
+    window.location.href = "inscricao.html?source=client";
+    return;
+  }
   if (action === "more") { abrirDemoPanel("demoMorePanel"); return; }
-  if (action === "documents" || action === "load" || action === "configure") return;
+  if (action === "documents") return;
 }
 document.addEventListener("click", event => {
   const actionButton = event.target.closest("[data-demo-action]");
