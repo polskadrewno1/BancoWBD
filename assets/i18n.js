@@ -3400,6 +3400,167 @@
     translations[language]["SIMULAÇÃO"] = value;
   }
 
+
+  // Traductions complètes du contrat électronique (10 langues).
+  const contractTranslations = {
+    en: {
+      "Contrato de Empréstimo Eletrónico":"Electronic Loan Agreement",
+      "Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Loan agreement governed by the applicable legislation in Portugal.",
+      "CONTRAT DU PRÊT ÉLECTRONIQUE":"ELECTRONIC LOAN AGREEMENT","BANCO INTEREUROPA":"INTEREUROPA BANK",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ARTICLE 1 — IDENTIFICATION OF THE INDICATED ENTITY",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Indicated representative: Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Indicated position: Chief Executive Officer (CEO)",
+      "NIPC indicado: 408 903 010":"Indicated company tax number: 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Indicated address: Avenida da Liberdade, No. 249, 1250-143 Lisbon, Portugal.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ARTICLE 2 — CLIENT DETAILS","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ARTICLE 3 — LOAN PARAMETERS",
+      "Total estimado a pagar:":"Estimated total payable:","Juros estimados:":"Estimated interest:",
+      "TABELA DE DEPRECIAÇÃO":"AMORTIZATION TABLE","Mês":"Month","Prestação":"Instalment","Juros":"Interest","Capital":"Principal","Saldo restante":"Outstanding balance",
+      "Página 1 de 3 do contrato":"Page 1 of 3 of the agreement","Página 2 de 3 do contrato":"Page 2 of 3 of the agreement",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"DRAFT CONTRACTUAL CLAUSES — SUBJECT TO VALIDATION",
+      "Page 3 de 3 — Projet de clauses à valider":"Page 3 of 3 — Draft clauses subject to validation",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"My confirmation will be recorded electronically and associated with my account, the document version, and the date and time of the operation.",
+      "Registar consulta":"Record consultation","ASSINATURA DO BENEFICIÁRIO":"BENEFICIARY CONFIRMATION",
+      "Voltar à área de cliente":"Back to client area"
+    },
+    fr: {
+      "Contrato de Empréstimo Eletrónico":"Contrat de prêt électronique",
+      "Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Contrat de prêt régi par la législation applicable au Portugal.",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ARTICLE 1 — IDENTIFICATION DE L’ENTITÉ INDIQUÉE",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Mandataire indiqué : Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Fonction indiquée : Président de la direction exécutive (CEO)",
+      "NIPC indicado: 408 903 010":"NIPC indiqué : 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Adresse indiquée : Avenida da Liberdade, n° 249, 1250-143 Lisbonne, Portugal.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ARTICLE 2 — DONNÉES DU CLIENT","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ARTICLE 3 — PARAMÈTRES DU PRÊT",
+      "TABELA DE DEPRECIAÇÃO":"TABLEAU D’AMORTISSEMENT","Mês":"Mois","Prestação":"Mensualité","Juros":"Intérêts","Capital":"Capital","Saldo restante":"Solde restant",
+      "Página 1 de 3 do contrato":"Page 1 sur 3 du contrat","Página 2 de 3 do contrato":"Page 2 sur 3 du contrat",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"PROJET DE CLAUSES CONTRACTUELLES — À VALIDER",
+      "Page 3 de 3 — Projet de clauses à valider":"Page 3 sur 3 — Projet de clauses à valider",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Ma confirmation sera enregistrée électroniquement et associée à mon compte, à la version du document ainsi qu’à la date et à l’heure de l’opération.",
+      "Registar consulta":"Enregistrer la consultation","ASSINATURA DO BENEFICIÁRIO":"CONFIRMATION DU BÉNÉFICIAIRE","Voltar à área de cliente":"Retour à l’espace client"
+    },
+    de: {
+      "Contrato de Empréstimo Eletrónico":"Elektronischer Darlehensvertrag","Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Darlehensvertrag gemäß den in Portugal geltenden Rechtsvorschriften.",
+      "CONTRAT DU PRÊT ÉLECTRONIQUE":"ELEKTRONISCHER DARLEHENSVERTRAG","BANCO INTEREUROPA":"BANK INTEREUROPA",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ARTIKEL 1 — ANGABEN ZUR BEZEICHNETEN EINRICHTUNG",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Angegebener Vertreter: Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Angegebene Funktion: Vorsitzender der Geschäftsleitung (CEO)",
+      "NIPC indicado: 408 903 010":"Angegebene Unternehmenssteuernummer: 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Angegebene Anschrift: Avenida da Liberdade, Nr. 249, 1250-143 Lissabon, Portugal.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ARTIKEL 2 — KUNDENDATEN","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ARTIKEL 3 — DARLEHENSPARAMETER",
+      "Total estimado a pagar:":"Geschätzter Gesamtbetrag:","Juros estimados:":"Geschätzte Zinsen:",
+      "TABELA DE DEPRECIAÇÃO":"TILGUNGSPLAN","Mês":"Monat","Prestação":"Rate","Juros":"Zinsen","Capital":"Tilgung","Saldo restante":"Restschuld",
+      "Página 1 de 3 do contrato":"Seite 1 von 3 des Vertrags","Página 2 de 3 do contrato":"Seite 2 von 3 des Vertrags",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"ENTWURF DER VERTRAGSKLAUSELN — ZU PRÜFEN",
+      "Page 3 de 3 — Projet de clauses à valider":"Seite 3 von 3 — Klauselentwurf zur Prüfung",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Meine Bestätigung wird elektronisch erfasst und meinem Konto, der Dokumentversion sowie Datum und Uhrzeit des Vorgangs zugeordnet.",
+      "Registar consulta":"Einsicht bestätigen","ASSINATURA DO BENEFICIÁRIO":"BESTÄTIGUNG DES BEGÜNSTIGTEN","Voltar à área de cliente":"Zurück zum Kundenbereich"
+    },
+    pl: {
+      "Contrato de Empréstimo Eletrónico":"Elektroniczna umowa pożyczki","Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Umowa pożyczki podlegająca przepisom obowiązującym w Portugalii.",
+      "CONTRAT DU PRÊT ÉLECTRONIQUE":"ELEKTRONICZNA UMOWA POŻYCZKI","BANCO INTEREUROPA":"BANK INTEREUROPA",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ARTYKUŁ 1 — DANE WSKAZANEGO PODMIOTU",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Wskazany pełnomocnik: Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Wskazana funkcja: Prezes Zarządu (CEO)",
+      "NIPC indicado: 408 903 010":"Wskazany numer podatkowy: 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Wskazany adres: Avenida da Liberdade 249, 1250-143 Lizbona, Portugalia.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ARTYKUŁ 2 — DANE KLIENTA","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ARTYKUŁ 3 — PARAMETRY POŻYCZKI",
+      "Total estimado a pagar:":"Szacunkowa kwota do spłaty:","Juros estimados:":"Szacowane odsetki:",
+      "TABELA DE DEPRECIAÇÃO":"HARMONOGRAM SPŁAT","Mês":"Miesiąc","Prestação":"Rata","Juros":"Odsetki","Capital":"Kapitał","Saldo restante":"Pozostałe saldo",
+      "Página 1 de 3 do contrato":"Strona 1 z 3 umowy","Página 2 de 3 do contrato":"Strona 2 z 3 umowy",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"PROJEKT KLAUZUL UMOWNYCH — DO WERYFIKACJI",
+      "Page 3 de 3 — Projet de clauses à valider":"Strona 3 z 3 — Projekt klauzul do weryfikacji",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Moje potwierdzenie zostanie zapisane elektronicznie i powiązane z moim kontem, wersją dokumentu oraz datą i godziną operacji.",
+      "Registar consulta":"Potwierdź zapoznanie się","ASSINATURA DO BENEFICIÁRIO":"POTWIERDZENIE BENEFICJENTA","Voltar à área de cliente":"Powrót do strefy klienta"
+    },
+    es: {
+      "Contrato de Empréstimo Eletrónico":"Contrato de préstamo electrónico","Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Contrato de préstamo sujeto a la legislación aplicable en Portugal.",
+      "CONTRAT DU PRÊT ÉLECTRONIQUE":"CONTRATO DE PRÉSTAMO ELECTRÓNICO","BANCO INTEREUROPA":"BANCO INTEREUROPA",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ARTÍCULO 1 — IDENTIFICACIÓN DE LA ENTIDAD INDICADA",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Representante indicado: Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Cargo indicado: Presidente de la Dirección Ejecutiva (CEO)",
+      "NIPC indicado: 408 903 010":"Número fiscal indicado: 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Dirección indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ARTÍCULO 2 — DATOS DEL CLIENTE","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ARTÍCULO 3 — PARÁMETROS DEL PRÉSTAMO",
+      "Total estimado a pagar:":"Total estimado a pagar:","Juros estimados:":"Intereses estimados:",
+      "TABELA DE DEPRECIAÇÃO":"TABLA DE AMORTIZACIÓN","Mês":"Mes","Prestação":"Cuota","Juros":"Intereses","Capital":"Capital","Saldo restante":"Saldo pendiente",
+      "Página 1 de 3 do contrato":"Página 1 de 3 del contrato","Página 2 de 3 do contrato":"Página 2 de 3 del contrato",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"PROYECTO DE CLÁUSULAS CONTRACTUALES — PENDIENTE DE VALIDACIÓN",
+      "Page 3 de 3 — Projet de clauses à valider":"Página 3 de 3 — Proyecto de cláusulas pendiente de validación",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Mi confirmación quedará registrada electrónicamente y vinculada a mi cuenta, a la versión del documento y a la fecha y hora de la operación.",
+      "Registar consulta":"Registrar consulta","ASSINATURA DO BENEFICIÁRIO":"CONFIRMACIÓN DEL BENEFICIARIO","Voltar à área de cliente":"Volver al área de cliente"
+    },
+    it: {
+      "Contrato de Empréstimo Eletrónico":"Contratto di prestito elettronico","Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Contratto di prestito regolato dalla legislazione applicabile in Portogallo.",
+      "CONTRAT DU PRÊT ÉLECTRONIQUE":"CONTRATTO DI PRESTITO ELETTRONICO","BANCO INTEREUROPA":"BANCA INTEREUROPA",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ARTICOLO 1 — IDENTIFICAZIONE DELL’ENTE INDICATO",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Rappresentante indicato: Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Ruolo indicato: Presidente della Direzione Esecutiva (CEO)",
+      "NIPC indicado: 408 903 010":"Numero fiscale indicato: 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Indirizzo indicato: Avenida da Liberdade, n. 249, 1250-143 Lisbona, Portogallo.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ARTICOLO 2 — DATI DEL CLIENTE","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ARTICOLO 3 — PARAMETRI DEL PRESTITO",
+      "Total estimado a pagar:":"Totale stimato da pagare:","Juros estimados:":"Interessi stimati:",
+      "TABELA DE DEPRECIAÇÃO":"PIANO DI AMMORTAMENTO","Mês":"Mese","Prestação":"Rata","Juros":"Interessi","Capital":"Capitale","Saldo restante":"Saldo residuo",
+      "Página 1 de 3 do contrato":"Pagina 1 di 3 del contratto","Página 2 de 3 do contrato":"Pagina 2 di 3 del contratto",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"BOZZA DI CLAUSOLE CONTRATTUALI — DA CONVALIDARE",
+      "Page 3 de 3 — Projet de clauses à valider":"Pagina 3 di 3 — Bozza di clausole da convalidare",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"La mia conferma sarà registrata elettronicamente e associata al mio account, alla versione del documento e alla data e ora dell’operazione.",
+      "Registar consulta":"Registra consultazione","ASSINATURA DO BENEFICIÁRIO":"CONFERMA DEL BENEFICIARIO","Voltar à área de cliente":"Torna all’area clienti"
+    },
+    el: {
+      "Contrato de Empréstimo Eletrónico":"Ηλεκτρονική σύμβαση δανείου","Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Σύμβαση δανείου σύμφωνα με την ισχύουσα νομοθεσία στην Πορτογαλία.",
+      "CONTRAT DU PRÊT ÉLECTRONIQUE":"ΗΛΕΚΤΡΟΝΙΚΗ ΣΥΜΒΑΣΗ ΔΑΝΕΙΟΥ","BANCO INTEREUROPA":"ΤΡΑΠΕΖΑ INTEREUROPA",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ΑΡΘΡΟ 1 — ΣΤΟΙΧΕΙΑ ΤΟΥ ΔΗΛΩΘΕΝΤΟΣ ΦΟΡΕΑ",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Δηλωμένος εκπρόσωπος: Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Δηλωμένη θέση: Πρόεδρος Εκτελεστικής Διεύθυνσης (CEO)",
+      "NIPC indicado: 408 903 010":"Δηλωμένος φορολογικός αριθμός: 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Δηλωμένη διεύθυνση: Avenida da Liberdade 249, 1250-143 Λισαβόνα, Πορτογαλία.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ΑΡΘΡΟ 2 — ΣΤΟΙΧΕΙΑ ΠΕΛΑΤΗ","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ΑΡΘΡΟ 3 — ΠΑΡΑΜΕΤΡΟΙ ΔΑΝΕΙΟΥ",
+      "Total estimado a pagar:":"Εκτιμώμενο συνολικό πληρωτέο:","Juros estimados:":"Εκτιμώμενοι τόκοι:",
+      "TABELA DE DEPRECIAÇÃO":"ΠΙΝΑΚΑΣ ΑΠΟΠΛΗΡΩΜΗΣ","Mês":"Μήνας","Prestação":"Δόση","Juros":"Τόκοι","Capital":"Κεφάλαιο","Saldo restante":"Υπόλοιπο",
+      "Página 1 de 3 do contrato":"Σελίδα 1 από 3 της σύμβασης","Página 2 de 3 do contrato":"Σελίδα 2 από 3 της σύμβασης",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"ΣΧΕΔΙΟ ΣΥΜΒΑΤΙΚΩΝ ΟΡΩΝ — ΠΡΟΣ ΕΠΙΚΥΡΩΣΗ",
+      "Page 3 de 3 — Projet de clauses à valider":"Σελίδα 3 από 3 — Σχέδιο όρων προς επικύρωση",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Η επιβεβαίωσή μου θα καταγραφεί ηλεκτρονικά και θα συνδεθεί με τον λογαριασμό μου, την έκδοση του εγγράφου και την ημερομηνία και ώρα της ενέργειας.",
+      "Registar consulta":"Καταχώριση προβολής","ASSINATURA DO BENEFICIÁRIO":"ΕΠΙΒΕΒΑΙΩΣΗ ΔΙΚΑΙΟΥΧΟΥ","Voltar à área de cliente":"Επιστροφή στην περιοχή πελάτη"
+    },
+    sk: {
+      "Contrato de Empréstimo Eletrónico":"Elektronická úverová zmluva","Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Úverová zmluva podľa právnych predpisov platných v Portugalsku.",
+      "CONTRAT DU PRÊT ÉLECTRONIQUE":"ELEKTRONICKÁ ÚVEROVÁ ZMLUVA","BANCO INTEREUROPA":"BANKA INTEREUROPA",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ČLÁNOK 1 — IDENTIFIKÁCIA UVEDENÉHO SUBJEKTU",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Uvedený zástupca: Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Uvedená funkcia: Predseda výkonného vedenia (CEO)",
+      "NIPC indicado: 408 903 010":"Uvedené daňové číslo: 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Uvedená adresa: Avenida da Liberdade 249, 1250-143 Lisabon, Portugalsko.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ČLÁNOK 2 — ÚDAJE KLIENTA","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ČLÁNOK 3 — PARAMETRE ÚVERU",
+      "Total estimado a pagar:":"Odhadovaná celková suma na úhradu:","Juros estimados:":"Odhadované úroky:",
+      "TABELA DE DEPRECIAÇÃO":"SPLÁTKOVÝ KALENDÁR","Mês":"Mesiac","Prestação":"Splátka","Juros":"Úroky","Capital":"Istina","Saldo restante":"Zostatok",
+      "Página 1 de 3 do contrato":"Strana 1 z 3 zmluvy","Página 2 de 3 do contrato":"Strana 2 z 3 zmluvy",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"NÁVRH ZMLUVNÝCH USTANOVENÍ — NA OVERENIE",
+      "Page 3 de 3 — Projet de clauses à valider":"Strana 3 z 3 — Návrh ustanovení na overenie",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Moje potvrdenie bude zaznamenané elektronicky a priradené k môjmu účtu, verzii dokumentu, dátumu a času operácie.",
+      "Registar consulta":"Potvrdiť oboznámenie","ASSINATURA DO BENEFICIÁRIO":"POTVRDENIE PRÍJEMCU","Voltar à área de cliente":"Späť do klientskej zóny"
+    },
+    hr: {
+      "Contrato de Empréstimo Eletrónico":"Elektronički ugovor o zajmu","Contrato de empréstimo aprovado de acordo com a legislação aplicável em Portugal.":"Ugovor o zajmu u skladu s propisima koji vrijede u Portugalu.",
+      "CONTRAT DU PRÊT ÉLECTRONIQUE":"ELEKTRONIČKI UGOVOR O ZAJMU","BANCO INTEREUROPA":"BANKA INTEREUROPA",
+      "ARTIGO 1.º — IDENTIFICAÇÃO DA ENTIDADE INDICADA":"ČLANAK 1. — IDENTIFIKACIJA NAVEDENOG SUBJEKTA",
+      "Mandatário indicado: Nuno Pedro da Silva do Carmo Vaz":"Navedeni zastupnik: Nuno Pedro da Silva do Carmo Vaz",
+      "Função indicada: Presidente da Direção Executiva (CEO)":"Navedena funkcija: Predsjednik izvršne uprave (CEO)",
+      "NIPC indicado: 408 903 010":"Navedeni porezni broj: 408 903 010",
+      "Morada indicada: Avenida da Liberdade, n.º 249, 1250-143 Lisboa, Portugal.":"Navedena adresa: Avenida da Liberdade 249, 1250-143 Lisabon, Portugal.",
+      "ARTIGO 2.º — DADOS DO CLIENTE":"ČLANAK 2. — PODACI O KLIJENTU","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ČLANAK 3. — PARAMETRI ZAJMA",
+      "Total estimado a pagar:":"Procijenjeni ukupni iznos za plaćanje:","Juros estimados:":"Procijenjene kamate:",
+      "TABELA DE DEPRECIAÇÃO":"OTPLATNI PLAN","Mês":"Mjesec","Prestação":"Rata","Juros":"Kamate","Capital":"Glavnica","Saldo restante":"Preostali iznos",
+      "Página 1 de 3 do contrato":"Stranica 1 od 3 ugovora","Página 2 de 3 do contrato":"Stranica 2 od 3 ugovora",
+      "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"NACRT UGOVORNIH ODREDBI — POTREBNA PROVJERA",
+      "Page 3 de 3 — Projet de clauses à valider":"Stranica 3 od 3 — Nacrt odredbi za provjeru",
+      "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"Moja će potvrda biti elektronički zabilježena i povezana s mojim računom, verzijom dokumenta te datumom i vremenom radnje.",
+      "Registar consulta":"Potvrdi pregled","ASSINATURA DO BENEFICIÁRIO":"POTVRDA KORISNIKA","Voltar à área de cliente":"Povratak u korisnički prostor"
+    }
+  };
+  for (const [language, entries] of Object.entries(contractTranslations)) {
+    Object.assign(translations[language], entries);
+  }
   for (const [language, entries] of Object.entries(documentPageExtraTranslations)) {
     Object.assign(translations[language], entries);
   }
