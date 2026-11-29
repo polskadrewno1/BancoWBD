@@ -6,9 +6,12 @@
     en: ["English", "en-GB"]
   };
   const translations = {
-    pt: {},
-    en: {},
+    pt: {
+      "Número do documento de identificação":"Número do documento de identificação:",},
+    en: {
+      "Número do documento de identificação":"Identification document number:",},
     de: {
+      "Número do documento de identificação":"Ausweisnummer:",
       "Início":"Startseite","Serviços":"Dienstleistungen","Financiamento":"Finanzierung","Área de cliente":"Kundenbereich","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"FINANZIERUNGSLÖSUNGEN","O futuro financeiro começa com uma nova experiência.":"Die finanzielle Zukunft beginnt mit einer neuen Erfahrung.",
       "Solicitar um empréstimo":"Finanzierung beantragen","Entrar na minha conta":"Bei meinem Konto anmelden","Conheça os nossos serviços":"Entdecken Sie unsere Dienstleistungen",
@@ -26,6 +29,7 @@
       "Finalidade do financiamento":"Verwendungszweck der Finanzierung","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Name der Bank"
     },
     pl: {
+      "Número do documento de identificação":"Numer dokumentu tożsamości:",
       "Início":"Strona główna","Serviços":"Usługi","Financiamento":"Finansowanie","Área de cliente":"Strefa klienta","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"ROZWIĄZANIA FINANSOWE","O futuro financeiro começa com uma nova experiência.":"Finansowa przyszłość zaczyna się od nowego doświadczenia.",
       "Solicitar um empréstimo":"Złóż wniosek o finansowanie",
@@ -44,6 +48,7 @@
       "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku"
     },
     es: {
+      "Número do documento de identificação":"Número del documento de identidad:",
       "Início":"Inicio","Serviços":"Servicios","Financiamento":"Financiación","Área de cliente":"Área de cliente","Contacto":"Contacto",
       "SOLUÇÕES DE FINANCIAMENTO":"SOLUCIONES DE FINANCIACIÓN","O futuro financeiro começa com uma nova experiência.":"El futuro financiero comienza con una nueva experiencia.",
       "Solicitar um empréstimo":"Solicitar financiación","Entrar na minha conta":"Acceder a mi cuenta","Conheça os nossos serviços":"Conozca nuestros servicios",
@@ -61,6 +66,7 @@
       "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco"
     },
     it: {
+      "Número do documento de identificação":"Numero del documento d’identità:",
       "Início":"Home","Serviços":"Servizi","Financiamento":"Finanziamento","Área de cliente":"Area clienti","Contacto":"Contatti",
       "SOLUÇÕES DE FINANCIAMENTO":"SOLUZIONI DI FINANZIAMENTO","O futuro financeiro começa com uma nova experiência.":"Il futuro finanziario inizia con una nuova esperienza.",
       "Solicitar um empréstimo":"Richiedere un finanziamento","Entrar na minha conta":"Accedi al mio account","Conheça os nossos serviços":"Scopri i nostri servizi",
@@ -78,6 +84,7 @@
       "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca"
     },
     el: {
+      "Número do documento de identificação":"Αριθμός εγγράφου ταυτοποίησης:",
       "Início":"Αρχική","Serviços":"Υπηρεσίες","Financiamento":"Χρηματοδότηση","Área de cliente":"Περιοχή πελατών","Contacto":"Επικοινωνία",
       "SOLUÇÕES DE FINANCIAMENTO":"ΛΥΣΕΙΣ ΧΡΗΜΑΤΟΔΟΤΗΣΗΣ","O futuro financeiro começa com uma nova experiência.":"Το οικονομικό μέλλον ξεκινά με μια νέα εμπειρία.",
       "Solicitar um empréstimo":"Αίτηση χρηματοδότησης","Entrar na minha conta":"Σύνδεση στον λογαριασμό μου","Conheça os nossos serviços":"Γνωρίστε τις υπηρεσίες μας",
@@ -95,6 +102,7 @@
       "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας"
     },
     sk: {
+      "Número do documento de identificação":"Číslo dokladu totožnosti:",
       "Início":"Domov","Serviços":"Služby","Financiamento":"Financovanie","Área de cliente":"Klientska zóna","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"RIEŠENIA FINANCOVANIA","O futuro financeiro começa com uma nova experiência.":"Finančná budúcnosť sa začína novou skúsenosťou.",
       "Solicitar um empréstimo":"Požiadať o financovanie","Entrar na minha conta":"Prihlásiť sa do účtu","Conheça os nossos serviços":"Spoznajte naše služby",
@@ -114,6 +122,7 @@
       "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase."
     },
     hr: {
+      "Número do documento de identificação":"Broj osobnog dokumenta:",
       "Início":"Početna","Serviços":"Usluge","Financiamento":"Financiranje","Área de cliente":"Korisničko područje","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"RJEŠENJA ZA FINANCIRANJE","O futuro financeiro começa com uma nova experiência.":"Financijska budućnost počinje novim iskustvom.",
       "Solicitar um empréstimo":"Zatražite financiranje","Entrar na minha conta":"Prijava na moj račun","Conheça os nossos serviços":"Upoznajte naše usluge",
@@ -131,6 +140,7 @@
       "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke"
     },
     fr: {
+      "Número do documento de identificação":"Numéro du document d’identification :",
       "Solicitar financiamento":"Demander un financement",
       "Início":"Accueil","Serviços":"Services","Financiamento":"Financement","Área de cliente":"Espace client","Contacto":"Contact",
       "SOLUÇÕES DE FINANCIAMENTO":"SOLUTIONS DE FINANCEMENT","O futuro financeiro começa com uma nova experiência.":"L’avenir financier commence par une nouvelle expérience.",
