@@ -2111,7 +2111,7 @@
 
     // Force explicitement le titre de la troisième page du contrat dans la langue active.
     const contractPageThreeHeading = document.querySelector("#docs > section.paper:nth-of-type(3) > .center");
-    const contractPageThreeHeadingSource = "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER";
+    const contractPageThreeHeadingSource = "CONTRATO DE EMPRÉSTIMO ELETRÓNICO";
     if (contractPageThreeHeading) {
       contractPageThreeHeading.textContent = dict[contractPageThreeHeadingSource] || contractPageThreeHeadingSource;
     }
