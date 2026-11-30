@@ -64,6 +64,71 @@ async function sendApprovalEmail(email: string, name: string) {
   }
 }
 
+
+const accountStatusMessages = {
+  pt: {
+    block: { subject: "A sua conta INTEREUROPA foi temporariamente bloqueada", text: "A sua conta INTEREUROPA foi temporariamente bloqueada pela administração. Durante este período, o acesso à sua área de cliente fica suspenso. Para obter informações adicionais, contacte a administração INTEREUROPA através dos canais oficiais de contacto.", html: "A sua conta INTEREUROPA foi temporariamente bloqueada pela administração. Durante este período, o acesso à sua área de cliente fica suspenso. Para obter informações adicionais, contacte a administração INTEREUROPA através dos canais oficiais de contacto." },
+    unblock: { subject: "A sua conta INTEREUROPA foi desbloqueada", text: "Informamos que a sua conta INTEREUROPA foi desbloqueada pela administração. O acesso à sua área de cliente está novamente disponível. Já pode iniciar sessão utilizando o seu endereço de e-mail e a sua palavra-passe habitual.", html: "Informamos que a sua conta INTEREUROPA foi desbloqueada pela administração. O acesso à sua área de cliente está novamente disponível. Já pode iniciar sessão utilizando o seu endereço de e-mail e a sua palavra-passe habitual." }
+  },
+  fr: {
+    block: { subject: "Votre compte INTEREUROPA a été temporairement bloqué", text: "Votre compte INTEREUROPA a été temporairement bloqué par l’administration. Pendant cette période, l’accès à votre espace client est suspendu. Pour obtenir des informations complémentaires, veuillez contacter l’administration INTEREUROPA par ses canaux officiels.", html: "Votre compte INTEREUROPA a été temporairement bloqué par l’administration. Pendant cette période, l’accès à votre espace client est suspendu. Pour obtenir des informations complémentaires, veuillez contacter l’administration INTEREUROPA par ses canaux officiels." },
+    unblock: { subject: "Votre compte INTEREUROPA a été débloqué", text: "Nous vous informons que votre compte INTEREUROPA a été débloqué par l’administration. L’accès à votre espace client est de nouveau disponible. Vous pouvez à présent vous connecter avec votre adresse e-mail et votre mot de passe habituels.", html: "Nous vous informons que votre compte INTEREUROPA a été débloqué par l’administration. L’accès à votre espace client est de nouveau disponible. Vous pouvez à présent vous connecter avec votre adresse e-mail et votre mot de passe habituels." }
+  },
+  en: {
+    block: { subject: "Your INTEREUROPA account has been temporarily blocked", text: "Your INTEREUROPA account has been temporarily blocked by the administration. During this period, access to your client area is suspended. For further information, please contact the INTEREUROPA administration through its official contact channels.", html: "Your INTEREUROPA account has been temporarily blocked by the administration. During this period, access to your client area is suspended. For further information, please contact the INTEREUROPA administration through its official contact channels." },
+    unblock: { subject: "Your INTEREUROPA account has been unblocked", text: "We inform you that your INTEREUROPA account has been unblocked by the administration. Access to your client area is available again. You may now sign in using your usual email address and password.", html: "We inform you that your INTEREUROPA account has been unblocked by the administration. Access to your client area is available again. You may now sign in using your usual email address and password." }
+  },
+  de: {
+    block: { subject: "Ihr INTEREUROPA-Konto wurde vorübergehend gesperrt", text: "Ihr INTEREUROPA-Konto wurde von der Verwaltung vorübergehend gesperrt. Während dieses Zeitraums ist der Zugang zu Ihrem Kundenbereich ausgesetzt. Für weitere Informationen wenden Sie sich bitte über die offiziellen Kontaktwege an die INTEREUROPA-Verwaltung.", html: "Ihr INTEREUROPA-Konto wurde von der Verwaltung vorübergehend gesperrt. Während dieses Zeitraums ist der Zugang zu Ihrem Kundenbereich ausgesetzt. Für weitere Informationen wenden Sie sich bitte über die offiziellen Kontaktwege an die INTEREUROPA-Verwaltung." },
+    unblock: { subject: "Ihr INTEREUROPA-Konto wurde entsperrt", text: "Wir informieren Sie, dass Ihr INTEREUROPA-Konto von der Verwaltung entsperrt wurde. Der Zugang zu Ihrem Kundenbereich ist wieder verfügbar. Sie können sich jetzt mit Ihrer gewohnten E-Mail-Adresse und Ihrem Passwort anmelden.", html: "Wir informieren Sie, dass Ihr INTEREUROPA-Konto von der Verwaltung entsperrt wurde. Der Zugang zu Ihrem Kundenbereich ist wieder verfügbar. Sie können sich jetzt mit Ihrer gewohnten E-Mail-Adresse und Ihrem Passwort anmelden." }
+  },
+  pl: {
+    block: { subject: "Twoje konto INTEREUROPA zostało tymczasowo zablokowane", text: "Twoje konto INTEREUROPA zostało tymczasowo zablokowane przez administrację. W tym czasie dostęp do strefy klienta jest zawieszony. Aby uzyskać dodatkowe informacje, skontaktuj się z administracją INTEREUROPA za pośrednictwem oficjalnych kanałów kontaktu.", html: "Twoje konto INTEREUROPA zostało tymczasowo zablokowane przez administrację. W tym czasie dostęp do strefy klienta jest zawieszony. Aby uzyskać dodatkowe informacje, skontaktuj się z administracją INTEREUROPA za pośrednictwem oficjalnych kanałów kontaktu." },
+    unblock: { subject: "Twoje konto INTEREUROPA zostało odblokowane", text: "Informujemy, że Twoje konto INTEREUROPA zostało odblokowane przez administrację. Dostęp do strefy klienta jest ponownie dostępny. Możesz teraz zalogować się przy użyciu dotychczasowego adresu e-mail i hasła.", html: "Informujemy, że Twoje konto INTEREUROPA zostało odblokowane przez administrację. Dostęp do strefy klienta jest ponownie dostępny. Możesz teraz zalogować się przy użyciu dotychczasowego adresu e-mail i hasła." }
+  },
+  es: {
+    block: { subject: "Su cuenta INTEREUROPA ha sido bloqueada temporalmente", text: "La administración ha bloqueado temporalmente su cuenta INTEREUROPA. Durante este período, el acceso a su área de cliente queda suspendido. Para obtener más información, contacte con la administración de INTEREUROPA a través de los canales oficiales.", html: "La administración ha bloqueado temporalmente su cuenta INTEREUROPA. Durante este período, el acceso a su área de cliente queda suspendido. Para obtener más información, contacte con la administración de INTEREUROPA a través de los canales oficiales." },
+    unblock: { subject: "Su cuenta INTEREUROPA ha sido desbloqueada", text: "Le informamos de que la administración ha desbloqueado su cuenta INTEREUROPA. El acceso a su área de cliente vuelve a estar disponible. Ya puede iniciar sesión con su dirección de correo electrónico y su contraseña habituales.", html: "Le informamos de que la administración ha desbloqueado su cuenta INTEREUROPA. El acceso a su área de cliente vuelve a estar disponible. Ya puede iniciar sesión con su dirección de correo electrónico y su contraseña habituales." }
+  },
+  it: {
+    block: { subject: "Il suo account INTEREUROPA è stato temporaneamente bloccato", text: "L’amministrazione ha temporaneamente bloccato il suo account INTEREUROPA. Durante questo periodo, l’accesso alla sua area clienti è sospeso. Per ulteriori informazioni, contatti l’amministrazione INTEREUROPA tramite i canali ufficiali.", html: "L’amministrazione ha temporaneamente bloccato il suo account INTEREUROPA. Durante questo periodo, l’accesso alla sua area clienti è sospeso. Per ulteriori informazioni, contatti l’amministrazione INTEREUROPA tramite i canali ufficiali." },
+    unblock: { subject: "Il suo account INTEREUROPA è stato sbloccato", text: "La informiamo che l’amministrazione ha sbloccato il suo account INTEREUROPA. L’accesso alla sua area clienti è nuovamente disponibile. Ora può accedere utilizzando il suo consueto indirizzo e-mail e la sua password.", html: "La informiamo che l’amministrazione ha sbloccato il suo account INTEREUROPA. L’accesso alla sua area clienti è nuovamente disponibile. Ora può accedere utilizzando il suo consueto indirizzo e-mail e la sua password." }
+  },
+  el: {
+    block: { subject: "Ο λογαριασμός INTEREUROPA έχει αποκλειστεί προσωρινά", text: "Ο λογαριασμός σας INTEREUROPA αποκλείστηκε προσωρινά από τη διοίκηση. Κατά τη διάρκεια αυτής της περιόδου, η πρόσβαση στον χώρο πελάτη σας αναστέλλεται. Για περισσότερες πληροφορίες, επικοινωνήστε με τη διοίκηση INTEREUROPA μέσω των επίσημων καναλιών επικοινωνίας.", html: "Ο λογαριασμός σας INTEREUROPA αποκλείστηκε προσωρινά από τη διοίκηση. Κατά τη διάρκεια αυτής της περιόδου, η πρόσβαση στον χώρο πελάτη σας αναστέλλεται. Για περισσότερες πληροφορίες, επικοινωνήστε με τη διοίκηση INTEREUROPA μέσω των επίσημων καναλιών επικοινωνίας." },
+    unblock: { subject: "Ο λογαριασμός INTEREUROPA ξεμπλοκαρίστηκε", text: "Σας ενημερώνουμε ότι ο λογαριασμός σας INTEREUROPA ξεμπλοκαρίστηκε από τη διοίκηση. Η πρόσβαση στον χώρο πελάτη σας είναι και πάλι διαθέσιμη. Μπορείτε πλέον να συνδεθείτε με τη συνηθισμένη διεύθυνση e-mail και τον κωδικό πρόσβασής σας.", html: "Σας ενημερώνουμε ότι ο λογαριασμός σας INTEREUROPA ξεμπλοκαρίστηκε από τη διοίκηση. Η πρόσβαση στον χώρο πελάτη σας είναι και πάλι διαθέσιμη. Μπορείτε πλέον να συνδεθείτε με τη συνηθισμένη διεύθυνση e-mail και τον κωδικό πρόσβασής σας." }
+  },
+  sk: {
+    block: { subject: "Váš účet INTEREUROPA bol dočasne zablokovaný", text: "Administrácia dočasne zablokovala váš účet INTEREUROPA. Počas tohto obdobia je prístup do vašej klientskej zóny pozastavený. Ďalšie informácie získate kontaktovaním administrácie INTEREUROPA prostredníctvom oficiálnych kontaktných kanálov.", html: "Administrácia dočasne zablokovala váš účet INTEREUROPA. Počas tohto obdobia je prístup do vašej klientskej zóny pozastavený. Ďalšie informácie získate kontaktovaním administrácie INTEREUROPA prostredníctvom oficiálnych kontaktných kanálov." },
+    unblock: { subject: "Váš účet INTEREUROPA bol odblokovaný", text: "Informujeme vás, že administrácia odblokovala váš účet INTEREUROPA. Prístup do vašej klientskej zóny je opäť dostupný. Teraz sa môžete prihlásiť pomocou svojej obvyklej e-mailovej adresy a hesla.", html: "Informujeme vás, že administrácia odblokovala váš účet INTEREUROPA. Prístup do vašej klientskej zóny je opäť dostupný. Teraz sa môžete prihlásiť pomocou svojej obvyklej e-mailovej adresy a hesla." }
+  },
+  hr: {
+    block: { subject: "Vaš INTEREUROPA račun privremeno je blokiran", text: "Administracija je privremeno blokirala vaš INTEREUROPA račun. Tijekom tog razdoblja pristup vašem korisničkom području je obustavljen. Za dodatne informacije obratite se administraciji INTEREUROPA putem službenih kanala za kontakt.", html: "Administracija je privremeno blokirala vaš INTEREUROPA račun. Tijekom tog razdoblja pristup vašem korisničkom području je obustavljen. Za dodatne informacije obratite se administraciji INTEREUROPA putem službenih kanala za kontakt." },
+    unblock: { subject: "Vaš INTEREUROPA račun je deblokiran", text: "Obavještavamo vas da je administracija deblokirala vaš INTEREUROPA račun. Pristup vašem korisničkom području ponovno je dostupan. Sada se možete prijaviti svojom uobičajenom adresom e-pošte i lozinkom.", html: "Obavještavamo vas da je administracija deblokirala vaš INTEREUROPA račun. Pristup vašem korisničkom području ponovno je dostupan. Sada se možete prijaviti svojom uobičajenom adresom e-pošte i lozinkom." }
+  }
+};
+
+async function sendAccountStatusEmail(email: string, action: "block" | "unblock", language: string) {
+  const apiKey = Deno.env.get("BREVO_API_KEY");
+  const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL");
+  const senderName = Deno.env.get("BREVO_SENDER_NAME") || "INTEREUROPA";
+  if (!apiKey || !senderEmail) throw new Error("Configuração Brevo incompleta.");
+  const lang = Object.prototype.hasOwnProperty.call(accountStatusMessages, language) ? language : "pt";
+  const message = accountStatusMessages[lang][action];
+  const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+    method: "POST",
+    headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
+    body: JSON.stringify({
+      sender: { name: senderName, email: senderEmail },
+      to: [{ email }],
+      subject: message.subject,
+      textContent: message.text,
+      htmlContent: "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2 style='color:#12365e'>INTEREUROPA</h2><p>" + message.html + "</p><p><strong>INTEREUROPA — Soluções Financeiras</strong></p></div>"
+    })
+  });
+  if (!response.ok) throw new Error("Falha no envio da notificação: " + (await response.text()).slice(0, 400));
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -155,10 +220,27 @@ Deno.serve(async (req) => {
       }
     }
 
+    let statusEmailSent = false;
+    let statusEmailError = "";
+    if (action === "block" || action === "unblock") {
+      try {
+        if (!target.email) throw new Error("O cliente não tem um endereço de e-mail.");
+        await sendAccountStatusEmail(
+          target.email,
+          action,
+          target.user_metadata?.language || "pt"
+        );
+        statusEmailSent = true;
+      } catch (emailError) {
+        statusEmailError = emailError instanceof Error ? emailError.message : "Falha no envio.";
+      }
+    }
+
     return json({
       success: true,
       status: nextStatus,
-      email_sent: action === "approve",
+      email_sent: action === "approve" || statusEmailSent,
+      ...(action === "block" || action === "unblock" ? { notification_error: statusEmailError || null } : {}),
     });
   } catch (error) {
     return json({
