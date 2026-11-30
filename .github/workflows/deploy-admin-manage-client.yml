@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      PROJECT_ID: mzrxzuwtndegpwcbkwhj
+      PROJECT_ID: hfqhhyhxoruujevysgot
     steps:
       - name: Checkout production branch
         uses: actions/checkout@v4
