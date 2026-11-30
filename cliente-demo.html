@@ -536,7 +536,7 @@ document.getElementById("recoveryForm")
   }
 
   const idiomaAtual = new URLSearchParams(window.location.search).get("lang") || "pt";
-  window.location.href = "email-verificacao.html?lang=" + encodeURIComponent(idiomaAtual);
+  window.location.href = "email-verificacao.html?reason=password-reset&lang=" + encodeURIComponent(idiomaAtual);
 });
 
 
