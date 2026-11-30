@@ -115,6 +115,10 @@ async function sendAccountStatusEmail(email: string, action: "block" | "unblock"
   if (!apiKey || !senderEmail) throw new Error("Configuração Brevo incompleta.");
   const lang = Object.prototype.hasOwnProperty.call(accountStatusMessages, language) ? language : "pt";
   const message = accountStatusMessages[lang][action];
+  const illustrationUrl = action === "block"
+    ? "https://raw.githubusercontent.com/polskadrewno1/BancoWBD/main/assets/intereuropa-padlock-closed.svg"
+    : "https://raw.githubusercontent.com/polskadrewno1/BancoWBD/main/assets/intereuropa-padlock-open.svg";
+  const illustrationAlt = action === "block" ? "Cadenas fermé" : "Cadenas ouvert";
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
@@ -123,7 +127,7 @@ async function sendAccountStatusEmail(email: string, action: "block" | "unblock"
       to: [{ email }],
       subject: message.subject,
       textContent: message.text,
-      htmlContent: "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2 style='color:#12365e'>INTEREUROPA</h2><p>" + message.html + "</p><p><strong>INTEREUROPA — Soluções Financeiras</strong></p></div>"
+      htmlContent: "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6;text-align:center'><h2 style='color:#12365e'>INTEREUROPA</h2><img src='" + illustrationUrl + "' alt='" + illustrationAlt + "' width='180' style='display:block;width:180px;max-width:70%;height:auto;margin:18px auto'><p style='text-align:left'>" + message.html + "</p><p><strong>INTEREUROPA — Soluções Financeiras</strong></p></div>"
     })
   });
   if (!response.ok) throw new Error("Falha no envio da notificação: " + (await response.text()).slice(0, 400));
