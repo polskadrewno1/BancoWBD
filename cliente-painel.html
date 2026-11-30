@@ -1530,9 +1530,13 @@ async function iniciarPagina() {
   const accountStatus = currentUser?.app_metadata?.intereuropa_status || "active";
   if (accountStatus === "pending" || accountStatus === "blocked") {
     await supabaseClient.auth.signOut();
-    statusElement.textContent = accountStatus === "pending"
-      ? "A sua inscrição aguarda confirmação da administração INTEREUROPA."
-      : "O acesso à sua conta está temporariamente bloqueado. Contacte a administração INTEREUROPA.";
+    if (accountStatus === "blocked") {
+      const selectedLanguage = localStorage.getItem("intereuropa_language") ||
+        new URLSearchParams(window.location.search).get("lang") || "pt";
+      window.location.replace("compte-bloque.html?lang=" + encodeURIComponent(selectedLanguage));
+      return;
+    }
+    statusElement.textContent = "A sua inscrição aguarda confirmação da administração INTEREUROPA.";
     requestsMessage.textContent = "";
     return;
   }
