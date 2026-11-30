@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50">
+<title>INTEREUROPA | Conta temporariamente bloqueada</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(145deg,#0b1f3a,#17447e);font-family:Arial,sans-serif;color:#1e293b}
+main{width:min(100%,520px);padding:36px 26px;background:#fff;border-radius:20px;text-align:center;box-shadow:0 18px 55px #06152b66}
+img{width:190px;height:190px;max-width:65%;object-fit:contain;margin:0 auto 18px}
+h1{font-size:25px;line-height:1.25;color:#102b50;margin:0 0 14px}
+p{font-size:16px;line-height:1.65;color:#475569;margin:0 0 14px}
+small{display:block;color:#64748b;line-height:1.5;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<img src="assets/intereuropa-padlock-closed.svg" alt="Cadenas fermé — compte temporairement bloqué">
+<h1 id="heading">A sua conta está temporariamente bloqueada</h1>
+<p id="message">O acesso à sua área de cliente está suspenso por decisão da administração INTEREUROPA.</p>
+<p id="help">Para obter informações adicionais, contacte a administração INTEREUROPA através dos canais oficiais de contacto.</p>
+<small>INTEREUROPA — Soluções Financeiras</small>
+</main>
+<script>
+(function(){
+ const translations={
+ pt:["A sua conta está temporariamente bloqueada","O acesso à sua área de cliente está suspenso por decisão da administração INTEREUROPA.","Para obter informações adicionais, contacte a administração INTEREUROPA através dos canais oficiais de contacto."],
+ fr:["Votre compte est temporairement bloqué","L’accès à votre espace client est suspendu par décision de l’administration INTEREUROPA.","Pour obtenir des informations complémentaires, veuillez contacter l’administration INTEREUROPA par ses canaux officiels."],
+ en:["Your account is temporarily blocked","Access to your client area has been suspended by the INTEREUROPA administration.","For further information, please contact the INTEREUROPA administration through its official contact channels."],
+ de:["Ihr Konto ist vorübergehend gesperrt","Der Zugang zu Ihrem Kundenbereich wurde von der INTEREUROPA-Verwaltung ausgesetzt.","Für weitere Informationen wenden Sie sich bitte über die offiziellen Kontaktwege an die INTEREUROPA-Verwaltung."],
+ pl:["Twoje konto jest tymczasowo zablokowane","Dostęp do strefy klienta został zawieszony przez administrację INTEREUROPA.","Aby uzyskać dodatkowe informacje, skontaktuj się z administracją INTEREUROPA za pośrednictwem oficjalnych kanałów kontaktu."],
+ es:["Su cuenta está bloqueada temporalmente","El acceso a su área de cliente ha sido suspendido por decisión de la administración de INTEREUROPA.","Para obtener más información, contacte con la administración de INTEREUROPA a través de los canales oficiales."],
+ it:["Il suo account è temporaneamente bloccato","L’accesso alla sua area clienti è stato sospeso dall’amministrazione INTEREUROPA.","Per ulteriori informazioni, contatti l’amministrazione INTEREUROPA tramite i canali ufficiali."],
+ el:["Ο λογαριασμός σας είναι προσωρινά αποκλεισμένος","Η πρόσβαση στον χώρο πελάτη σας έχει ανασταλεί από τη διοίκηση της INTEREUROPA.","Για περισσότερες πληροφορίες, επικοινωνήστε με τη διοίκηση INTEREUROPA μέσω των επίσημων καναλιών επικοινωνίας."],
+ sk:["Váš účet je dočasne zablokovaný","Prístup do vašej klientskej zóny bol pozastavený rozhodnutím administrácie INTEREUROPA.","Ďalšie informácie získate kontaktovaním administrácie INTEREUROPA prostredníctvom oficiálnych kontaktných kanálov."],
+ hr:["Vaš račun je privremeno blokiran","Pristup vašem korisničkom području suspendirala je administracija INTEREUROPA.","Za dodatne informacije obratite se administraciji INTEREUROPA putem službenih kanala za kontakt."]
+ };
+ const lang=new URLSearchParams(location.search).get("lang")||localStorage.getItem("intereuropa_language")||"pt";
+ const t=translations[lang]||translations.pt;
+ document.documentElement.lang=lang;
+ document.getElementById("heading").textContent=t[0];
+ document.getElementById("message").textContent=t[1];
+ document.getElementById("help").textContent=t[2];
+})();
+</script>
+</body>
+</html>
