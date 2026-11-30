@@ -137,6 +137,18 @@ hr:{title:"Dobrodošli u INTEREUROPA!",body:"Zahvaljujemo vam na povjerenju. Upr
 fr:{title:"Vérifiez votre boîte e-mail",body:"Un e-mail de confirmation vient d’être envoyé dans votre Gmail. Ouvrez ce message et cliquez sur le lien de confirmation afin de finaliser l’inscription de votre compte INTEREUROPA.",spam:"Si vous ne trouvez pas le message, vérifiez également votre dossier de courriers indésirables appelé « SPAM ».",gmail:"Ouvrir Gmail"}
 };
 
+const RECOVERY={
+  pt:{title:"Redefina a sua palavra-passe",body:"Enviámos um e-mail para redefinir a sua palavra-passe. Abra a mensagem da INTEREUROPA e clique no link para escolher uma nova palavra-passe e recuperar o acesso à sua conta.",spam:"Se não encontrar a mensagem, verifique também a pasta de spam ou correio não solicitado.",gmail:"Abrir Gmail"},
+  de:{title:"Setzen Sie Ihr Passwort zurück",body:"Wir haben Ihnen eine E-Mail zum Zurücksetzen Ihres Passworts gesendet. Öffnen Sie die Nachricht von INTEREUROPA und klicken Sie auf den Link, um ein neues Passwort festzulegen.",spam:"Falls Sie die Nachricht nicht finden, prüfen Sie bitte auch den Spam-Ordner.",gmail:"Gmail öffnen"},
+  pl:{title:"Zresetuj swoje hasło",body:"Wysłaliśmy wiadomość e-mail od INTEREUROPA umożliwiającą zresetowanie hasła. Otwórz ją i kliknij link, aby ustawić nowe hasło.",spam:"Jeśli nie możesz znaleźć wiadomości, sprawdź również folder spam.",gmail:"Otwórz Gmail"},
+  es:{title:"Restablezca su contraseña",body:"Le hemos enviado un correo electrónico de INTEREUROPA para restablecer su contraseña. Abra el mensaje y haga clic en el enlace para elegir una nueva contraseña.",spam:"Si no encuentra el mensaje, revise también la carpeta de spam.",gmail:"Abrir Gmail"},
+  it:{title:"Reimposta la tua password",body:"Ti abbiamo inviato un'e-mail da INTEREUROPA per reimpostare la password. Apri il messaggio e fai clic sul link per scegliere una nuova password.",spam:"Se non trovi il messaggio, controlla anche la cartella spam.",gmail:"Apri Gmail"},
+  el:{title:"Επαναφέρετε τον κωδικό πρόσβασής σας",body:"Σας στείλαμε email από την INTEREUROPA για την επαναφορά του κωδικού πρόσβασής σας. Ανοίξτε το μήνυμα και πατήστε τον σύνδεσμο για να ορίσετε νέο κωδικό.",spam:"Αν δεν βρίσκετε το μήνυμα, ελέγξτε επίσης τον φάκελο ανεπιθύμητης αλληλογραφίας.",gmail:"Άνοιγμα Gmail"},
+  sk:{title:"Obnovte si heslo",body:"Poslali sme vám e-mail od INTEREUROPA na obnovenie hesla. Otvorte správu a kliknite na odkaz, aby ste si nastavili nové heslo.",spam:"Ak správu nenájdete, skontrolujte aj priečinok nevyžiadanej pošty.",gmail:"Otvoriť Gmail"},
+  hr:{title:"Poništite svoju lozinku",body:"Poslali smo vam e-poruku od INTEREUROPA za poništavanje lozinke. Otvorite poruku i kliknite poveznicu kako biste postavili novu lozinku.",spam:"Ako ne pronađete poruku, provjerite i mapu neželjene pošte.",gmail:"Otvori Gmail"},
+  fr:{title:"Réinitialisation de votre mot de passe",body:"Un e-mail de réinitialisation vient de vous être envoyé par INTEREUROPA. Ouvrez votre boîte e-mail, consultez le message reçu et cliquez sur le lien pour définir un nouveau mot de passe.",spam:"Si vous ne trouvez pas le message, vérifiez également votre dossier de courriers indésirables appelé « SPAM ».",gmail:"Ouvrir Gmail"}
+};
+
 /* Récupération de la langue déjà choisie sur le site */
 const params = new URLSearchParams(location.search);
 const savedLang = localStorage.getItem("intereuropa_language");
@@ -157,7 +169,7 @@ function applyLang(l){
     l = "pt";
   }
 
-  const copy = reason === "signup" ? SIGNUP[l] : T[l];
+  const copy = reason === "signup" ? SIGNUP[l] : ((reason === "password-reset" || reason === "recovery") ? RECOVERY[l] : T[l]);
 
   document.querySelectorAll("[data-t]").forEach(e=>{
     e.textContent = copy[e.dataset.t] || T[l][e.dataset.t] || "";
