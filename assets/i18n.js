@@ -2022,6 +2022,15 @@
   Object.entries(approvedFinancingNoticeTranslations).forEach(([lang, dictionary]) => Object.assign(translations[lang], dictionary));
 
 
+  // Traduction du bouton « Continuar » dans les dix langues.
+  const continueTranslations = {
+    pt: {"Continuar":"Continuar"}, en: {"Continuar":"Continue"}, de: {"Continuar":"Weiter"},
+    pl: {"Continuar":"Kontynuuj"}, es: {"Continuar":"Continuar"}, it: {"Continuar":"Continua"},
+    el: {"Continuar":"Συνέχεια"}, sk: {"Continuar":"Pokračovať"}, hr: {"Continuar":"Nastavi"},
+    fr: {"Continuar":"Continuer"}
+  };
+  Object.entries(continueTranslations).forEach(([lang, dictionary]) => Object.assign(translations[lang], dictionary));
+
   // Messages sous la carte, selon le statut du financement.
   const cardStatusTranslations = {
     pt: {"Commandez votre carte pour profiter de toutes les fonctionnalités de votre espace client.":"Solicite o seu cartão para usufruir de todas as funcionalidades da sua área de cliente.","Activez votre carte pour consulter les informations de votre carte bancaire.":"Ative o seu cartão para consultar os dados do seu cartão bancário."},
