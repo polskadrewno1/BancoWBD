@@ -21,47 +21,35 @@ const escapeHtml = (value: string) =>
     "'": "&#39;",
   })[character] || character);
 
-async function sendApprovalEmail(email: string, name: string) {
+const approvalMessages = {
+  pt: { subject: "A sua conta INTEREUROPA foi aberta com sucesso", greeting: "Olá", body: "A sua inscrição foi confirmada pela administração. A sua conta INTEREUROPA foi aberta com sucesso e já pode aceder à sua área de cliente.", closing: "Com os melhores cumprimentos" },
+  fr: { subject: "Votre compte INTEREUROPA a été ouvert avec succès", greeting: "Bonjour", body: "Votre inscription a été approuvée par l’administration. Votre compte INTEREUROPA est maintenant ouvert et vous pouvez accéder à votre espace client.", closing: "Cordialement" },
+  en: { subject: "Your INTEREUROPA account has been opened successfully", greeting: "Hello", body: "Your registration has been approved by the administration. Your INTEREUROPA account is now open and you can access your client area.", closing: "Kind regards" },
+  de: { subject: "Ihr INTEREUROPA-Konto wurde erfolgreich eröffnet", greeting: "Guten Tag", body: "Ihre Registrierung wurde von der Verwaltung bestätigt. Ihr INTEREUROPA-Konto ist jetzt eröffnet und Sie können auf Ihren Kundenbereich zugreifen.", closing: "Mit freundlichen Grüßen" },
+  pl: { subject: "Twoje konto INTEREUROPA zostało pomyślnie otwarte", greeting: "Dzień dobry", body: "Twoja rejestracja została zatwierdzona przez administrację. Twoje konto INTEREUROPA jest już otwarte i możesz uzyskać dostęp do strefy klienta.", closing: "Z poważaniem" },
+  es: { subject: "Su cuenta INTEREUROPA se ha abierto correctamente", greeting: "Hola", body: "La administración ha aprobado su inscripción. Su cuenta INTEREUROPA ya está abierta y puede acceder a su área de cliente.", closing: "Atentamente" },
+  it: { subject: "Il suo account INTEREUROPA è stato aperto con successo", greeting: "Buongiorno", body: "La sua registrazione è stata approvata dall’amministrazione. Il suo account INTEREUROPA è ora aperto e può accedere alla sua area clienti.", closing: "Cordiali saluti" },
+  el: { subject: "Ο λογαριασμός INTEREUROPA δημιουργήθηκε με επιτυχία", greeting: "Γεια σας", body: "Η εγγραφή σας εγκρίθηκε από τη διοίκηση. Ο λογαριασμός INTEREUROPA είναι πλέον ενεργός και μπορείτε να αποκτήσετε πρόσβαση στον χώρο πελατών σας.", closing: "Με εκτίμηση" },
+  sk: { subject: "Váš účet INTEREUROPA bol úspešne otvorený", greeting: "Dobrý deň", body: "Vaša registrácia bola schválená administráciou. Váš účet INTEREUROPA je teraz otvorený a môžete získať prístup do svojej klientskej zóny.", closing: "S pozdravom" },
+  hr: { subject: "Vaš INTEREUROPA račun uspješno je otvoren", greeting: "Poštovani", body: "Administracija je odobrila vašu registraciju. Vaš INTEREUROPA račun sada je otvoren i možete pristupiti svom korisničkom području.", closing: "Srdačan pozdrav" }
+};
+
+async function sendApprovalEmail(email: string, name: string, language: string) {
   const apiKey = Deno.env.get("BREVO_API_KEY");
   const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL");
   const senderName = Deno.env.get("BREVO_SENDER_NAME") || "INTEREUROPA";
-
-  if (!apiKey || !senderEmail) {
-    throw new Error(
-      "O envio do e-mail ainda não está configurado. Configure BREVO_API_KEY e BREVO_SENDER_EMAIL nos segredos das Edge Functions."
-    );
-  }
-
+  if (!apiKey || !senderEmail) throw new Error("Configuração Brevo incompleta.");
+  const lang = Object.prototype.hasOwnProperty.call(approvalMessages, language) ? language : "pt";
+  const message = approvalMessages[lang];
   const safeName = escapeHtml(name || "Cliente");
+  const textBody = message.greeting + " " + (name || "Cliente") + ",\n\n" + message.body + "\n\n" + message.closing + ",\nINTEREUROPA — Soluções Financeiras";
+  const htmlBody = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2 style='color:#12365e'>INTEREUROPA</h2><p>" + message.greeting + " " + safeName + ",</p><p>" + message.body + "</p><p>" + message.closing + ",<br><strong>INTEREUROPA — Soluções Financeiras</strong></p></div>";
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
-    headers: {
-      "accept": "application/json",
-      "api-key": apiKey,
-      "content-type": "application/json",
-    },
-    body: JSON.stringify({
-      sender: { name: senderName, email: senderEmail },
-      to: [{ email }],
-      subject: "A sua conta INTEREUROPA foi aberta com sucesso",
-      textContent:
-        "Olá " + (name || "Cliente") + ",\n\n" +
-        "A sua inscrição foi confirmada pela administração. A sua conta INTEREUROPA foi aberta com sucesso e já pode aceder à sua área de cliente.\n\n" +
-        "Com os melhores cumprimentos,\nINTEREUROPA — Soluções Financeiras",
-      htmlContent:
-        "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'>" +
-        "<h2 style='color:#12365e'>INTEREUROPA</h2>" +
-        "<p>Olá " + safeName + ",</p>" +
-        "<p>A sua inscrição foi confirmada pela administração. A sua conta INTEREUROPA foi aberta com sucesso e já pode aceder à sua área de cliente.</p>" +
-        "<p>Com os melhores cumprimentos,<br><strong>INTEREUROPA — Soluções Financeiras</strong></p>" +
-        "</div>",
-    }),
+    headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
+    body: JSON.stringify({ sender: { name: senderName, email: senderEmail }, to: [{ email }], subject: message.subject, textContent: textBody, htmlContent: htmlBody })
   });
-
-  if (!response.ok) {
-    const details = await response.text();
-    throw new Error("O serviço de e-mail recusou o envio: " + details.slice(0, 500));
-  }
+  if (!response.ok) throw new Error("O serviço de e-mail recusou o envio: " + (await response.text()).slice(0, 500));
 }
 
 
@@ -206,7 +194,8 @@ Deno.serve(async (req) => {
       try {
         await sendApprovalEmail(
           target.email || "",
-          target.user_metadata?.full_name || target.user_metadata?.name || ""
+          target.user_metadata?.full_name || target.user_metadata?.name || "",
+          target.user_metadata?.language || "pt"
         );
       } catch (emailError) {
         // Reverter a aprovação se o e-mail obrigatório não puder ser enviado.
