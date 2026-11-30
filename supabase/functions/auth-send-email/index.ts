@@ -87,12 +87,22 @@ Deno.serve(async (req) => {
     const { user, email_data } = event;
     const action = email_data.email_action_type || "";
     if (!allowedActions.has(action)) throw new Error("Unsupported authentication email action.");
-    const language = LANGUAGES.includes(user.user_metadata?.language as Lang) ? user.user_metadata!.language as Lang : "pt";
+    const token = email_data.token || "";
+    const redirect = email_data.redirect_to || email_data.site_url || "";
+    const redirectLanguage = (() => {
+      try {
+        return new URL(redirect).searchParams.get("lang") || "";
+      } catch {
+        return "";
+      }
+    })();
+    const preferredLanguage = action === "recovery"
+      ? (redirectLanguage || user.user_metadata?.language || "pt")
+      : (user.user_metadata?.language || "pt");
+    const language = LANGUAGES.includes(preferredLanguage as Lang) ? preferredLanguage as Lang : "pt";
     const copy = COPY[language];
     const subject = copy.subjects[action] || copy.subjects.signup;
     const message = copy.messages[action] || copy.messages.signup;
-    const token = email_data.token || "";
-    const redirect = email_data.redirect_to || email_data.site_url || "";
     const htmlLink = (url:string,label:string) => `<p style="text-align:center;margin:24px"><a href="${escapeHtml(url)}" style="background:#123b70;color:#fff;padding:12px 22px;text-decoration:none;border-radius:5px;display:inline-block">${escapeHtml(label)}</a></p>`;
     const htmlFor = (url?:string, label?:string) => `<div style="font-family:Arial,sans-serif;color:#1e293b;line-height:1.6;max-width:600px;margin:auto"><h2 style="color:#12365e">INTEREUROPA</h2><p>${escapeHtml(message)}</p>${token && action === "reauthentication" ? `<p style="font-size:24px;font-weight:bold;letter-spacing:4px">${escapeHtml(token)}</p>` : ""}${url ? htmlLink(url,label || copy.confirm) : ""}<p>${escapeHtml(copy.ignore)}</p><p>${escapeHtml(copy.regards)}<br><strong>${escapeHtml(copy.brand)}</strong></p></div>`;
     const textFor = (url?:string) => [message, action === "reauthentication" && token ? copy.code + ": " + token : "", url || "", copy.ignore, copy.regards, copy.brand].filter(Boolean).join("\n\n");
