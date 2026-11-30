@@ -526,10 +526,16 @@ document.getElementById("recoveryForm")
   message.textContent = "A enviar o pedido...";
 
   const email = document.getElementById("recoveryEmail").value.trim();
+  const selectedRecoveryLanguage =
+    localStorage.getItem("intereuropa_language") ||
+    new URLSearchParams(window.location.search).get("lang") ||
+    "pt";
+  const recoveryRedirectUrl =
+    recoveryUrl + "?lang=" + encodeURIComponent(selectedRecoveryLanguage);
 
   const { error } = await supabaseClient.auth.resetPasswordForEmail(
     email,
-    { redirectTo: recoveryUrl }
+    { redirectTo: recoveryRedirectUrl }
   );
 
   button.disabled = false;
