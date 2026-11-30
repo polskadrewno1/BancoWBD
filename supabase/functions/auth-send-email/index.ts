@@ -96,7 +96,7 @@ Deno.serve(async (req) => {
         return "";
       }
     })();
-    const preferredLanguage = action === "recovery"
+    const preferredLanguage = ["signup", "recovery"].includes(action)
       ? (redirectLanguage || user.user_metadata?.language || "pt")
       : (user.user_metadata?.language || "pt");
     const language = LANGUAGES.includes(preferredLanguage as Lang) ? preferredLanguage as Lang : "pt";
