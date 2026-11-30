@@ -461,7 +461,8 @@ document.getElementById("loginForm")
         localStorage.getItem("intereuropa_language") ||
         new URLSearchParams(window.location.search).get("lang") ||
         "pt";
-      message.textContent = bannedMessages[selectedLanguage] || bannedMessages.pt;
+      window.location.href = "compte-bloque.html?lang=" + encodeURIComponent(selectedLanguage);
+      return;
     } else {
       message.textContent = "Erro de autenticação: " + error.message;
     }
@@ -500,7 +501,9 @@ document.getElementById("loginForm")
   }
   if (accountStatus === "blocked") {
     await supabaseClient.auth.signOut();
-    message.textContent = "O acesso à sua conta está temporariamente bloqueado. Contacte a administração INTEREUROPA.";
+    const selectedLanguage = localStorage.getItem("intereuropa_language") ||
+      new URLSearchParams(window.location.search).get("lang") || "pt";
+    window.location.href = "compte-bloque.html?lang=" + encodeURIComponent(selectedLanguage);
     return;
   }
 
