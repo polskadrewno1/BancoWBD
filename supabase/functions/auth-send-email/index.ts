@@ -1,6 +1,6 @@
 import { Webhook } from "https://esm.sh/standardwebhooks@1.0.0";
 
-const PROJECT_REF = "hfqhhyhxoruujevysgot";
+const PROJECT_REF = "mzrxzuwtndegpwcbkwhj";
 const LANGUAGES = ["pt","fr","en","de","pl","es","it","el","sk","hr"] as const;
 type Lang = typeof LANGUAGES[number];
 
