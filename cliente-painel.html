@@ -727,7 +727,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
     <button type="button" class="backButton" onclick="fecharDemoPanel()">Voltar</button>
   </section>
   <section id="demoMessagePanel" class="panel hidden">
-    <p>Vous n'avez pas encore de notification</p>
+    <div id="clientMessagesList"><p>Vous n'avez pas encore de notification</p></div>
     <button type="button" class="backButton" onclick="fecharDemoPanel()">Voltar</button>
   </section>
 
@@ -1465,7 +1465,44 @@ document.addEventListener("click", event => {
   const actionButton = event.target.closest("[data-demo-action]");
   if (actionButton) executarAcaoDemo(actionButton.dataset.demoAction);
 });
-document.getElementById("messageIconButton")?.addEventListener("click", () => abrirDemoPanel("demoMessagePanel"));
+async function carregarMensagensCliente() {
+  const list = document.getElementById("clientMessagesList");
+  if (!list || !currentUser) return;
+  list.replaceChildren();
+  const { data, error } = await supabaseClient.from("intereuropa_notifications")
+    .select("id,notification_type,title,body,created_at,read_at")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false })
+    .limit(100);
+  if (error || !data?.length) {
+    const empty = document.createElement("p");
+    empty.textContent = "Vous n'avez pas encore de notification";
+    list.appendChild(empty);
+    return;
+  }
+  for (const item of data) {
+    const article = document.createElement("article");
+    article.className = "request";
+    const heading = document.createElement("h3");
+    heading.textContent = item.title || "Notificação";
+    const body = document.createElement("p");
+    body.textContent = item.body || "";
+    const date = document.createElement("small");
+    date.textContent = new Date(item.created_at).toLocaleString();
+    article.append(heading, body, date);
+    list.appendChild(article);
+    if (!item.read_at) {
+      await supabaseClient.from("intereuropa_notifications")
+        .update({ read_at: new Date().toISOString() })
+        .eq("id", item.id)
+        .eq("user_id", currentUser.id);
+    }
+  }
+}
+document.getElementById("messageIconButton")?.addEventListener("click", async () => {
+  abrirDemoPanel("demoMessagePanel");
+  await carregarMensagensCliente();
+});
 document.getElementById("menuIconButton")?.addEventListener("click", () => abrirDemoPanel("demoMenuPanel"));
 
 const clientLanguageSelect = document.getElementById("clientLanguageSelect");
