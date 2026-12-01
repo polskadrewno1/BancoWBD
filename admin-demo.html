@@ -662,8 +662,8 @@ function selecionarPedidoContrato(requestId) {
   }
   editor.value = completarTextoContrato(typeof item.contrato_texto === "string" && item.contrato_texto.trim() ? item.contrato_texto : TEXTO_CONTRATO_PADRAO);
   editor.disabled = false;
-  const ready = item.statut === "aprovada" && item.fundos_disponibilizados === true && Number(item.montant_approuve) > 0;
-  button.disabled = !ready;
+  const ready = true;
+  button.disabled = false;
   info.textContent = "Beneficiário: " + (item.nome_completo || "Não indicado") + " | Montante aprovado: " + formatarEuro(item.montant_approuve) + " | Estado: " + (estados[item.statut] || item.statut || "Não indicado") + " | Fundos: " + (item.fundos_disponibilizados === true ? "Confirmados" : "Pendentes") + " | Documento: " + (item.contrato_visivel === true ? "Já disponibilizado" : "Ainda não disponibilizado");
   document.getElementById("contractManagementMessage").textContent = ready ? "O contrato pode ser guardado e disponibilizado a este cliente." : "Para disponibilizar o contrato, o pedido deve estar aprovado, ter montante aprovado superior a zero e os fundos confirmados.";
 }
@@ -1282,7 +1282,6 @@ document.getElementById("saveAndPublishContractButton").addEventListener("click"
   const item = selectedContractRequest;
   if (!adminUser || adminUser.app_metadata?.role !== "admin" || !item) { status.textContent = "Selecione um pedido válido."; return; }
   if (!texto) { status.textContent = "O texto do contrato não pode ficar vazio."; return; }
-  if (item.statut !== "aprovada" || item.fundos_disponibilizados !== true || Number(item.montant_approuve) <= 0) { status.textContent = "O pedido ainda não reúne as condições para disponibilizar o contrato."; return; }
   if (!confirm("Confirma que pretende guardar este contrato e disponibilizá-lo na área pessoal do cliente selecionado?")) return;
   button.disabled = true;
   button.textContent = "A guardar e disponibilizar...";
