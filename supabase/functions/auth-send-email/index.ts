@@ -56,7 +56,7 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":
 const allowedActions = new Set(["signup","invite","magiclink","recovery","email_change","email","reauthentication","password_changed_notification","email_changed_notification","phone_changed_notification","identity_linked_notification","identity_unlinked_notification","mfa_factor_enrolled_notification","mfa_factor_unenrolled_notification"]);
 
 function verifyUrl(tokenHash: string, action: string, redirectTo: string) {
-  const params = new URLSearchParams({ token: tokenHash, type: action, redirect_to: redirectTo });
+  const params = new URLSearchParams({ token_hash: tokenHash, type: action, redirect_to: redirectTo });
   return `https://${PROJECT_REF}.supabase.co/auth/v1/verify?${params.toString()}`;
 }
 
@@ -81,7 +81,7 @@ Deno.serve(async (req) => {
     if (!secret) throw new Error("SEND_EMAIL_HOOK_SECRET is not configured.");
     const webhook = new Webhook(secret.replace(/^v1,whsec_/, ""));
     const event = webhook.verify(payload, Object.fromEntries(req.headers)) as {
-      user: { email?: string; new_email?: string; user_metadata?: { language?: string } };
+      user: { email?: string; new_email?: string; user_metadata?: { language?: string }; app_metadata?: { language?: string } };
       email_data: { token?:string; token_hash?:string; redirect_to?:string; email_action_type?:string; token_new?:string; token_hash_new?:string; site_url?:string; old_email?:string };
     };
     const { user, email_data } = event;
@@ -96,9 +96,7 @@ Deno.serve(async (req) => {
         return "";
       }
     })();
-    const preferredLanguage = ["signup", "recovery"].includes(action)
-      ? (redirectLanguage || user.user_metadata?.language || "pt")
-      : (user.user_metadata?.language || "pt");
+    const preferredLanguage = redirectLanguage || user.user_metadata?.language || user.app_metadata?.language || "pt";
     const language = LANGUAGES.includes(preferredLanguage as Lang) ? preferredLanguage as Lang : "pt";
     const copy = COPY[language];
     const subject = copy.subjects[action] || copy.subjects.signup;
