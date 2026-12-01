@@ -2,6 +2,11 @@ name: Deploy auth-send-email to Supabase
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/functions/auth-send-email/**"
+      - ".github/workflows/deploy-auth-send-email.yml"
 
 permissions:
   contents: read
