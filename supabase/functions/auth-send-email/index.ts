@@ -81,7 +81,7 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":
 const allowedActions = new Set(["signup","invite","magiclink","recovery","email_change","email","reauthentication","password_changed_notification","email_changed_notification","phone_changed_notification","identity_linked_notification","identity_unlinked_notification","mfa_factor_enrolled_notification","mfa_factor_unenrolled_notification"]);
 
 function verifyUrl(tokenHash: string, action: string, redirectTo: string) {
-  const params = new URLSearchParams({ token_hash: tokenHash, type: action, redirect_to: redirectTo });
+  const params = new URLSearchParams({ token: tokenHash, type: action, redirect_to: redirectTo });
   return `https://${PROJECT_REF}.supabase.co/auth/v1/verify?${params.toString()}`;
 }
 
