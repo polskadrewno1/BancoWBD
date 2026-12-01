@@ -411,7 +411,7 @@ document.getElementById("registerForm")
   if (data.session) {
     window.location.href = nextPage;
   } else {
-    const idiomaAtual = new URLSearchParams(window.location.search).get("lang") || "pt";
+    const idiomaAtual = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("intereuropa_language") || "pt";
     window.location.href = "email-verificacao.html?reason=signup&lang=" + encodeURIComponent(idiomaAtual);
   }
 });
