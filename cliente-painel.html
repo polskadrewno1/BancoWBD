@@ -1524,11 +1524,6 @@ async function iniciarPagina() {
 
     return;
   }
-const clientTitleName =
-  currentUser.user_metadata?.full_name ||
-  currentUser.user_metadata?.name ||
-  currentUser.user_metadata?.nome_completo ||
-  "";
 
 document.title = clientTitleName
   ? `Área de Cliente | ${clientTitleName}`
