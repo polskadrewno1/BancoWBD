@@ -52,6 +52,31 @@ const COPY: Record<Lang, {
     confirm:"Potvrdi",reset:"Poništi lozinku",code:"Kod",ignore:"Ako ne prepoznajete ovu radnju, obratite se administraciji." }
 };
 
+const SIGNUP_LINK_LABEL: Record<Lang,string> = {
+  pt:"Confirmar o meu endereço de e-mail",
+  fr:"Confirmer mon adresse e-mail",
+  en:"Confirm my email address",
+  de:"Meine E-Mail-Adresse bestätigen",
+  pl:"Potwierdź mój adres e-mail",
+  es:"Confirmar mi dirección de correo electrónico",
+  it:"Conferma il mio indirizzo e-mail",
+  el:"Επιβεβαίωση της διεύθυνσης e-mail μου",
+  sk:"Potvrdiť moju e-mailovú adresu",
+  hr:"Potvrdite moju adresu e-pošte"
+};
+const SIGNUP_MESSAGE: Record<Lang,string> = {
+  pt:"Clique no link abaixo para confirmar este endereço de e-mail e concluir a criação da sua conta INTEREUROPA.",
+  fr:"Cliquez sur le lien ci-dessous pour confirmer cette adresse e-mail et terminer la création de votre compte INTEREUROPA.",
+  en:"Click the link below to confirm this email address and complete the creation of your INTEREUROPA account.",
+  de:"Klicken Sie auf den untenstehenden Link, um diese E-Mail-Adresse zu bestätigen und die Erstellung Ihres INTEREUROPA-Kontos abzuschließen.",
+  pl:"Kliknij poniższy link, aby potwierdzić ten adres e-mail i zakończyć tworzenie konta INTEREUROPA.",
+  es:"Haga clic en el enlace siguiente para confirmar esta dirección de correo electrónico y finalizar la creación de su cuenta INTEREUROPA.",
+  it:"Fai clic sul link qui sotto per confermare questo indirizzo e-mail e completare la creazione del tuo account INTEREUROPA.",
+  el:"Κάντε κλικ στον παρακάτω σύνδεσμο για να επιβεβαιώσετε αυτή τη διεύθυνση e-mail και να ολοκληρώσετε τη δημιουργία του λογαριασμού σας INTEREUROPA.",
+  sk:"Kliknutím na odkaz nižšie potvrďte túto e-mailovú adresu a dokončite vytvorenie účtu INTEREUROPA.",
+  hr:"Kliknite poveznicu u nastavku kako biste potvrdili ovu adresu e-pošte i dovršili izradu INTEREUROPA računa."
+};
+
 const escapeHtml = (s: string) => s.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c] as string));
 const allowedActions = new Set(["signup","invite","magiclink","recovery","email_change","email","reauthentication","password_changed_notification","email_changed_notification","phone_changed_notification","identity_linked_notification","identity_unlinked_notification","mfa_factor_enrolled_notification","mfa_factor_unenrolled_notification"]);
 
@@ -100,7 +125,7 @@ Deno.serve(async (req) => {
     const language = LANGUAGES.includes(preferredLanguage as Lang) ? preferredLanguage as Lang : "pt";
     const copy = COPY[language];
     const subject = copy.subjects[action] || copy.subjects.signup;
-    const message = copy.messages[action] || copy.messages.signup;
+    const message = action === "signup" ? SIGNUP_MESSAGE[language] : (copy.messages[action] || copy.messages.signup);
     const htmlLink = (url:string,label:string) => `<p style="text-align:center;margin:24px"><a href="${escapeHtml(url)}" style="background:#123b70;color:#fff;padding:12px 22px;text-decoration:none;border-radius:5px;display:inline-block">${escapeHtml(label)}</a></p>`;
     const htmlFor = (url?:string, label?:string) => `<div style="font-family:Arial,sans-serif;color:#1e293b;line-height:1.6;max-width:600px;margin:auto"><h2 style="color:#12365e">INTEREUROPA</h2><p>${escapeHtml(message)}</p>${token && action === "reauthentication" ? `<p style="font-size:24px;font-weight:bold;letter-spacing:4px">${escapeHtml(token)}</p>` : ""}${url ? htmlLink(url,label || copy.confirm) : ""}<p>${escapeHtml(copy.ignore)}</p><p>${escapeHtml(copy.regards)}<br><strong>${escapeHtml(copy.brand)}</strong></p></div>`;
     const textFor = (url?:string) => [message, action === "reauthentication" && token ? copy.code + ": " + token : "", url || "", copy.ignore, copy.regards, copy.brand].filter(Boolean).join("\n\n");
@@ -131,7 +156,7 @@ Deno.serve(async (req) => {
       const hash = email_data.token_hash || "";
       if (needsLink && !hash) throw new Error("Supabase authentication token hash is missing.");
       const url = needsLink ? verifyUrl(hash, action, redirect) : undefined;
-      const label = action === "recovery" ? copy.reset : action === "magiclink" ? copy.confirm : copy.confirm;
+      const label = action === "recovery" ? copy.reset : action === "magiclink" ? copy.confirm : SIGNUP_LINK_LABEL[language];
       await send(recipient, subject, htmlFor(url,label), textFor(url));
     }
     return new Response("{}", {status:200,headers:{"Content-Type":"application/json"}});
