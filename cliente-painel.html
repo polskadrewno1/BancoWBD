@@ -944,6 +944,7 @@ document.getElementById("approvedDetails");
 let currentUser = null;
 
 let approvedRequest = null;
+let clientDocumentAvailable = false;
 let clientDemoIdentifier = "";
 let clientCardLastFour = "";
 
@@ -1043,7 +1044,7 @@ function mostrarAccueilClient(pedido, nomClient) {
 
   const menuDocumentsButton = document.getElementById("menuDocumentsButton");
   if (menuDocumentsButton) {
-    menuDocumentsButton.classList.toggle("hidden", !approvedRequest || approvedRequest.contrato_visivel !== true);
+    menuDocumentsButton.classList.toggle("hidden", !clientDocumentAvailable);
   }
 
   document.body.classList.add("approved-view");
@@ -1215,6 +1216,7 @@ async function carregarPedidos() {
     .order("date_creation", { ascending: false });
 
   if (error) {
+    clientDocumentAvailable = false;
     mostrarAccueilClient(null, currentUser?.user_metadata?.full_name ||
       currentUser?.user_metadata?.name || currentUser?.email?.split("@")[0] || "");
     requestsMessage.textContent = "";
@@ -1223,11 +1225,14 @@ async function carregarPedidos() {
   }
 
   if (!data || data.length === 0) {
+    clientDocumentAvailable = false;
     mostrarAccueilClient(null, currentUser?.user_metadata?.full_name ||
       currentUser?.user_metadata?.name || currentUser?.email?.split("@")[0] || "");
     requestsMessage.textContent = "";
     return;
   }
+
+  clientDocumentAvailable = data.some(pedido => pedido.contrato_visivel === true);
 
   const pedidoAprovado = data.find(pedido =>
     pedido.statut === "aprovada" &&
@@ -1447,7 +1452,7 @@ function executarAcaoDemo(action) {
         .from("demandes_financement")
         .select("id,contrato_visivel")
         .eq("user_id", session.user.id)
-        .eq("statut", "aprovada")
+        .eq("contrato_visivel", true)
         .order("date_creation", { ascending: false })
         .limit(1)
         .maybeSingle();
