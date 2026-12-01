@@ -1524,7 +1524,15 @@ async function iniciarPagina() {
 
     return;
   }
+const clientTitleName =
+  currentUser.user_metadata?.full_name ||
+  currentUser.user_metadata?.name ||
+  currentUser.user_metadata?.nome_completo ||
+  "";
 
+document.title = clientTitleName
+  ? `Área de Cliente | ${clientTitleName}`
+  : "Área de Cliente";
   currentUser = data.session.user;
 
   const accountStatus = currentUser?.app_metadata?.intereuropa_status || "active";
