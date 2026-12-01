@@ -1525,9 +1525,6 @@ async function iniciarPagina() {
     return;
   }
 
-document.title = clientTitleName
-  ? `Área de Cliente | ${clientTitleName}`
-  : "Área de Cliente";
   currentUser = data.session.user;
 
   const accountStatus = currentUser?.app_metadata?.intereuropa_status || "active";
