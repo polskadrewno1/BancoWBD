@@ -218,8 +218,11 @@ formulario.addEventListener("submit", async function(event) {
         if (error) throw error;
 
         const idiomaAtual =
-            new URLSearchParams(window.location.search).get("lang") ||
-            localStorage.getItem("intereuropa-language") || "pt";
+            localStorage.getItem("intereuropa_language") ||
+            (document.cookie.match(/(?:^|; )intereuropa_language=([^;]+)/)?.[1]
+                ? decodeURIComponent(document.cookie.match(/(?:^|; )intereuropa_language=([^;]+)/)[1])
+                : "") ||
+            new URLSearchParams(window.location.search).get("lang") || "pt";
         window.location.href = "pedido-confirmado.html?lang=" + encodeURIComponent(idiomaAtual);
     } catch (error) {
         console.error("Erro ao enviar candidatura:", error);
