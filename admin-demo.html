@@ -188,6 +188,11 @@ footer {
       6 — Envio Manual de SMS
     </button>
 
+    <button class="menu-button" type="button"
+      onclick="abrirMensagensNotificacoes()">
+      7 — Mensagens e notificações dos clientes
+    </button>
+
   </div>
 
   <button id="logoutButton" type="button">
@@ -327,6 +332,20 @@ footer {
   <p id="smsMessage" class="message" aria-live="polite"></p>
 </section>
 
+<section class="card" id="clientMessagesNotificationsSection" style="display:none;">
+  <button class="back-button" type="button" onclick="voltarMenu()">← Voltar ao menu</button>
+  <h2>Mensagens e notificações dos clientes</h2>
+  <label for="adminMessageClientSelect">E-mail do cliente</label>
+  <select id="adminMessageClientSelect" style="display:block;width:100%;"><option value="">Selecionar cliente</option></select>
+  <label for="adminMessageText">Mensagem</label>
+  <textarea id="adminMessageText" rows="4" maxlength="4000" style="display:block;width:100%;padding:11px 14px;border:1px solid #cbd5e1;border-radius:7px;margin-top:8px;font:inherit;"></textarea>
+  <button id="adminSendMessageButton" type="button">ENVIAR</button>
+  <p id="adminSendMessageStatus" class="message" role="status" aria-live="polite"></p>
+  <h2>Notificações dos clientes</h2>
+  <button id="refreshClientNotificationsButton" type="button">Atualizar notificações</button>
+  <div id="adminClientNotificationsList"></div>
+</section>
+
 <section class="card" id="requestsSection" style="display:none;">
 
   <button class="back-button" type="button" onclick="voltarMenu()">
@@ -389,6 +408,7 @@ function mostrarSecao(id) {
   document.getElementById("adminFinancingSection").style.display = "none";
   document.getElementById("smsSection").style.display = "none";
   document.getElementById("contractManagementSection").style.display = "none";
+  document.getElementById("clientMessagesNotificationsSection").style.display = "none";
   document.getElementById("adminMenu").style.display = "none";
 
   document.getElementById(id).style.display = "block";
@@ -401,6 +421,7 @@ function voltarMenu() {
   document.getElementById("adminFinancingSection").style.display = "none";
   document.getElementById("smsSection").style.display = "none";
   document.getElementById("contractManagementSection").style.display = "none";
+  document.getElementById("clientMessagesNotificationsSection").style.display = "none";
 
   document.getElementById("adminMenu").style.display = "block";
 }
@@ -463,6 +484,84 @@ function abrirEnvioSms() {
   mostrarSecao("smsSection");
   document.getElementById("smsMessage").textContent = "";
 }
+
+let notificationClients = [];
+
+async function abrirMensagensNotificacoes() {
+  mostrarSecao("clientMessagesNotificationsSection");
+  const select = document.getElementById("adminMessageClientSelect");
+  const status = document.getElementById("adminSendMessageStatus");
+  select.replaceChildren(new Option("Selecionar cliente", ""));
+  status.textContent = "A carregar clientes...";
+  if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+    status.textContent = "Acesso não autorizado.";
+    return;
+  }
+  const { data, error } = await client.functions.invoke("admin-list-users", { body: {} });
+  if (error || data?.error || !data?.success) {
+    status.textContent = "Não foi possível carregar os clientes.";
+    return;
+  }
+  notificationClients = Array.isArray(data.clients) ? data.clients : [];
+  notificationClients.forEach(item => {
+    if (item.estado !== "blocked") {
+      select.add(new Option((item.nome || item.email || "Cliente") + " — " + item.email, item.id));
+    }
+  });
+  status.textContent = "";
+  await carregarNotificacoesClientes();
+}
+
+async function enviarMensagemCliente() {
+  const select = document.getElementById("adminMessageClientSelect");
+  const body = document.getElementById("adminMessageText").value.trim();
+  const status = document.getElementById("adminSendMessageStatus");
+  const userId = select.value;
+  const chosen = notificationClients.find(item => item.id === userId);
+  if (!userId || !chosen) { status.textContent = "Selecione o cliente."; return; }
+  if (!body) { status.textContent = "Escreva a mensagem."; return; }
+  const button = document.getElementById("adminSendMessageButton");
+  button.disabled = true;
+  const { error } = await client.from("intereuropa_notifications").insert({
+    user_id: userId,
+    client_email: chosen.email || null,
+    notification_type: "admin_message",
+    title: "Mensagem da administração",
+    body
+  });
+  button.disabled = false;
+  if (error) { status.textContent = "Não foi possível enviar a mensagem: " + error.message; return; }
+  document.getElementById("adminMessageText").value = "";
+  status.textContent = "Mensagem enviada.";
+}
+
+async function carregarNotificacoesClientes() {
+  const list = document.getElementById("adminClientNotificationsList");
+  list.replaceChildren();
+  const { data, error } = await client.from("intereuropa_notifications")
+    .select("id,user_id,client_email,notification_type,title,body,request_id,created_at")
+    .eq("notification_type", "document_viewed")
+    .order("created_at", { ascending: false })
+    .limit(200);
+  if (error) { list.textContent = "Não foi possível carregar as notificações."; return; }
+  if (!data?.length) { list.textContent = "Ainda não existem notificações dos clientes."; return; }
+  const names = new Map(notificationClients.map(item => [item.id, item.nome || item.email || "Cliente"]));
+  data.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "request";
+    const heading = document.createElement("h3");
+    heading.textContent = names.get(item.user_id) || item.client_email || "Cliente";
+    card.appendChild(heading);
+    adicionarCampo(card, "E-mail", item.client_email || "—");
+    adicionarCampo(card, "Ação", item.title);
+    adicionarCampo(card, "Documento", item.body);
+    adicionarCampo(card, "Date et heure", new Date(item.created_at).toLocaleString());
+    list.appendChild(card);
+  });
+}
+
+document.getElementById("adminSendMessageButton")?.addEventListener("click", enviarMensagemCliente);
+document.getElementById("refreshClientNotificationsButton")?.addEventListener("click", carregarNotificacoesClientes);
 
 let contractClients = [];
 let selectedContractRequest = null;
