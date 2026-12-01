@@ -403,6 +403,9 @@ footer {
 /* Interface de demonstração INTEREUROPA */
 body.approved-view .approved-header-actions { gap:10px; }
 .header-icon-button { width:42px; height:42px; padding:0; margin:0; border-radius:50%; background:#edf4ff; color:#123f83; font-size:23px; }
+.unread-message-badge{position:absolute;top:0;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#dc2626;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;box-sizing:border-box;}
+#messageIconButton{position:relative;}
+.unread-message-badge.hidden{display:none;}
 .demo-home-banner { margin:0 -15px 16px; padding:25px 22px; min-height:160px; color:white; background:linear-gradient(120deg,#073c86,#0879d5); border-radius:0 0 22px 22px; }
 .demo-home-banner h1 { color:white; margin:8px 0; font-size:27px; }
 .demo-home-banner p { color:white; margin:5px 0; }
@@ -622,7 +625,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
     </div>
   </div>
   <div class="approved-header-actions">
-    <button id="messageIconButton" class="header-icon-button" type="button" aria-label="Messages" title="Messages">✉</button>
+    <button id="messageIconButton" class="header-icon-button" type="button" aria-label="Messages" title="Messages">✉<span id="unreadMessageBadge" class="unread-message-badge hidden" aria-label="Mensagens não lidas">1</span></button>
     <button id="menuIconButton" class="header-icon-button" type="button" aria-label="Menu" title="Menu">☰</button>
   </div>
   <button id="confirmationCancelButton" class="confirmation-cancel-button hidden" type="button">Annuler</button>
@@ -1470,6 +1473,20 @@ document.addEventListener("click", event => {
   const actionButton = event.target.closest("[data-demo-action]");
   if (actionButton) executarAcaoDemo(actionButton.dataset.demoAction);
 });
+async function atualizarContadorMensagensNaoLidas() {
+  const badge = document.getElementById("unreadMessageBadge");
+  if (!badge || !currentUser) return;
+  const { count, error } = await supabaseClient.from("intereuropa_notifications")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", currentUser.id)
+    .eq("notification_type", "admin_message")
+    .is("read_at", null);
+  if (error) return;
+  const total = Number(count || 0);
+  badge.textContent = total > 9 ? "9+" : String(total);
+  badge.classList.toggle("hidden", total === 0);
+}
+
 async function carregarMensagensCliente() {
   const list = document.getElementById("clientMessagesList");
   if (!list || !currentUser) return;
@@ -1507,7 +1524,9 @@ async function carregarMensagensCliente() {
 document.getElementById("messageIconButton")?.addEventListener("click", async () => {
   abrirDemoPanel("demoMessagePanel");
   await carregarMensagensCliente();
+  await atualizarContadorMensagensNaoLidas();
 });
+window.setInterval(atualizarContadorMensagensNaoLidas, 30000);
 document.getElementById("menuIconButton")?.addEventListener("click", () => abrirDemoPanel("demoMenuPanel"));
 
 const clientLanguageSelect = document.getElementById("clientLanguageSelect");
@@ -1568,6 +1587,7 @@ async function iniciarPagina() {
   }
 
   currentUser = data.session.user;
+  await atualizarContadorMensagensNaoLidas();
 const clientTitleName =
   currentUser.user_metadata?.full_name ||
   currentUser.user_metadata?.name ||
