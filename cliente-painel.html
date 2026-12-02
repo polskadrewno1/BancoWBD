@@ -811,12 +811,9 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
           <p id="facePhotoStatus" class="profile-file-note" role="status" aria-live="polite">Choisissez une photo déjà présente dans votre galerie ou utilisez l’option appareil photo pour en prendre une nouvelle.</p>
         </div>
         <div class="profile-field">
-          <label>Vidéo selfie</label>
+          <label>Vídeo selfie</label>
           <button type="button" id="startFaceVideoButton" class="profile-action">Enregistrer une vidéo selfie (5 secondes)</button>
-          <p id="faceVideoStatus" class="profile-file-note" role="status" aria-live="polite">Au clic, la caméra frontale s’ouvrira et enregistrera une vidéo de cinq secondes.</p>
-          <video id="faceVideoPreview" class="profile-video-preview hidden" controls playsinline></video>
-          <a id="downloadFaceVideoLink" class="profile-file-note hidden" download="video-selfie-5-secondes.webm">Enregistrer la vidéo sur cet appareil</a>
-          <p class="profile-file-note">La vidéo est un simple enregistrement. Aucune reconnaissance faciale ni vérification d’identité n’est effectuée.</p>
+          <p class="profile-file-note">Cette fonction s’ouvre sur une page séparée avec le cadre ovale de positionnement du visage. L’enregistrement dure cinq secondes.</p>
         </div>
         <button class="profile-action" type="submit">Guardar informações</button>
       </form>
@@ -1714,68 +1711,11 @@ const startFaceVideoButton = document.getElementById("startFaceVideoButton");
 const faceVideoStatus = document.getElementById("faceVideoStatus");
 const faceVideoPreview = document.getElementById("faceVideoPreview");
 const downloadFaceVideoLink = document.getElementById("downloadFaceVideoLink");
-function arrêterCameraVideoSelfie() {
-  if (faceVideoStream) faceVideoStream.getTracks().forEach(track => track.stop());
-  faceVideoStream = null;
-}
-startFaceVideoButton?.addEventListener("click", async () => {
-  try {
-    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      throw new Error("video-recording-unavailable");
-    }
-    startFaceVideoButton.disabled = true;
-    if (faceVideoStatus) faceVideoStatus.textContent = "Autorisez la caméra frontale. L’enregistrement durera cinq secondes.";
-    faceVideoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
-    faceVideoChunks = [];
-    const supportedType = ["video/webm;codecs=vp8", "video/webm"].find(type => MediaRecorder.isTypeSupported(type));
-    faceVideoRecorder = new MediaRecorder(faceVideoStream, supportedType ? { mimeType: supportedType } : undefined);
-    faceVideoRecorder.ondataavailable = event => {
-      if (event.data && event.data.size > 0) faceVideoChunks.push(event.data);
-    };
-    faceVideoRecorder.onerror = () => {
-      arrêterCameraVideoSelfie();
-      startFaceVideoButton.disabled = false;
-      if (faceVideoStatus) faceVideoStatus.textContent = "L’enregistrement vidéo a échoué. Veuillez réessayer.";
-    };
-    faceVideoRecorder.onstop = () => {
-      const blob = new Blob(faceVideoChunks, { type: faceVideoRecorder.mimeType || "video/webm" });
-      arrêterCameraVideoSelfie();
-      startFaceVideoButton.disabled = false;
-      if (!blob.size) {
-        if (faceVideoStatus) faceVideoStatus.textContent = "Aucune vidéo n’a été enregistrée. Veuillez réessayer.";
-        return;
-      }
-      if (capturedFaceVideoUrl) URL.revokeObjectURL(capturedFaceVideoUrl);
-      capturedFaceVideoUrl = URL.createObjectURL(blob);
-      faceVideoPreview.src = capturedFaceVideoUrl;
-      faceVideoPreview.classList.remove("hidden");
-      downloadFaceVideoLink.href = capturedFaceVideoUrl;
-      downloadFaceVideoLink.classList.remove("hidden");
-      if (faceVideoStatus) faceVideoStatus.textContent = "Vidéo selfie de cinq secondes enregistrée. Vous pouvez la visionner et l’enregistrer sur votre appareil.";
-    };
-    faceVideoRecorder.start();
-    if (faceVideoStatus) faceVideoStatus.textContent = "Enregistrement en cours : regardez la caméra pendant cinq secondes.";
-    window.setTimeout(() => {
-      if (faceVideoRecorder && faceVideoRecorder.state === "recording") faceVideoRecorder.stop();
-    }, 5000);
-  } catch (error) {
-    arrêterCameraVideoSelfie();
-    startFaceVideoButton.disabled = false;
-    if (faceVideoStatus) faceVideoStatus.textContent = "Impossible d’ouvrir la caméra ou d’enregistrer la vidéo. Vérifiez les autorisations et réessayez.";
-  }
+function adocument.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
+  window.location.href = "video-selfie.html";
 });
 
-function construirResumoPerfil(profile) {
-  const list = document.getElementById("profileSummaryList");
-  if (!list) return;
-  list.replaceChildren();
-  const rows = [
-    { value: [profile.first_name, profile.last_name].filter(Boolean).join(" ") },
-    { value: profile.age ? profile.age + " anos" : "" },
-    { value: profile.city || "" },
-    { value: profile.postal_code || "" },
-    { value: profile.country || "" },
-    { value: profile.phone || "" },
+   { value: profile.phone || "" },
     { value: currentUser?.email || "" },
     { value: "Carte", status: "En attente" },
     { value: "Verificação facial", status: "En attente" }
