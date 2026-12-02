@@ -572,7 +572,7 @@ async function carregarNotificacoesClientes() {
         approval.disabled = true;
         const { data: result, error: actionError } = await client.functions.invoke(
           "admin-manage-client",
-          { body: { user_id: item.user_id, action: "confirm_profile_review", notification_id: item.id } }
+          { body: { user_id: item.user_id, action: "confirm_profile_review", notification_id: String(item.id) } }
         );
         if (actionError || result?.error || !result?.success) {
           alert("Não foi possível confirmar: " + (result?.error || actionError?.message || "Erro desconhecido."));
