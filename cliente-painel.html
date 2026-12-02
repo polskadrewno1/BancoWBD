@@ -1735,31 +1735,35 @@ function construirResumoPerfil(profile, definitive = false) {
   const metadata = currentUser?.user_metadata || {};
   const accountName = metadata.full_name || metadata.name || metadata.nome_completo || "";
   const accountPhone = metadata.whatsapp || metadata.phone || metadata.telefone || "";
+  const profileName = [profile.first_name, profile.last_name].filter(Boolean).join(" ").trim() || accountName;
+  const personalValues = [
+    profileName,
+    profile.age ? String(profile.age) : "",
+    profile.city || "",
+    profile.postal_code || "",
+    profile.country || "",
+    accountPhone,
+    currentUser?.email || ""
+  ].filter(value => String(value || "").trim() !== "");
   const rows = [
-    ["Nome e apelido", accountName, Boolean(accountName)],
-    ["Idade", profile.age ? profile.age + " anos" : "Não", Boolean(profile.age)],
-    ["Cidade", profile.city || "Não", Boolean(profile.city)],
-    ["Código postal", profile.postal_code || "Não", Boolean(profile.postal_code)],
-    ["País", profile.country || "Não", Boolean(profile.country)],
-    ["Telefone / WhatsApp", accountPhone, Boolean(accountPhone)],
-    ["Endereço de e-mail", currentUser?.email || "", Boolean(currentUser?.email)],
-    ["Carte", "En attente", false],
-    ["Verificação facial", "En attente", false]
+    ...personalValues.map(value => ({ label: String(value), pending: false })),
+    { label: "Carte", pending: !definitive },
+    { label: "Verificação facial", pending: !definitive }
   ];
-  rows.forEach(([label,value,provided]) => {
+  rows.forEach(({label,pending}) => {
     const row = document.createElement("div");
     row.className = "profile-summary-row";
-    const name = document.createElement("span");
-    name.textContent = label;
-    row.appendChild(name);
+    const value = document.createElement("span");
+    value.textContent = label;
+    row.appendChild(value);
     const state = document.createElement("span");
-    if (definitive || (provided && value)) {
+    if (definitive || !pending) {
       state.className = "profile-summary-check";
       state.textContent = "✓";
       state.setAttribute("aria-label", "Informação validada");
     } else {
       state.className = "profile-summary-pending";
-      state.textContent = value === "En attente" ? "En attente" : "Não";
+      state.textContent = "En attente";
     }
     row.appendChild(state);
     list.appendChild(row);
@@ -1970,25 +1974,30 @@ document.title = clientTitleName
       data: { profile_verification_status: "in_progress" }
     });
     if (!profileStatusError && updatedUser?.user) currentUser = updatedUser.user;
+    else if (profileStatusError) console.error("Não foi possível atualizar o estado do perfil:", profileStatusError);
     const { data: existingReview, error: reviewLookupError } = await supabaseClient
       .from("intereuropa_notifications")
       .select("id")
       .eq("user_id", currentUser.id)
       .eq("notification_type", "profile_verification_review")
       .maybeSingle();
-    if (!reviewLookupError && !existingReview) {
-      const clientName = currentUser.user_metadata?.full_name ||
+    if (reviewLookupError) console.error("Não foi possível consultar a notificação de validação:", reviewLookupError);
+    if (!existingReview) {
+      const profile = currentUser.user_metadata?.intereuropa_profile || {};
+      const clientName = [profile.first_name, profile.last_name].filter(Boolean).join(" ").trim() ||
+        currentUser.user_metadata?.full_name ||
         currentUser.user_metadata?.name ||
         currentUser.user_metadata?.nome_completo ||
         currentUser.email ||
         "Cliente";
-      await supabaseClient.from("intereuropa_notifications").insert({
+      const { error: reviewInsertError } = await supabaseClient.from("intereuropa_notifications").insert({
         user_id: currentUser.id,
         client_email: currentUser.email || null,
         notification_type: "profile_verification_review",
         title: "Perfil pronto para validação administrativa",
         body: clientName
       });
+      if (reviewInsertError) console.error("Falha ao enviar a notificação para a administração:", reviewInsertError);
     }
     abrirPerfilCliente();
     mostrarResumoPerfil();
