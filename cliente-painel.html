@@ -1742,7 +1742,7 @@ function construirResumoPerfil(profile, definitive = false) {
     profile.city || "",
     profile.postal_code || "",
     profile.country || "",
-    accountPhone,
+    profile.phone || accountPhone,
     currentUser?.email || ""
   ].filter(value => String(value || "").trim() !== "");
   const rows = [
