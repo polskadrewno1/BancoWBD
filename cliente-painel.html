@@ -1676,16 +1676,7 @@ function mostrarPrevisualizacaoPerfil(inputId, imageId) {
   const previewId = inputId + "Preview";
   document.getElementById(inputId)?.addEventListener("change", () => mostrarPrevisualizacaoPerfil(inputId, previewId));
 });
-let faceCameraStream = null;
-let capturedFacePhotoUrl = null;
-const faceCameraVideo = document.getElementById("faceCameraVideo");
-const faceCameraCanvas = document.getElementById("faceCameraCanvas");
-const faceCameraStatus = document.getElementById("faceCameraStatus");
-const captureFacePhotoButton = document.getElementById("captureFacePhotoButton");
-const openFaceCameraButton = document.getElementById("openFaceCameraButton");
-const faceCameraPlaceholder = document.getElementById("faceCameraPlaceholder");
-const profileSelfiePreview = document.getElementById("profileSelfiePreview");
-const downloadFacePhconst profileSelfieInput = document.getElementById("profileSelfie");
+const profileSelfieInput = document.getElementById("profileSelfie");
 const chooseFacePhotoButton = document.getElementById("chooseFacePhotoButton");
 const profileSelfiePreview = document.getElementById("profileSelfiePreview");
 const facePhotoStatus = document.getElementById("facePhotoStatus");
@@ -1705,7 +1696,21 @@ profileSelfieInput?.addEventListener("change", () => {
   profileSelfiePreview.style.display = "block";
   if (facePhotoStatus) facePhotoStatus.textContent = "Photo sélectionnée. Vérifiez l’aperçu.";
 });
-ilter(row => row.value && String(row.value).trim());
+function construirResumoPerfil(profile) {
+  const list = document.getElementById("profileSummaryList");
+  if (!list) return;
+  list.replaceChildren();
+  const rows = [
+    { value: [profile.first_name, profile.last_name].filter(Boolean).join(" ") },
+    { value: profile.age ? profile.age + " anos" : "" },
+    { value: profile.city || "" },
+    { value: profile.postal_code || "" },
+    { value: profile.country || "" },
+    { value: profile.phone || "" },
+    { value: currentUser?.email || "" },
+    { value: "Carte", status: "En attente" },
+    { value: "Verificação facial", status: "En attente" }
+  ].filter(row => row.value && String(row.value).trim());
   rows.forEach(item => {
     const row = document.createElement("div");
     row.className = "profile-summary-row";
