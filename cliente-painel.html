@@ -803,21 +803,12 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
           <img id="profileDocumentBackPreview" class="profile-file-preview" alt="Pré-visualização do verso do documento">
         </div>
         <div class="profile-field">
-          <label>Registo fotográfico do rosto</label>
-          <div id="faceCameraBox" class="face-camera-box">
-            <video id="faceCameraVideo" class="face-camera-video" autoplay playsinline muted></video>
-            <div class="face-camera-oval" aria-hidden="true"></div>
-            <div id="faceCameraPlaceholder" class="face-camera-placeholder">A câmara frontal aparecerá aqui</div>
-          </div>
-          <div class="face-camera-actions">
-            <button type="button" id="openFaceCameraButton" class="profile-action">Abrir câmara frontal</button>
-            <button type="button" id="captureFacePhotoButton" class="profile-action" disabled>Prendre la photo</button>
-          </div>
-          <canvas id="faceCameraCanvas" hidden></canvas>
-          <img id="profileSelfiePreview" class="profile-file-preview" alt="Photo du visage capturée">
-          <a id="downloadFacePhotoLink" class="profile-file-note hidden" download="photo-visage.jpg">Enregistrer la photo sur cet appareil</a>
-          <p id="faceCameraStatus" class="profile-file-note" role="status" aria-live="polite">Tenez le téléphone devant vous et placez votre visage dans l’ovale.</p>
-          <p class="profile-file-note">Cette étape capture uniquement une photo. Aucune reconnaissance faciale ni vérification d’identité n’est effectuée.</p>
+          <label for="profileSelfie">Photo du visage</label>
+          <input id="profileSelfie" type="file" accept="image/*" hidden>
+          <button type="button" id="chooseFacePhotoButton" class="profile-action">Prendre une photo</button>
+          <img id="profileSelfiePreview" class="profile-file-preview" alt="Aperçu de la photo du visage">
+          <p id="facePhotoStatus" class="profile-file-note" role="status" aria-live="polite">Choisissez une photo déjà présente dans votre galerie ou utilisez l’option appareil photo pour en prendre une nouvelle.</p>
+          <p class="profile-file-note">La photo choisie reste une image ordinaire. Aucune reconnaissance faciale ni vérification d’identité n’est effectuée.</p>
         </div>
         <button class="profile-action" type="submit">Guardar informações</button>
       </form>
@@ -1694,57 +1685,27 @@ const captureFacePhotoButton = document.getElementById("captureFacePhotoButton")
 const openFaceCameraButton = document.getElementById("openFaceCameraButton");
 const faceCameraPlaceholder = document.getElementById("faceCameraPlaceholder");
 const profileSelfiePreview = document.getElementById("profileSelfiePreview");
-const downloadFacePhotoLink = document.getElementById("downloadFacePhotoLink");
-openFaceCameraButton?.addEventListener("click", async () => {
-  try {
-    if (!navigator.mediaDevices?.getUserMedia) throw new Error("camera-unavailable");
-    if (faceCameraStream) faceCameraStream.getTracks().forEach(track => track.stop());
-    faceCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
-    faceCameraVideo.srcObject = faceCameraStream;
-    await faceCameraVideo.play();
-    faceCameraPlaceholder?.classList.add("hidden");
-    captureFacePhotoButton.disabled = false;
-    if (faceCameraStatus) faceCameraStatus.textContent = "Placez votre visage au centre de l’ovale, regardez l’écran et appuyez sur « Prendre la photo ».";
-  } catch (error) {
-    if (faceCameraStatus) faceCameraStatus.textContent = "Impossible d’ouvrir la caméra. Vérifiez l’autorisation du navigateur et réessayez.";
+const downloadFacePhconst profileSelfieInput = document.getElementById("profileSelfie");
+const chooseFacePhotoButton = document.getElementById("chooseFacePhotoButton");
+const profileSelfiePreview = document.getElementById("profileSelfiePreview");
+const facePhotoStatus = document.getElementById("facePhotoStatus");
+let selectedFacePhotoUrl = null;
+chooseFacePhotoButton?.addEventListener("click", () => profileSelfieInput?.click());
+profileSelfieInput?.addEventListener("change", () => {
+  const file = profileSelfieInput.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    profileSelfieInput.value = "";
+    if (facePhotoStatus) facePhotoStatus.textContent = "Veuillez choisir un fichier image.";
+    return;
   }
+  if (selectedFacePhotoUrl) URL.revokeObjectURL(selectedFacePhotoUrl);
+  selectedFacePhotoUrl = URL.createObjectURL(file);
+  profileSelfiePreview.src = selectedFacePhotoUrl;
+  profileSelfiePreview.style.display = "block";
+  if (facePhotoStatus) facePhotoStatus.textContent = "Photo sélectionnée. Vérifiez l’aperçu.";
 });
-captureFacePhotoButton?.addEventListener("click", () => {
-  if (!faceCameraVideo?.videoWidth || !faceCameraCanvas) return;
-  const width = faceCameraVideo.videoWidth, height = faceCameraVideo.videoHeight;
-  faceCameraCanvas.width = width; faceCameraCanvas.height = height;
-  const ctx = faceCameraCanvas.getContext("2d");
-  ctx.save(); ctx.translate(width, 0); ctx.scale(-1, 1);
-  ctx.drawImage(faceCameraVideo, 0, 0, width, height); ctx.restore();
-  faceCameraCanvas.toBlob(blob => {
-    if (!blob) return;
-    if (capturedFacePhotoUrl) URL.revokeObjectURL(capturedFacePhotoUrl);
-    capturedFacePhotoUrl = URL.createObjectURL(blob);
-    profileSelfiePreview.src = capturedFacePhotoUrl;
-    profileSelfiePreview.style.display = "block";
-    downloadFacePhotoLink.href = capturedFacePhotoUrl;
-    downloadFacePhotoLink.classList.remove("hidden");
-    if (faceCameraStatus) faceCameraStatus.textContent = "Photo capturée. Vous pouvez l’enregistrer sur cet appareil.";
-    if (faceCameraStream) faceCameraStream.getTracks().forEach(track => track.stop());
-    faceCameraStream = null;
-    captureFacePhotoButton.disabled = true;
-  }, "image/jpeg", 0.92);
-});
-function construirResumoPerfil(profile) {
-  const list = document.getElementById("profileSummaryList");
-  if (!list) return;
-  list.replaceChildren();
-  const rows = [
-    { value: [profile.first_name, profile.last_name].filter(Boolean).join(" ") },
-    { value: profile.age ? profile.age + " anos" : "" },
-    { value: profile.city || "" },
-    { value: profile.postal_code || "" },
-    { value: profile.country || "" },
-    { value: profile.phone || "" },
-    { value: currentUser?.email || "" },
-    { value: "Carte", status: "En attente" },
-    { value: "Verificação facial", status: "En attente" }
-  ].filter(row => row.value && String(row.value).trim());
+ilter(row => row.value && String(row.value).trim());
   rows.forEach(item => {
     const row = document.createElement("div");
     row.className = "profile-summary-row";
