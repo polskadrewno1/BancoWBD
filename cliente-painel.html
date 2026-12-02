@@ -1788,7 +1788,8 @@ function mostrarResumoPerfil() {
     heading.textContent = definitive ? "Procedimento terminado" : "Perfil não verificado";
     const status = document.createElement("span");
     status.textContent = definitive ? "Procedimento terminado" : "Conta em curso de verificação";
-    copy.append(heading, status);
+    if (definitive) copy.append(heading);
+    else copy.append(heading, status);
     statusCard.append(icon, copy);
     startButton.replaceWith(statusCard);
   }
