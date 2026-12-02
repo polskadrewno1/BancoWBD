@@ -150,7 +150,7 @@ Deno.serve(async (req) => {
     const action = payload?.action;
 
     if (typeof user_id !== "string" ||
-        !["approve", "block", "unblock"].includes(action)) {
+        !["approve", "block", "unblock", "confirm_profile_review"].includes(action)) {
       return json({ error: "Ação ou cliente inválido." }, 400);
     }
 
@@ -165,6 +165,36 @@ Deno.serve(async (req) => {
 
     if (target.app_metadata?.role === "admin") {
       throw new Error("Não é permitido alterar uma conta de administração.");
+    }
+
+    if (action === "confirm_profile_review") {
+      if (typeof payload?.notification_id !== "string") {
+        throw new Error("Notificação de perfil inválida.");
+      }
+      const { data: reviewNotification, error: reviewError } = await admin
+        .from("intereuropa_notifications")
+        .select("id")
+        .eq("id", payload.notification_id)
+        .eq("user_id", user_id)
+        .eq("notification_type", "profile_verification_review")
+        .maybeSingle();
+      if (reviewError || !reviewNotification) {
+        throw new Error("Notificação de perfil não encontrada.");
+      }
+      const { error: profileUpdateError } = await admin.auth.admin.updateUserById(user_id, {
+        user_metadata: {
+          ...(target.user_metadata || {}),
+          profile_verification_admin_confirmed: true
+        }
+      });
+      if (profileUpdateError) throw profileUpdateError;
+      const { error: notificationUpdateError } = await admin
+        .from("intereuropa_notifications")
+        .update({ notification_type: "profile_verification_review_confirmed" })
+        .eq("id", payload.notification_id)
+        .eq("user_id", user_id);
+      if (notificationUpdateError) throw notificationUpdateError;
+      return json({ success: true, profile_review_confirmed: true });
     }
 
     const currentMeta = target.app_metadata || {};
