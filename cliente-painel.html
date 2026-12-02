@@ -1745,7 +1745,7 @@ function construirResumoPerfil(profile) {
     const row = document.createElement("div");
     row.className = "profile-summary-row";
     const name = document.createElement("span");
-    name.textContent = label + ": " + (value || "Não");
+    name.textContent = label;
     row.appendChild(name);
     const state = document.createElement("span");
     if (provided && value) {
