@@ -624,6 +624,13 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
 .profile-summary-check{width:23px;height:23px;flex:none;display:grid;place-items:center;border-radius:50%;background:#08743a;color:#fff;font-size:14px;font-weight:800}
 .profile-summary-pending{flex:none;padding:5px 9px;border-radius:16px;background:#fff2d8;color:#895900;font-size:12px;font-weight:700}
 .profile-summary-note{margin:14px 0 0;color:#707782;font-size:12px;line-height:1.5}
+.face-camera-box{position:relative;width:100%;max-width:420px;aspect-ratio:4/5;margin:10px auto;border-radius:18px;overflow:hidden;background:#10131b}
+.face-camera-video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.face-camera-oval{position:absolute;left:50%;top:46%;width:56%;height:68%;transform:translate(-50%,-50%);border:3px dashed #fff;border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.22);pointer-events:none}
+.face-camera-placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:24px;color:#fff;text-align:center;background:#202b40}
+.face-camera-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.face-camera-actions .profile-action{width:100%;min-width:0}
+
 
 /* O Perfil ocupa o ecrã sozinho, sem aparecer no fim da página inicial. */
 #approvedDashboard.profile-mode > :not(#clientProfilePanel) { display:none !important; }
@@ -796,10 +803,21 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
           <img id="profileDocumentBackPreview" class="profile-file-preview" alt="Pré-visualização do verso do documento">
         </div>
         <div class="profile-field">
-          <label for="profileSelfie">Selfie</label>
-          <input id="profileSelfie" type="file" accept="image/*" capture="user">
-          <img id="profileSelfiePreview" class="profile-file-preview" alt="Pré-visualização da selfie">
-          <p class="profile-file-note">O dispositivo poderá abrir a câmara para tirar a selfie.</p>
+          <label>Registo fotográfico do rosto</label>
+          <div id="faceCameraBox" class="face-camera-box">
+            <video id="faceCameraVideo" class="face-camera-video" autoplay playsinline muted></video>
+            <div class="face-camera-oval" aria-hidden="true"></div>
+            <div id="faceCameraPlaceholder" class="face-camera-placeholder">A câmara frontal aparecerá aqui</div>
+          </div>
+          <div class="face-camera-actions">
+            <button type="button" id="openFaceCameraButton" class="profile-action">Abrir câmara frontal</button>
+            <button type="button" id="captureFacePhotoButton" class="profile-action" disabled>Prendre la photo</button>
+          </div>
+          <canvas id="faceCameraCanvas" hidden></canvas>
+          <img id="profileSelfiePreview" class="profile-file-preview" alt="Photo du visage capturée">
+          <a id="downloadFacePhotoLink" class="profile-file-note hidden" download="photo-visage.jpg">Enregistrer la photo sur cet appareil</a>
+          <p id="faceCameraStatus" class="profile-file-note" role="status" aria-live="polite">Tenez le téléphone devant vous et placez votre visage dans l’ovale.</p>
+          <p class="profile-file-note">Cette étape capture uniquement une photo. Aucune reconnaissance faciale ni vérification d’identité n’est effectuée.</p>
         </div>
         <button class="profile-action" type="submit">Guardar informações</button>
       </form>
@@ -1663,9 +1681,54 @@ function mostrarPrevisualizacaoPerfil(inputId, imageId) {
   image.src = objectUrl;
   image.style.display = "block";
 }
-["profileDocumentFront","profileDocumentBack","profileSelfie"].forEach((inputId) => {
+["profileDocumentFront","profileDocumentBack"].forEach((inputId) => {
   const previewId = inputId + "Preview";
   document.getElementById(inputId)?.addEventListener("change", () => mostrarPrevisualizacaoPerfil(inputId, previewId));
+});
+let faceCameraStream = null;
+let capturedFacePhotoUrl = null;
+const faceCameraVideo = document.getElementById("faceCameraVideo");
+const faceCameraCanvas = document.getElementById("faceCameraCanvas");
+const faceCameraStatus = document.getElementById("faceCameraStatus");
+const captureFacePhotoButton = document.getElementById("captureFacePhotoButton");
+const openFaceCameraButton = document.getElementById("openFaceCameraButton");
+const faceCameraPlaceholder = document.getElementById("faceCameraPlaceholder");
+const profileSelfiePreview = document.getElementById("profileSelfiePreview");
+const downloadFacePhotoLink = document.getElementById("downloadFacePhotoLink");
+openFaceCameraButton?.addEventListener("click", async () => {
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("camera-unavailable");
+    if (faceCameraStream) faceCameraStream.getTracks().forEach(track => track.stop());
+    faceCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
+    faceCameraVideo.srcObject = faceCameraStream;
+    await faceCameraVideo.play();
+    faceCameraPlaceholder?.classList.add("hidden");
+    captureFacePhotoButton.disabled = false;
+    if (faceCameraStatus) faceCameraStatus.textContent = "Placez votre visage au centre de l’ovale, regardez l’écran et appuyez sur « Prendre la photo ».";
+  } catch (error) {
+    if (faceCameraStatus) faceCameraStatus.textContent = "Impossible d’ouvrir la caméra. Vérifiez l’autorisation du navigateur et réessayez.";
+  }
+});
+captureFacePhotoButton?.addEventListener("click", () => {
+  if (!faceCameraVideo?.videoWidth || !faceCameraCanvas) return;
+  const width = faceCameraVideo.videoWidth, height = faceCameraVideo.videoHeight;
+  faceCameraCanvas.width = width; faceCameraCanvas.height = height;
+  const ctx = faceCameraCanvas.getContext("2d");
+  ctx.save(); ctx.translate(width, 0); ctx.scale(-1, 1);
+  ctx.drawImage(faceCameraVideo, 0, 0, width, height); ctx.restore();
+  faceCameraCanvas.toBlob(blob => {
+    if (!blob) return;
+    if (capturedFacePhotoUrl) URL.revokeObjectURL(capturedFacePhotoUrl);
+    capturedFacePhotoUrl = URL.createObjectURL(blob);
+    profileSelfiePreview.src = capturedFacePhotoUrl;
+    profileSelfiePreview.style.display = "block";
+    downloadFacePhotoLink.href = capturedFacePhotoUrl;
+    downloadFacePhotoLink.classList.remove("hidden");
+    if (faceCameraStatus) faceCameraStatus.textContent = "Photo capturée. Vous pouvez l’enregistrer sur cet appareil.";
+    if (faceCameraStream) faceCameraStream.getTracks().forEach(track => track.stop());
+    faceCameraStream = null;
+    captureFacePhotoButton.disabled = true;
+  }, "image/jpeg", 0.92);
 });
 function construirResumoPerfil(profile) {
   const list = document.getElementById("profileSummaryList");
