@@ -1728,7 +1728,7 @@ function mostrarEtapaPerfil(step) {
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function construirResumoPerfil(profile, definitive = false) {
+function construirResumoPerfil(profile, definitive = false, verificationInProgress = false) {
   const list = document.getElementById("profileSummaryList");
   if (!list) return;
   list.replaceChildren();
@@ -1736,34 +1736,37 @@ function construirResumoPerfil(profile, definitive = false) {
   const accountName = metadata.full_name || metadata.name || metadata.nome_completo || "";
   const accountPhone = metadata.whatsapp || metadata.phone || metadata.telefone || "";
   const profileName = [profile.first_name, profile.last_name].filter(Boolean).join(" ").trim() || accountName;
-  const personalValues = [
-    profileName,
-    profile.age ? String(profile.age) : "",
-    profile.city || "",
-    profile.postal_code || "",
-    profile.country || "",
-    profile.phone || accountPhone,
-    currentUser?.email || ""
-  ].filter(value => String(value || "").trim() !== "");
+  const personalValues = verificationInProgress || definitive
+    ? [
+        profileName,
+        profile.age ? String(profile.age) : "",
+        profile.city || "",
+        profile.postal_code || "",
+        profile.country || "",
+        profile.phone || accountPhone,
+        currentUser?.email || ""
+      ]
+    : [accountName || profileName, accountPhone, currentUser?.email || ""];
   const rows = [
-    ...personalValues.map(value => ({ label: String(value), pending: false })),
-    { label: "Carte", pending: !definitive },
-    { label: "Verificação facial", pending: !definitive }
+    ...personalValues.filter(value => String(value || "").trim() !== "")
+      .map(value => ({ label: String(value), state: "check" })),
+    { label: "Carte", state: definitive ? "check" : verificationInProgress ? "pending" : "no" },
+    { label: "Verificação facial", state: definitive ? "check" : verificationInProgress ? "pending" : "no" }
   ];
-  rows.forEach(({label,pending}) => {
+  rows.forEach(({label,state:rowState}) => {
     const row = document.createElement("div");
     row.className = "profile-summary-row";
     const value = document.createElement("span");
     value.textContent = label;
     row.appendChild(value);
     const state = document.createElement("span");
-    if (definitive || !pending) {
+    if (rowState === "check") {
       state.className = "profile-summary-check";
       state.textContent = "✓";
       state.setAttribute("aria-label", "Informação validada");
     } else {
       state.className = "profile-summary-pending";
-      state.textContent = "En attente";
+      state.textContent = rowState === "no" ? "Não" : "En attente";
     }
     row.appendChild(state);
     list.appendChild(row);
@@ -1772,8 +1775,8 @@ function construirResumoPerfil(profile, definitive = false) {
 function mostrarResumoPerfil() {
   const profile = currentUser?.user_metadata?.intereuropa_profile || {};
   const definitive = perfilDefinitivamenteConfirmado();
-  construirResumoPerfil(profile, definitive);
   const verificationInProgress = currentUser?.user_metadata?.profile_verification_status === "in_progress";
+  construirResumoPerfil(profile, definitive, verificationInProgress);
   const summaryTitle = document.getElementById("profileSummaryTitle");
   const startButton = document.getElementById("startProfileVerificationButton");
   if (summaryTitle) summaryTitle.textContent = "Perfil";
@@ -1830,7 +1833,9 @@ function carregarDadosPerfil() {
   });
   mostrarEtapaPerfil(1);
 }
-function abrirPerfilCliente() {
+async function abrirPerfilCliente() {
+  const { data: freshUserData, error: freshUserError } = await supabaseClient.auth.getUser();
+  if (!freshUserError && freshUserData?.user) currentUser = freshUserData.user;
   fecharDemoPanel();
   approvedDashboard.classList.remove("panel-mode");
   approvedDashboard.classList.add("profile-mode");
