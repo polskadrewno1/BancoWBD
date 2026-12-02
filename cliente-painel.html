@@ -1745,7 +1745,8 @@ function construirResumoPerfil(profile) {
       state.textContent = "En attente";
     } else {
       state.className = "profile-summary-check";
-      state.textContent = "✓ Confirmado";
+      state.textContent = "✓";
+      state.setAttribute("aria-label", "Informação fornecida");
     }
     row.appendChild(state);
     list.appendChild(row);
@@ -1904,6 +1905,12 @@ document.title = clientTitleName
   if (approvedIdentifierElement) approvedIdentifierElement.textContent = formattedIdentifier;
 
   await carregarPedidos();
+
+  if (localStorage.getItem("intereuropa_profile_return_summary") === "1") {
+    localStorage.removeItem("intereuropa_profile_return_summary");
+    abrirPerfilCliente();
+    mostrarResumoPerfil();
+  }
 }
 
 async function terminarSessao() {
