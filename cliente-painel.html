@@ -1768,7 +1768,7 @@ function construirResumoPerfil(profile, definitive = false, verificationInProgre
       state.setAttribute("aria-label", "Informação validada");
     } else {
       state.className = "profile-summary-pending";
-      state.textContent = rowState === "no" ? "Não" : "En attente";
+      state.textContent = window.intereuropaTranslate ? window.intereuropaTranslate(rowState === "no" ? "Não" : "En attente") : (rowState === "no" ? "Não" : "En attente");
     }
     row.appendChild(state);
     list.appendChild(row);
@@ -1794,9 +1794,9 @@ function mostrarResumoPerfil() {
     const copy = document.createElement("span");
     copy.className = "profile-cta-copy";
     const heading = document.createElement("strong");
-    heading.textContent = definitive ? "Conta verificada" : "Perfil não verificado";
+    heading.textContent = window.intereuropaTranslate ? window.intereuropaTranslate(definitive ? "Conta verificada" : "Perfil não verificado") : (definitive ? "Conta verificada" : "Perfil não verificado");
     const status = document.createElement("span");
-    status.textContent = definitive ? "Conta verificada" : "Conta em curso de verificação";
+    status.textContent = window.intereuropaTranslate ? window.intereuropaTranslate(definitive ? "Conta verificada" : "Conta em curso de verificação") : (definitive ? "Conta verificada" : "Conta em curso de verificação");
     if (definitive) copy.append(heading);
     else copy.append(heading, status);
     statusCard.append(icon, copy);
