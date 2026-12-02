@@ -1685,30 +1685,10 @@ function mostrarPrevisualizacaoPerfil(inputId, imageId) {
 
 const profileSelfieInput = document.getElementById("profileSelfie");
 const chooseFacePhotoButton = document.getElementById("chooseFacePhotoButton");
-const profileSelfieInput = document.getElementById("profileSelfie");
 const profileSelfiePreview = document.getElementById("profileSelfiePreview");
 const facePhotoStatus = document.getElementById("facePhotoStatus");
 let selectedFacePhotoUrl = null;
 const profileImageUrls = {};
-
-function previewProfileImage(inputId, previewId) {
-  const input = document.getElementById(inputId);
-  const preview = document.getElementById(previewId);
-  input?.addEventListener("change", () => {
-    const file = input.files?.[0];
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      input.value = "";
-      return;
-    }
-    if (profileImageUrls[inputId]) URL.revokeObjectURL(profileImageUrls[inputId]);
-    profileImageUrls[inputId] = URL.createObjectURL(file);
-    preview.src = profileImageUrls[inputId];
-    preview.style.display = "block";
-  });
-}
-previewProfileImage("profileDocumentFront","profileDocumentFrontPreview");
-previewProfileImage("profileDocumentBack","profileDocumentBackPreview");
 
 chooseFacePhotoButton?.addEventListener("click", () => profileSelfieInput?.click());
 profileSelfieInput?.addEventListener("change", () => {
