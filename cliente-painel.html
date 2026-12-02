@@ -622,6 +622,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
 .profile-summary-row span:first-child{min-width:0}
 .profile-summary-check{flex:none;color:#08743a;font-size:14px;font-weight:700;white-space:nowrap}
 .profile-summary-pending{flex:none;padding:5px 9px;border-radius:16px;background:#fff2d8;color:#895900;font-size:12px;font-weight:700}
+.profile-verification-cta{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:15px 16px;border:1px solid #f0b4b8;border-radius:13px;background:#fff0f1;color:#b4232f;text-align:left;box-shadow:0 3px 10px rgba(180,35,47,.10)}.profile-verification-cta .profile-cta-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:#b4232f;color:#fff;font-size:23px}.profile-verification-cta .profile-cta-copy{display:grid;gap:4px}.profile-verification-cta strong{font-size:15px}.profile-verification-cta span:last-child{font-size:13px;font-weight:700;text-decoration:underline}
 .profile-wizard-page{display:block}
 .profile-wizard-page.hidden{display:none!important}
 .profile-summary-note{margin:14px 0 0;color:#707782;font-size:12px;line-height:1.5}
@@ -776,7 +777,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
   </section>
 
   <section id="clientProfilePanel" class="panel hidden">
-    <div id="profilePage1" class="profile-wizard-page">
+    <div id="profilePage1" class="profile-wizard-page hidden">
       <h2>Informações pessoais</h2>
       <p class="profile-disclaimer">Preencha os seus dados pessoais. As imagens dos documentos e a selfie ficam apenas na pré-visualização deste dispositivo: não são enviadas nem utilizadas para verificar uma identidade real.</p>
       <form id="clientProfileForm" class="profile-form">
@@ -826,8 +827,12 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
 
     <section id="profilePage4" class="profile-wizard-page profile-summary-card hidden" aria-live="polite">
       <div class="profile-summary-head">
-        <h2>Perfil pessoal</h2>
+        <h2>Perfil</h2>
       </div>
+      <button type="button" id="startProfileVerificationButton" class="profile-verification-cta">
+        <span class="profile-cta-icon" aria-hidden="true">!</span>
+        <span class="profile-cta-copy"><strong>Perfil não verificado</strong><span>Verificar agora</span></span>
+      </button>
       <div id="profileSummaryList" class="profile-summary-list"></div>
       <p id="profileSummaryNote" class="profile-summary-note">Os dados apresentados foram fornecidos pelo cliente. As imagens permanecem neste dispositivo e nenhuma identidade real foi verificada.</p>
     </section>
@@ -1722,31 +1727,34 @@ function construirResumoPerfil(profile) {
   const list = document.getElementById("profileSummaryList");
   if (!list) return;
   list.replaceChildren();
+  const metadata = currentUser?.user_metadata || {};
+  const accountName = metadata.full_name || metadata.name || metadata.nome_completo || "";
+  const accountPhone = metadata.whatsapp || metadata.phone || metadata.telefone || "";
   const rows = [
-    ["Nome e apelido", [profile.first_name,profile.last_name].filter(Boolean).join(" ")],
-    ["Idade", profile.age ? profile.age + " anos" : ""],
-    ["Cidade", profile.city || ""],
-    ["Código postal", profile.postal_code || ""],
-    ["País", profile.country || ""],
-    ["Telefone / WhatsApp", profile.phone || ""],
-    ["Endereço de e-mail", currentUser?.email || ""],
-    ["Carte", "En attente"],
-    ["Verificação facial", "En attente"]
+    ["Nome e apelido", accountName, true],
+    ["Idade", profile.age ? profile.age + " anos" : "Não", false],
+    ["Cidade", profile.city || "Não", false],
+    ["Código postal", profile.postal_code || "Não", false],
+    ["País", profile.country || "Não", false],
+    ["Telefone / WhatsApp", accountPhone, true],
+    ["Endereço de e-mail", currentUser?.email || "", true],
+    ["Carte", "Não", false],
+    ["Verificação facial", "Não", false]
   ];
-  rows.forEach(([label,value],index) => {
+  rows.forEach(([label,value,provided]) => {
     const row = document.createElement("div");
     row.className = "profile-summary-row";
     const name = document.createElement("span");
-    name.textContent = label + ": " + (value || "—");
+    name.textContent = label + ": " + (value || "Não");
     row.appendChild(name);
     const state = document.createElement("span");
-    if (index >= 7) {
-      state.className = "profile-summary-pending";
-      state.textContent = "En attente";
-    } else {
+    if (provided && value) {
       state.className = "profile-summary-check";
       state.textContent = "✓";
-      state.setAttribute("aria-label", "Informação fornecida");
+      state.setAttribute("aria-label", "Informação fornecida na criação da conta");
+    } else {
+      state.className = "profile-summary-pending";
+      state.textContent = "Não";
     }
     row.appendChild(state);
     list.appendChild(row);
@@ -1783,9 +1791,14 @@ function abrirPerfilCliente() {
   profilePanel?.classList.remove("hidden");
   profilePanel?.classList.add("panel-active");
   carregarDadosPerfil();
+  mostrarResumoPerfil();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 document.getElementById("openProfileButton")?.addEventListener("click", abrirPerfilCliente);
+document.getElementById("startProfileVerificationButton")?.addEventListener("click", () => {
+  carregarDadosPerfil();
+  mostrarEtapaPerfil(1);
+});
 
 document.getElementById("clientProfileForm")?.addEventListener("submit", async (event) => {
   event.preventDefault();
