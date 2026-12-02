@@ -1672,7 +1672,20 @@ function mostrarPrevisualizacaoPerfil(inputId, imageId) {
   const image = document.getElementById(imageId);
   if (!input || !image) return;
   if (image.dataset.objectUrl) URL.revokeObjectURL(image.dataset.objectUrl);
-  const file = inconst profileSelfieInput = document.getElementById("profileSelfie");
+  const file = input.files && input.files[0];
+  if (!file) { image.removeAttribute("src"); image.style.display = "none"; delete image.dataset.objectUrl; return; }
+  if (!file.type.startsWith("image/")) { input.value = ""; image.removeAttribute("src"); image.style.display = "none"; return; }
+  const objectUrl = URL.createObjectURL(file);
+  image.dataset.objectUrl = objectUrl;
+  image.src = objectUrl;
+  image.style.display = "block";
+}
+["profileDocumentFront","profileDocumentBack"].forEach((inputId) => {
+  const previewId = inputId + "Preview";
+  document.getElementById(inputId)?.addEventListener("change", () => mostrarPrevisualizacaoPerfil(inputId, previewId));
+});
+
+const profileSelfieInput = document.getElementById("profileSelfie");
 const chooseFacePhotoButton = document.getElementById("chooseFacePhotoButton");
 const profileSelfiePreview = document.getElementById("profileSelfiePreview");
 const facePhotoStatus = document.getElementById("facePhotoStatus");
@@ -1712,10 +1725,7 @@ startFaceVideoButton?.addEventListener("click", async () => {
     }
     startFaceVideoButton.disabled = true;
     if (faceVideoStatus) faceVideoStatus.textContent = "Autorisez la caméra frontale. L’enregistrement durera cinq secondes.";
-    faceVideoStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user" },
-      audio: false
-    });
+    faceVideoStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
     faceVideoChunks = [];
     const supportedType = ["video/webm;codecs=vp8", "video/webm"].find(type => MediaRecorder.isTypeSupported(type));
     faceVideoRecorder = new MediaRecorder(faceVideoStream, supportedType ? { mimeType: supportedType } : undefined);
@@ -1754,21 +1764,7 @@ startFaceVideoButton?.addEventListener("click", async () => {
     if (faceVideoStatus) faceVideoStatus.textContent = "Impossible d’ouvrir la caméra ou d’enregistrer la vidéo. Vérifiez les autorisations et réessayez.";
   }
 });
-ofileSelfieInput?.click());
-profileSelfieInput?.addEventListener("change", () => {
-  const file = profileSelfieInput.files?.[0];
-  if (!file) return;
-  if (!file.type.startsWith("image/")) {
-    profileSelfieInput.value = "";
-    if (facePhotoStatus) facePhotoStatus.textContent = "Veuillez choisir un fichier image.";
-    return;
-  }
-  if (selectedFacePhotoUrl) URL.revokeObjectURL(selectedFacePhotoUrl);
-  selectedFacePhotoUrl = URL.createObjectURL(file);
-  profileSelfiePreview.src = selectedFacePhotoUrl;
-  profileSelfiePreview.style.display = "block";
-  if (facePhotoStatus) facePhotoStatus.textContent = "Photo sélectionnée. Vérifiez l’aperçu.";
-});
+
 function construirResumoPerfil(profile) {
   const list = document.getElementById("profileSummaryList");
   if (!list) return;
