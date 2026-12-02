@@ -1754,7 +1754,7 @@ function construirResumoPerfil(profile) {
       state.setAttribute("aria-label", "Informação fornecida na criação da conta");
     } else {
       state.className = "profile-summary-pending";
-      state.textContent = "Não";
+      state.textContent = value === "En attente" ? "En attente" : "Não";
     }
     row.appendChild(state);
     list.appendChild(row);
