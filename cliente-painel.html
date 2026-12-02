@@ -1687,7 +1687,9 @@ const chooseFacePhotoButton = document.getElementById("chooseFacePhotoButton");
 const profileSelfiePreview = document.getElementById("profileSelfiePreview");
 const facePhotoStatus = document.getElementById("facePhotoStatus");
 let selectedFacePhotoUrl = null;
+
 chooseFacePhotoButton?.addEventListener("click", () => profileSelfieInput?.click());
+
 profileSelfieInput?.addEventListener("change", () => {
   const file = profileSelfieInput.files?.[0];
   if (!file) return;
@@ -1698,28 +1700,33 @@ profileSelfieInput?.addEventListener("change", () => {
   }
   if (selectedFacePhotoUrl) URL.revokeObjectURL(selectedFacePhotoUrl);
   selectedFacePhotoUrl = URL.createObjectURL(file);
-  profileSelfiePreview.src = selectedFacePhotoUrl;
-  profileSelfiePreview.style.display = "block";
+  if (profileSelfiePreview) {
+    profileSelfiePreview.src = selectedFacePhotoUrl;
+    profileSelfiePreview.style.display = "block";
+  }
   if (facePhotoStatus) facePhotoStatus.textContent = "Photo sélectionnée. Vérifiez l’aperçu.";
 });
 
-let faceVideoStream = null;
-let faceVideoRecorder = null;
-let faceVideoChunks = [];
-let capturedFaceVideoUrl = null;
-const startFaceVideoButton = document.getElementById("startFaceVideoButton");
-const faceVideoStatus = document.getElementById("faceVideoStatus");
-const faceVideoPreview = document.getElementById("faceVideoPreview");
-const downloadFaceVideoLink = document.getElementById("downloadFaceVideoLink");
-function adocument.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
+document.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
   window.location.href = "video-selfie.html";
 });
 
-   { value: profile.phone || "" },
+function construirResumoPerfil(profile) {
+  const list = document.getElementById("profileSummaryList");
+  if (!list) return;
+  list.replaceChildren();
+  const rows = [
+    { value: [profile.first_name, profile.last_name].filter(Boolean).join(" ") },
+    { value: profile.age ? profile.age + " anos" : "" },
+    { value: profile.city || "" },
+    { value: profile.postal_code || "" },
+    { value: profile.country || "" },
+    { value: profile.phone || "" },
     { value: currentUser?.email || "" },
     { value: "Carte", status: "En attente" },
     { value: "Verificação facial", status: "En attente" }
   ].filter(row => row.value && String(row.value).trim());
+
   rows.forEach(item => {
     const row = document.createElement("div");
     row.className = "profile-summary-row";
