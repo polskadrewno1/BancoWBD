@@ -827,7 +827,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
 
     <section id="profilePage4" class="profile-wizard-page profile-summary-card hidden" aria-live="polite">
       <div class="profile-summary-head">
-        <h2>Perfil</h2>
+        <h2 id="profileSummaryTitle">Perfil</h2>
       </div>
       <button type="button" id="startProfileVerificationButton" class="profile-verification-cta">
         <span class="profile-cta-icon" aria-hidden="true">!</span>
@@ -1731,15 +1731,15 @@ function construirResumoPerfil(profile) {
   const accountName = metadata.full_name || metadata.name || metadata.nome_completo || "";
   const accountPhone = metadata.whatsapp || metadata.phone || metadata.telefone || "";
   const rows = [
-    ["Nome e apelido", accountName, true],
-    ["Idade", profile.age ? profile.age + " anos" : "Não", false],
-    ["Cidade", profile.city || "Não", false],
-    ["Código postal", profile.postal_code || "Não", false],
-    ["País", profile.country || "Não", false],
-    ["Telefone / WhatsApp", accountPhone, true],
-    ["Endereço de e-mail", currentUser?.email || "", true],
-    ["Carte", "Não", false],
-    ["Verificação facial", "Não", false]
+    ["Nome e apelido", accountName, Boolean(accountName)],
+    ["Idade", profile.age ? profile.age + " anos" : "Não", Boolean(profile.age)],
+    ["Cidade", profile.city || "Não", Boolean(profile.city)],
+    ["Código postal", profile.postal_code || "Não", Boolean(profile.postal_code)],
+    ["País", profile.country || "Não", Boolean(profile.country)],
+    ["Telefone / WhatsApp", accountPhone, Boolean(accountPhone)],
+    ["Endereço de e-mail", currentUser?.email || "", Boolean(currentUser?.email)],
+    ["Carte", "En attente", false],
+    ["Verificação facial", "En attente", false]
   ];
   rows.forEach(([label,value,provided]) => {
     const row = document.createElement("div");
@@ -1763,6 +1763,11 @@ function construirResumoPerfil(profile) {
 function mostrarResumoPerfil() {
   const profile = currentUser?.user_metadata?.intereuropa_profile || {};
   construirResumoPerfil(profile);
+  const verificationInProgress = currentUser?.user_metadata?.profile_verification_status === "in_progress";
+  const summaryTitle = document.getElementById("profileSummaryTitle");
+  const startButton = document.getElementById("startProfileVerificationButton");
+  if (summaryTitle) summaryTitle.textContent = verificationInProgress ? "Perfil em verificação" : "Perfil";
+  if (startButton) startButton.classList.toggle("hidden", verificationInProgress);
   mostrarEtapaPerfil(4);
 }
 function carregarDadosPerfil() {
@@ -1921,6 +1926,10 @@ document.title = clientTitleName
 
   if (localStorage.getItem("intereuropa_profile_return_summary") === "1") {
     localStorage.removeItem("intereuropa_profile_return_summary");
+    const { data: updatedUser, error: profileStatusError } = await supabaseClient.auth.updateUser({
+      data: { profile_verification_status: "in_progress" }
+    });
+    if (!profileStatusError && updatedUser?.user) currentUser = updatedUser.user;
     abrirPerfilCliente();
     mostrarResumoPerfil();
   }
