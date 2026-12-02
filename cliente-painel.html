@@ -806,7 +806,8 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
         </div>
         <div class="profile-field">
           <label for="profileDocumentBack">Documento de identificação — verso</label>
-          <input id="profileDocumentBack" type="file" accept="image/*">
+          <input id="profileDocumentBack" type="file" accept="image/*" hidden>
+<button type="button" onclick="document.getElementById('profileDocumentBack').click()">Escolher ficheiro</button>
           <img id="profileDocumentBackPreview" class="profile-file-preview" alt="Pré-visualização do verso do documento">
         </div>
         <div class="profile-field">
