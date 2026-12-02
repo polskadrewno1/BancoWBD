@@ -611,6 +611,10 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
 }
 
 
+
+/* O Perfil ocupa o ecrã sozinho, sem aparecer no fim da página inicial. */
+#approvedDashboard.profile-mode > :not(#clientProfilePanel) { display:none !important; }
+#approvedDashboard.profile-mode > #clientProfilePanel { display:block !important; margin:18px 0 100px; min-height:55vh; }
 /* Perfil do cliente — adição isolada */
 .profile-form{display:grid;gap:12px}
 .profile-form label{display:block;margin:0 0 5px;color:#263b59;font-size:13px;font-weight:700}
@@ -1471,6 +1475,10 @@ function fecharDemoPanel() {
   });
   document.getElementById("demoNotice")?.classList.add("hidden");
   approvedDashboard.classList.remove("panel-mode");
+  approvedDashboard.classList.remove("profile-mode");
+  const profilePanel = document.getElementById("clientProfilePanel");
+  profilePanel?.classList.add("hidden");
+  profilePanel?.classList.remove("panel-active");
 }
 function abrirDemoPanel(id) {
   fecharDemoPanel();
@@ -1673,10 +1681,17 @@ function atualizarEstadoSimulacaoPerfil(startedAt) {
   if (startButton) startButton.disabled = true;
   profileSimulationTimeoutId = window.setTimeout(() => atualizarEstadoSimulacaoPerfil(startedAt), Math.min(remaining,1000));
 }
-document.getElementById("openProfileButton")?.addEventListener("click", () => {
-  abrirDemoPanel("clientProfilePanel");
+function abrirPerfilCliente() {
+  fecharDemoPanel();
+  approvedDashboard.classList.remove("panel-mode");
+  approvedDashboard.classList.add("profile-mode");
+  const profilePanel = document.getElementById("clientProfilePanel");
+  profilePanel?.classList.remove("hidden");
+  profilePanel?.classList.add("panel-active");
   carregarDadosPerfil();
-});
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.getElementById("openProfileButton")?.addEventListener("click", abrirPerfilCliente);
 document.getElementById("clientProfileForm")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!currentUser) return;
