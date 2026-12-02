@@ -623,6 +623,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
 .profile-summary-check{flex:none;color:#08743a;font-size:14px;font-weight:700;white-space:nowrap}
 .profile-summary-pending{flex:none;padding:5px 9px;border-radius:16px;background:#fff2d8;color:#895900;font-size:12px;font-weight:700}
 .profile-verification-cta{width:100%;display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:15px 16px;border:1px solid #f0b4b8;border-radius:13px;background:#fff0f1;color:#b4232f;text-align:left;box-shadow:0 3px 10px rgba(180,35,47,.10)}.profile-verification-cta .profile-cta-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:#b4232f;color:#fff;font-size:23px}.profile-verification-cta .profile-cta-copy{display:grid;gap:4px}.profile-verification-cta strong{font-size:15px}.profile-verification-cta span:last-child{font-size:13px;font-weight:700;text-decoration:underline}
+.profile-verification-cta.profile-verification-complete{border-color:#9bd4b2;background:#effaf3;color:#08743a;box-shadow:0 3px 10px rgba(8,116,58,.08)}.profile-verification-cta.profile-verification-complete .profile-cta-icon{background:#08743a;color:#fff}.profile-verification-cta.profile-verification-complete span:last-child{text-decoration:none}
 .profile-wizard-page{display:block}
 .profile-wizard-page.hidden{display:none!important}
 .profile-summary-note{margin:14px 0 0;color:#707782;font-size:12px;line-height:1.5}
@@ -1713,17 +1714,21 @@ profileSelfieInput?.addEventListener("change", () => {
   if (facePhotoStatus) facePhotoStatus.textContent = "Photo sélectionnée. Vérifiez l’aperçu.";
 });
 
+function perfilDefinitivamenteConfirmado() {
+  return currentUser?.user_metadata?.profile_verification_admin_confirmed === true;
+}
 function mostrarEtapaPerfil(step) {
+  if (perfilDefinitivamenteConfirmado()) step = 4;
   [1,2,3,4].forEach(number => {
     document.getElementById("profilePage" + number)?.classList.toggle("hidden", number !== step);
   });
   localStorage.setItem("intereuropa_profile_step", String(step));
   const back = document.getElementById("profileBackButton");
-  if (back) back.style.display = step === 4 ? "none" : "";
+  if (back) back.style.display = step === 4 || perfilDefinitivamenteConfirmado() ? "none" : "";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function construirResumoPerfil(profile) {
+function construirResumoPerfil(profile, definitive = false) {
   const list = document.getElementById("profileSummaryList");
   if (!list) return;
   list.replaceChildren();
@@ -1748,10 +1753,10 @@ function construirResumoPerfil(profile) {
     name.textContent = label;
     row.appendChild(name);
     const state = document.createElement("span");
-    if (provided && value) {
+    if (definitive || (provided && value)) {
       state.className = "profile-summary-check";
       state.textContent = "✓";
-      state.setAttribute("aria-label", "Informação fornecida na criação da conta");
+      state.setAttribute("aria-label", "Informação validada");
     } else {
       state.className = "profile-summary-pending";
       state.textContent = value === "En attente" ? "En attente" : "Não";
@@ -1762,31 +1767,47 @@ function construirResumoPerfil(profile) {
 }
 function mostrarResumoPerfil() {
   const profile = currentUser?.user_metadata?.intereuropa_profile || {};
-  construirResumoPerfil(profile);
+  const definitive = perfilDefinitivamenteConfirmado();
+  construirResumoPerfil(profile, definitive);
   const verificationInProgress = currentUser?.user_metadata?.profile_verification_status === "in_progress";
   const summaryTitle = document.getElementById("profileSummaryTitle");
   const startButton = document.getElementById("startProfileVerificationButton");
   if (summaryTitle) summaryTitle.textContent = "Perfil";
-  if (startButton && verificationInProgress) {
+  if (startButton && (verificationInProgress || definitive)) {
     const statusCard = document.createElement("div");
-    statusCard.className = "profile-verification-cta";
+    statusCard.className = definitive
+      ? "profile-verification-cta profile-verification-complete"
+      : "profile-verification-cta";
     const icon = document.createElement("span");
     icon.className = "profile-cta-icon";
     icon.setAttribute("aria-hidden", "true");
-    icon.textContent = "!";
+    icon.textContent = definitive ? "✓" : "!";
     const copy = document.createElement("span");
     copy.className = "profile-cta-copy";
     const heading = document.createElement("strong");
-    heading.textContent = "Perfil não verificado";
+    heading.textContent = definitive ? "Procedimento terminado" : "Perfil não verificado";
     const status = document.createElement("span");
-    status.textContent = "Conta em curso de verificação";
+    status.textContent = definitive ? "Procedimento terminado" : "Conta em curso de verificação";
     copy.append(heading, status);
     statusCard.append(icon, copy);
     startButton.replaceWith(statusCard);
   }
+  if (definitive) {
+    document.getElementById("profileBackButton")?.remove();
+    document.getElementById("clientProfileForm")?.querySelectorAll("input,select,button,textarea").forEach(el => el.disabled = true);
+    document.getElementById("continueProfileButton")?.remove();
+    document.getElementById("startFaceVideoButton")?.remove();
+    document.getElementById("profileDocumentFront")?.remove();
+    document.getElementById("profileDocumentBack")?.remove();
+    document.getElementById("profileSelfie")?.remove();
+  }
   mostrarEtapaPerfil(4);
 }
 function carregarDadosPerfil() {
+  if (perfilDefinitivamenteConfirmado()) {
+    mostrarResumoPerfil();
+    return;
+  }
   const profile = currentUser?.user_metadata?.intereuropa_profile || {};
   const fields = {
     profileFirstName: profile.first_name,
@@ -1817,13 +1838,14 @@ function abrirPerfilCliente() {
 }
 document.getElementById("openProfileButton")?.addEventListener("click", abrirPerfilCliente);
 document.getElementById("startProfileVerificationButton")?.addEventListener("click", () => {
+  if (perfilDefinitivamenteConfirmado()) return;
   carregarDadosPerfil();
   mostrarEtapaPerfil(1);
 });
 
 document.getElementById("clientProfileForm")?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!currentUser) return;
+  if (!currentUser || perfilDefinitivamenteConfirmado()) return;
   const form = event.currentTarget;
   const previousProfile = currentUser.user_metadata?.intereuropa_profile || {};
   const profile = {
@@ -1852,8 +1874,9 @@ document.getElementById("clientProfileForm")?.addEventListener("submit", async (
   mostrarEtapaPerfil(2);
 });
 
-document.getElementById("continueProfileButton")?.addEventListener("click", () => mostrarEtapaPerfil(3));
+document.getElementById("continueProfileButton")?.addEventListener("click", () => { if (!perfilDefinitivamenteConfirmado()) mostrarEtapaPerfil(3); });
 document.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
+  if (perfilDefinitivamenteConfirmado()) return;
   localStorage.removeItem("intereuropa_selfie_video_status");
   localStorage.setItem("intereuropa_profile_step","3");
   window.location.href = "video-selfie.html";
