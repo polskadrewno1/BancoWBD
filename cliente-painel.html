@@ -2002,6 +2002,36 @@ document.title = clientTitleName
     abrirPerfilCliente();
     mostrarResumoPerfil();
   }
+
+  // Recupera notificações que não tenham sido gravadas numa tentativa anterior.
+  if (currentUser?.user_metadata?.profile_verification_status === "in_progress" &&
+      !perfilDefinitivamenteConfirmado()) {
+    const { data: reviewRows, error: reviewRowsError } = await supabaseClient
+      .from("intereuropa_notifications")
+      .select("id")
+      .eq("user_id", currentUser.id)
+      .in("notification_type", ["profile_verification_review", "profile_verification_review_confirmed"])
+      .limit(1);
+    if (reviewRowsError) {
+      console.error("Não foi possível verificar a notificação de validação:", reviewRowsError);
+    } else if (!reviewRows?.length) {
+      const profile = currentUser.user_metadata?.intereuropa_profile || {};
+      const clientName = [profile.first_name, profile.last_name].filter(Boolean).join(" ").trim() ||
+        currentUser.user_metadata?.full_name ||
+        currentUser.user_metadata?.name ||
+        currentUser.user_metadata?.nome_completo ||
+        currentUser.email ||
+        "Cliente";
+      const { error: reviewInsertError } = await supabaseClient.from("intereuropa_notifications").insert({
+        user_id: currentUser.id,
+        client_email: currentUser.email || null,
+        notification_type: "profile_verification_review",
+        title: "Perfil pronto para validação administrativa",
+        body: clientName
+      });
+      if (reviewInsertError) console.error("Falha ao enviar a notificação para a administração:", reviewInsertError);
+    }
+  }
 }
 
 async function terminarSessao() {
