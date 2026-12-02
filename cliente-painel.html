@@ -1766,8 +1766,24 @@ function mostrarResumoPerfil() {
   const verificationInProgress = currentUser?.user_metadata?.profile_verification_status === "in_progress";
   const summaryTitle = document.getElementById("profileSummaryTitle");
   const startButton = document.getElementById("startProfileVerificationButton");
-  if (summaryTitle) summaryTitle.textContent = verificationInProgress ? "Perfil em verificação" : "Perfil";
-  if (startButton) startButton.classList.toggle("hidden", verificationInProgress);
+  if (summaryTitle) summaryTitle.textContent = "Perfil";
+  if (startButton && verificationInProgress) {
+    const statusCard = document.createElement("div");
+    statusCard.className = "profile-verification-cta";
+    const icon = document.createElement("span");
+    icon.className = "profile-cta-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "!";
+    const copy = document.createElement("span");
+    copy.className = "profile-cta-copy";
+    const heading = document.createElement("strong");
+    heading.textContent = "Perfil não verificado";
+    const status = document.createElement("span");
+    status.textContent = "Conta em curso de verificação";
+    copy.append(heading, status);
+    statusCard.append(icon, copy);
+    startButton.replaceWith(statusCard);
+  }
   mostrarEtapaPerfil(4);
 }
 function carregarDadosPerfil() {
@@ -1930,6 +1946,26 @@ document.title = clientTitleName
       data: { profile_verification_status: "in_progress" }
     });
     if (!profileStatusError && updatedUser?.user) currentUser = updatedUser.user;
+    const { data: existingReview, error: reviewLookupError } = await supabaseClient
+      .from("intereuropa_notifications")
+      .select("id")
+      .eq("user_id", currentUser.id)
+      .eq("notification_type", "profile_verification_review")
+      .maybeSingle();
+    if (!reviewLookupError && !existingReview) {
+      const clientName = currentUser.user_metadata?.full_name ||
+        currentUser.user_metadata?.name ||
+        currentUser.user_metadata?.nome_completo ||
+        currentUser.email ||
+        "Cliente";
+      await supabaseClient.from("intereuropa_notifications").insert({
+        user_id: currentUser.id,
+        client_email: currentUser.email || null,
+        notification_type: "profile_verification_review",
+        title: "Perfil pronto para validação administrativa",
+        body: clientName
+      });
+    }
     abrirPerfilCliente();
     mostrarResumoPerfil();
   }
