@@ -613,16 +613,17 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
 
 
 
-/* Cartão de resumo apresentado apenas depois dos cinco minutos */
+/* Etapas do percurso de perfil */
 .profile-summary-card{padding:20px;border:1px solid #dedede;border-radius:16px;background:#fff;box-shadow:0 2px 9px rgba(0,0,0,.04)}
 .profile-summary-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
 .profile-summary-head h2{margin:0;color:#17202f;font-size:20px}
-.profile-summary-badge{padding:6px 11px;border-radius:20px;background:#e8f2ff;color:#174b83;font-size:12px;font-weight:700;white-space:nowrap}
 .profile-summary-list{display:grid;gap:16px}
-.profile-summary-row{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#171717;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.profile-summary-row{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#171717;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
 .profile-summary-row span:first-child{min-width:0}
-.profile-summary-check{width:23px;height:23px;flex:none;display:grid;place-items:center;border-radius:50%;background:#08743a;color:#fff;font-size:14px;font-weight:800}
+.profile-summary-check{flex:none;color:#08743a;font-size:14px;font-weight:700;white-space:nowrap}
 .profile-summary-pending{flex:none;padding:5px 9px;border-radius:16px;background:#fff2d8;color:#895900;font-size:12px;font-weight:700}
+.profile-wizard-page{display:block}
+.profile-wizard-page.hidden{display:none!important}
 .profile-summary-note{margin:14px 0 0;color:#707782;font-size:12px;line-height:1.5}
 .face-camera-box{position:relative;width:100%;max-width:420px;aspect-ratio:4/5;margin:10px auto;border-radius:18px;overflow:hidden;background:#10131b}
 .face-camera-video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
@@ -775,24 +776,26 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
   </section>
 
   <section id="clientProfilePanel" class="panel hidden">
-    <div id="profileEditContent">
-      <h2>Perfil</h2>
+    <div id="profilePage1" class="profile-wizard-page">
+      <h2>Informações pessoais</h2>
       <p class="profile-disclaimer">Preencha os seus dados pessoais. As imagens dos documentos e a selfie ficam apenas na pré-visualização deste dispositivo: não são enviadas nem utilizadas para verificar uma identidade real.</p>
       <form id="clientProfileForm" class="profile-form">
-        <div class="profile-grid">
-          <div class="profile-field"><label for="profileFirstName">Nome</label><input id="profileFirstName" name="first_name" type="text" maxlength="100" autocomplete="given-name" required></div>
-          <div class="profile-field"><label for="profileLastName">Apelido</label><input id="profileLastName" name="last_name" type="text" maxlength="100" autocomplete="family-name" required></div>
-        </div>
-        <div class="profile-grid">
-          <div class="profile-field"><label for="profileAge">Idade</label><input id="profileAge" name="age" type="number" min="18" max="120" required></div>
-          <div class="profile-field"><label for="profileCountry">País</label><input id="profileCountry" name="country" type="text" maxlength="100" autocomplete="country-name" required></div>
-        </div>
-        <div class="profile-grid">
-          <div class="profile-field"><label for="profileCity">Cidade</label><input id="profileCity" name="city" type="text" maxlength="100" autocomplete="address-level2"></div>
-          <div class="profile-field"><label for="profilePostalCode">Código postal</label><input id="profilePostalCode" name="postal_code" type="text" maxlength="20" autocomplete="postal-code"></div>
-        </div>
+        <div class="profile-field"><label for="profileFirstName">Nome</label><input id="profileFirstName" name="first_name" type="text" maxlength="100" autocomplete="given-name" required></div>
+        <div class="profile-field"><label for="profileLastName">Apelido</label><input id="profileLastName" name="last_name" type="text" maxlength="100" autocomplete="family-name" required></div>
+        <div class="profile-field"><label for="profileAge">Idade</label><input id="profileAge" name="age" type="number" min="18" max="120" required></div>
+        <div class="profile-field"><label for="profileCountry">País</label><input id="profileCountry" name="country" type="text" maxlength="100" autocomplete="country-name" required></div>
+        <div class="profile-field"><label for="profileCity">Cidade</label><input id="profileCity" name="city" type="text" maxlength="100" autocomplete="address-level2"></div>
+        <div class="profile-field"><label for="profilePostalCode">Código postal</label><input id="profilePostalCode" name="postal_code" type="text" maxlength="20" autocomplete="postal-code"></div>
         <div class="profile-field"><label for="profileProfession">Profissão</label><input id="profileProfession" name="profession" type="text" maxlength="120" autocomplete="organization-title"></div>
         <div class="profile-field"><label for="profilePhone">Telefone / WhatsApp</label><input id="profilePhone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+        <button class="profile-action" type="submit">Confirmar</button>
+      </form>
+      <p id="profileStepStatus" class="profile-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="profilePage2" class="profile-wizard-page hidden">
+      <h2>Documentos e foto</h2>
+      <div class="profile-form">
         <div class="profile-field">
           <label for="profileDocumentFront">Documento de identificação — frente</label>
           <input id="profileDocumentFront" type="file" accept="image/*">
@@ -810,29 +813,25 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
           <img id="profileSelfiePreview" class="profile-file-preview" alt="Aperçu de la photo du visage">
           <p id="facePhotoStatus" class="profile-file-note" role="status" aria-live="polite">Choisissez une photo déjà présente dans votre galerie ou utilisez l’option appareil photo pour en prendre une nouvelle.</p>
         </div>
-        <div class="profile-field">
-          <label>Vídeo selfie</label>
-          <button type="button" id="startFaceVideoButton" class="profile-action">Enregistrer une vidéo selfie (5 secondes)</button>
-          <p id="faceVideoPendingStatus" class="profile-file-note" role="status" aria-live="polite" hidden>Vídeo selfie — Verificação em curso. Estado pendente; nenhuma verificação facial real foi efetuada.</p>
-          <p class="profile-file-note">Cette fonction s’ouvre sur une page séparée avec le cadre ovale de positionnement du visage. L’enregistrement dure cinq secondes.</p>
-        </div>
-        <button class="profile-action" type="submit">Guardar informações</button>
-      </form>
-      <div style="height:12px"></div>
-      <button type="button" id="startProfileSimulationButton" class="profile-action">Iniciar simulação</button>
-      <p id="profileSimulationStatus" class="profile-status" role="status" aria-live="polite">Informações ainda não submetidas para simulação.</p>
-      <p class="profile-disclaimer">Simulação visual: nenhuma identidade real foi verificada. As imagens selecionadas permanecem neste dispositivo e não são transmitidas.</p>
+        <button type="button" id="continueProfileButton" class="profile-action">Continuar</button>
+      </div>
     </div>
-    <section id="profileSummaryCard" class="profile-summary-card hidden" aria-live="polite">
+
+    <div id="profilePage3" class="profile-wizard-page hidden">
+      <h2>Vídeo selfie</h2>
+      <button type="button" id="startFaceVideoButton" class="profile-action">Enregistrer une vidéo selfie (5 secondes)</button>
+      <p id="faceVideoPendingStatus" class="profile-file-note" role="status" aria-live="polite" hidden>Vídeo selfie — Verificação em curso. Estado pendente; nenhuma verificação facial real foi efetuada.</p>
+      <p class="profile-file-note">Cette fonction s’ouvre sur une page séparée avec le cadre ovale de positionnement du visage. L’enregistrement dure cinq secondes.</p>
+    </div>
+
+    <section id="profilePage4" class="profile-wizard-page profile-summary-card hidden" aria-live="polite">
       <div class="profile-summary-head">
         <h2>Perfil pessoal</h2>
-        <span class="profile-summary-badge">Informações guardadas</span>
       </div>
       <div id="profileSummaryList" class="profile-summary-list"></div>
+      <p id="profileSummaryNote" class="profile-summary-note">Os dados apresentados foram fornecidos pelo cliente. As imagens permanecem neste dispositivo e nenhuma identidade real foi verificada.</p>
     </section>
-    <p id="profileSummaryNote" class="profile-summary-note hidden">Os dados apresentados foram fornecidos pelo cliente. O documento e a selfie não foram autenticados.</p>
-    
-    <button type="button" class="backButton" onclick="fecharDemoPanel()">Voltar</button>
+    <button type="button" id="profileBackButton" class="backButton">Voltar</button>
   </section>
 
   <nav class="approved-nav" aria-label="Navigation du compte">
@@ -1686,12 +1685,32 @@ function mostrarPrevisualizacaoPerfil(inputId, imageId) {
 
 const profileSelfieInput = document.getElementById("profileSelfie");
 const chooseFacePhotoButton = document.getElementById("chooseFacePhotoButton");
+const profileSelfieInput = document.getElementById("profileSelfie");
 const profileSelfiePreview = document.getElementById("profileSelfiePreview");
 const facePhotoStatus = document.getElementById("facePhotoStatus");
 let selectedFacePhotoUrl = null;
+const profileImageUrls = {};
+
+function previewProfileImage(inputId, previewId) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+  input?.addEventListener("change", () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      input.value = "";
+      return;
+    }
+    if (profileImageUrls[inputId]) URL.revokeObjectURL(profileImageUrls[inputId]);
+    profileImageUrls[inputId] = URL.createObjectURL(file);
+    preview.src = profileImageUrls[inputId];
+    preview.style.display = "block";
+  });
+}
+previewProfileImage("profileDocumentFront","profileDocumentFrontPreview");
+previewProfileImage("profileDocumentBack","profileDocumentBackPreview");
 
 chooseFacePhotoButton?.addEventListener("click", () => profileSelfieInput?.click());
-
 profileSelfieInput?.addEventListener("change", () => {
   const file = profileSelfieInput.files?.[0];
   if (!file) return;
@@ -1709,63 +1728,53 @@ profileSelfieInput?.addEventListener("change", () => {
   if (facePhotoStatus) facePhotoStatus.textContent = "Photo sélectionnée. Vérifiez l’aperçu.";
 });
 
-document.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
-  window.location.href = "video-selfie.html";
-});
-function atualizarEstadoVideoSelfie() {
-  const pending = localStorage.getItem("intereuropa_selfie_video_status") === "pending";
-  const status = document.getElementById("faceVideoPendingStatus");
-  if (status) status.hidden = !pending;
+function mostrarEtapaPerfil(step) {
+  [1,2,3,4].forEach(number => {
+    document.getElementById("profilePage" + number)?.classList.toggle("hidden", number !== step);
+  });
+  localStorage.setItem("intereuropa_profile_step", String(step));
+  const back = document.getElementById("profileBackButton");
+  if (back) back.style.display = step === 4 ? "none" : "";
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-window.addEventListener("pageshow", atualizarEstadoVideoSelfie);
 
 function construirResumoPerfil(profile) {
   const list = document.getElementById("profileSummaryList");
   if (!list) return;
   list.replaceChildren();
   const rows = [
-    { value: [profile.first_name, profile.last_name].filter(Boolean).join(" ") },
-    { value: profile.age ? profile.age + " anos" : "" },
-    { value: profile.city || "" },
-    { value: profile.postal_code || "" },
-    { value: profile.country || "" },
-    { value: profile.phone || "" },
-    { value: currentUser?.email || "" },
-    { value: "Carte", status: "En attente" },
-    { value: "Verificação facial", status: "En attente" },
-    ...(localStorage.getItem("intereuropa_selfie_video_status") === "pending" ? [{ value: "Vídeo selfie", status: "En attente" }] : [])
-  ].filter(row => row.value && String(row.value).trim());
-
-  rows.forEach(item => {
+    ["Nome e apelido", [profile.first_name,profile.last_name].filter(Boolean).join(" ")],
+    ["Idade", profile.age ? profile.age + " anos" : ""],
+    ["Cidade", profile.city || ""],
+    ["Código postal", profile.postal_code || ""],
+    ["País", profile.country || ""],
+    ["Telefone / WhatsApp", profile.phone || ""],
+    ["Endereço de e-mail", currentUser?.email || ""],
+    ["Carte", "En attente"],
+    ["Verificação facial", "En attente"]
+  ];
+  rows.forEach(([label,value],index) => {
     const row = document.createElement("div");
     row.className = "profile-summary-row";
-    const value = document.createElement("span");
-    value.textContent = String(item.value);
-    row.appendChild(value);
-    if (item.status) {
-      const state = document.createElement("span");
+    const name = document.createElement("span");
+    name.textContent = label + ": " + (value || "—");
+    row.appendChild(name);
+    const state = document.createElement("span");
+    if (index >= 7) {
       state.className = "profile-summary-pending";
-      state.textContent = item.status;
-      row.appendChild(state);
+      state.textContent = "En attente";
     } else {
-      const check = document.createElement("span");
-      check.className = "profile-summary-check";
-      check.textContent = "✓";
-      check.setAttribute("aria-label", "Informação guardada");
-      row.appendChild(check);
+      state.className = "profile-summary-check";
+      state.textContent = "✓ Confirmado";
     }
+    row.appendChild(state);
     list.appendChild(row);
   });
 }
 function mostrarResumoPerfil() {
-  const edit = document.getElementById("profileEditContent");
-  const card = document.getElementById("profileSummaryCard");
-  const note = document.getElementById("profileSummaryNote");
   const profile = currentUser?.user_metadata?.intereuropa_profile || {};
   construirResumoPerfil(profile);
-  edit?.classList.add("hidden");
-  card?.classList.remove("hidden");
-  note?.classList.remove("hidden");
+  mostrarEtapaPerfil(4);
 }
 function carregarDadosPerfil() {
   const profile = currentUser?.user_metadata?.intereuropa_profile || {};
@@ -1783,30 +1792,7 @@ function carregarDadosPerfil() {
     const el = document.getElementById(id);
     if (el && value !== undefined && value !== null) el.value = String(value);
   });
-  document.getElementById("profileEditContent")?.classList.remove("hidden");
-  document.getElementById("profileSummaryCard")?.classList.add("hidden");
-  document.getElementById("profileSummaryNote")?.classList.add("hidden");
-  atualizarEstadoSimulacaoPerfil(profile.simulation_started_at);
-}
-function atualizarEstadoSimulacaoPerfil(startedAt) {
-  const status = document.getElementById("profileSimulationStatus");
-  const startButton = document.getElementById("startProfileSimulationButton");
-  if (profileSimulationTimeoutId) window.clearTimeout(profileSimulationTimeoutId);
-  if (!startedAt) {
-    if (status) status.textContent = "Informações ainda não submetidas para simulação.";
-    if (startButton) startButton.disabled = false;
-    return;
-  }
-  const elapsed = Date.now() - new Date(startedAt).getTime();
-  const remaining = 300000 - elapsed;
-  if (remaining <= 0) {
-    mostrarResumoPerfil();
-    if (startButton) startButton.disabled = true;
-    return;
-  }
-  if (status) status.textContent = "Verificação em curso — simulação visual.";
-  if (startButton) startButton.disabled = true;
-  profileSimulationTimeoutId = window.setTimeout(() => atualizarEstadoSimulacaoPerfil(startedAt), remaining);
+  mostrarEtapaPerfil(1);
 }
 function abrirPerfilCliente() {
   fecharDemoPanel();
@@ -1816,14 +1802,17 @@ function abrirPerfilCliente() {
   profilePanel?.classList.remove("hidden");
   profilePanel?.classList.add("panel-active");
   carregarDadosPerfil();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 document.getElementById("openProfileButton")?.addEventListener("click", abrirPerfilCliente);
+
 document.getElementById("clientProfileForm")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!currentUser) return;
   const form = event.currentTarget;
+  const previousProfile = currentUser.user_metadata?.intereuropa_profile || {};
   const profile = {
+    ...previousProfile,
     first_name: form.elements.first_name.value.trim(),
     last_name: form.elements.last_name.value.trim(),
     age: Number(form.elements.age.value),
@@ -1832,40 +1821,37 @@ document.getElementById("clientProfileForm")?.addEventListener("submit", async (
     postal_code: form.elements.postal_code.value.trim(),
     profession: form.elements.profession.value.trim(),
     phone: form.elements.phone.value.trim(),
-    updated_at: new Date().toISOString(),
-    simulation_started_at: currentUser.user_metadata?.intereuropa_profile?.simulation_started_at || null
+    updated_at: new Date().toISOString()
   };
   if (!profile.first_name || !profile.last_name || !Number.isInteger(profile.age) || profile.age < 18 || !profile.country) {
-    document.getElementById("profileSimulationStatus").textContent = "Verifique o nome, apelido, idade e país.";
+    document.getElementById("profileStepStatus").textContent = "Verifique o nome, apelido, idade e país.";
     return;
   }
-  const { data, error } = await supabaseClient.auth.updateUser({ data: { intereuropa_profile: profile } });
+  const {data,error} = await supabaseClient.auth.updateUser({data:{intereuropa_profile:profile}});
   if (error) {
-    document.getElementById("profileSimulationStatus").textContent = "Não foi possível guardar as informações. Tente novamente.";
-    console.error("Erro ao guardar perfil:", error);
+    document.getElementById("profileStepStatus").textContent = "Não foi possível guardar as informações. Tente novamente.";
+    console.error("Erro ao guardar perfil:",error);
     return;
   }
   currentUser = data.user || currentUser;
-  document.getElementById("profileSimulationStatus").textContent = "Informações guardadas no seu perfil.";
+  mostrarEtapaPerfil(2);
 });
-document.getElementById("startProfileSimulationButton")?.addEventListener("click", async () => {
-  if (!currentUser) return;
-  const profile = currentUser.user_metadata?.intereuropa_profile;
-  if (!profile?.first_name || !profile?.last_name || !profile?.age || !profile?.country) {
-    document.getElementById("profileSimulationStatus").textContent = "Guarde primeiro as informações pessoais obrigatórias.";
-    return;
-  }
-  const startedAt = new Date().toISOString();
-  const updatedProfile = { ...profile, simulation_started_at: startedAt };
-  const { data, error } = await supabaseClient.auth.updateUser({ data: { intereuropa_profile: updatedProfile } });
-  if (error) {
-    document.getElementById("profileSimulationStatus").textContent = "Não foi possível iniciar a simulação. Tente novamente.";
-    console.error("Erro ao iniciar simulação de perfil:", error);
-    return;
-  }
-  currentUser = data.user || currentUser;
-  atualizarEstadoSimulacaoPerfil(startedAt);
+
+document.getElementById("continueProfileButton")?.addEventListener("click", () => mostrarEtapaPerfil(3));
+document.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
+  localStorage.removeItem("intereuropa_selfie_video_status");
+  localStorage.setItem("intereuropa_profile_step","3");
+  window.location.href = "video-selfie.html";
 });
+function atualizarEstadoVideoSelfie() {
+  const pending = localStorage.getItem("intereuropa_selfie_video_status") === "pending";
+  const step = Number(localStorage.getItem("intereuropa_profile_step") || "1");
+  if (pending && step === 3 && document.getElementById("clientProfilePanel")?.classList.contains("panel-active")) {
+    mostrarResumoPerfil();
+  }
+}
+window.addEventListener("pageshow", atualizarEstadoVideoSelfie);
+document.getElementById("profileBackButton")?.addEventListener("click", () => fecharDemoPanel());
 
 async function iniciarPagina() {
 
