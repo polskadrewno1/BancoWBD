@@ -3957,6 +3957,38 @@
     fr: "En attente",
     en: "Pending"
   })) translations[lang]["En attente"] = value;
+
+  // Traductions des textes de consultation et du reçu du document électronique.
+  const electronicDocumentTranslations = {
+    "ASSINATURA ELETRÓNICA APROVADA COM A INTEREUROPA": {
+      en:"ELECTRONIC SIGNATURE APPROVED WITH INTEREUROPA",de:"ELEKTRONISCHE UNTERSCHRIFT VON INTEREUROPA GENEHMIGT",pl:"PODPIS ELEKTRONICZNY ZATWIERDZONY PRZEZ INTEREUROPA",es:"FIRMA ELECTRÓNICA APROBADA CON INTEREUROPA",it:"FIRMA ELETTRONICA APPROVATA CON INTEREUROPA",el:"ΗΛΕΚΤΡΟΝΙΚΗ ΥΠΟΓΡΑΦΗ ΕΓΚΡΙΘΗΚΕ ΜΕ ΤΗΝ INTEREUROPA",sk:"ELEKTRONICKÝ PODPIS SCHVÁLENÝ SPOLOČNOSŤOU INTEREUROPA",hr:"ELEKTRONIČKI POTPIS ODOBREN S INTEREUROPA",fr:"SIGNATURE ÉLECTRONIQUE APPROUVÉE AVEC INTEREUROPA"
+    },
+    "Assinatura eletrónica reconhecida nos termos do Regulamento Europeu eIDAS e da legislação portuguesa.": {
+      en:"Electronic signature recognized under the European eIDAS Regulation and Portuguese law.",de:"Elektronische Signatur gemäß der europäischen eIDAS-Verordnung und dem portugiesischen Recht anerkannt.",pl:"Podpis elektroniczny uznawany zgodnie z europejskim rozporządzeniem eIDAS i prawem portugalskim.",es:"Firma electrónica reconocida conforme al Reglamento europeo eIDAS y a la legislación portuguesa.",it:"Firma elettronica riconosciuta ai sensi del regolamento europeo eIDAS e della legislazione portoghese.",el:"Η ηλεκτρονική υπογραφή αναγνωρίζεται σύμφωνα με τον ευρωπαϊκό κανονισμό eIDAS και την πορτογαλική νομοθεσία.",sk:"Elektronický podpis uznaný podľa európskeho nariadenia eIDAS a portugalských právnych predpisov.",hr:"Elektronički potpis priznat u skladu s europskom Uredbom eIDAS i portugalskim zakonodavstvom.",fr:"Signature électronique reconnue conformément au règlement européen eIDAS et à la législation portugaise."
+    },
+    "Confirmo apenas que visualizei este documento nesta demonstração.": {
+      en:"I confirm only that I have viewed this document in this demonstration.",de:"Ich bestätige lediglich, dass ich dieses Dokument in dieser Demonstration angesehen habe.",pl:"Potwierdzam jedynie, że zapoznałem(-am) się z tym dokumentem w ramach tej demonstracji.",es:"Confirmo únicamente que he visualizado este documento en esta demostración.",it:"Confermo soltanto di aver visualizzato questo documento in questa dimostrazione.",el:"Επιβεβαιώνω μόνο ότι είδα αυτό το έγγραφο σε αυτήν την επίδειξη.",sk:"Potvrdzujem iba to, že som si tento dokument prezrel(a) v rámci tejto ukážky.",hr:"Potvrđujem samo da sam pregledao/la ovaj dokument u ovoj demonstraciji.",fr:"Je confirme uniquement avoir consulté ce document dans cette démonstration."
+    },
+    "REGISTAR VISUALIZAÇÃO": {
+      en:"RECORD VIEWING",de:"ANSICHT REGISTRIEREN",pl:"ZAREJESTRUJ WYŚWIETLENIE",es:"REGISTRAR VISUALIZACIÓN",it:"REGISTRA VISUALIZZAZIONE",el:"ΚΑΤΑΓΡΑΦΗ ΠΡΟΒΟΛΗΣ",sk:"ZAZNAMENAŤ ZOBRAZENIE",hr:"ZABILJEŽI PREGLED",fr:"ENREGISTRER LA CONSULTATION"
+    },
+    "Registar consulta": {
+      en:"Record viewing",de:"Ansicht registrieren",pl:"Zarejestruj wyświetlenie",es:"Registrar consulta",it:"Registra visualizzazione",el:"Καταγραφή προβολής",sk:"Zaznamenať zobrazenie",hr:"Zabilježi pregled",fr:"Enregistrer la consultation"
+    },
+    "BANCO INTEREUROPA": {
+      en:"INTEREUROPA BANK",de:"INTEREUROPA-BANK",pl:"BANK INTEREUROPA",es:"BANCO INTEREUROPA",it:"BANCA INTEREUROPA",el:"ΤΡΑΠΕΖΑ INTEREUROPA",sk:"BANKA INTEREUROPA",hr:"BANKA INTEREUROPA",fr:"BANQUE INTEREUROPA"
+    },
+    "CONTRATO ACEITE E ASSINADO POR": {
+      en:"CONTRACT ACCEPTED AND SIGNED BY",de:"VERTRAG ANGENOMMEN UND UNTERZEICHNET VON",pl:"UMOWA ZAAKCEPTOWANA I PODPISANA PRZEZ",es:"CONTRATO ACEPTADO Y FIRMADO POR",it:"CONTRATTO ACCETTATO E FIRMATO DA",el:"Η ΣΥΜΒΑΣΗ ΕΓΚΡΙΘΗΚΕ ΚΑΙ ΥΠΟΓΡΑΦΗΚΕ ΑΠΟ",sk:"ZMLUVA PRIJATÁ A PODPÍSANÁ OSOBOU",hr:"UGOVOR PRIHVAĆEN I POTPISAN OD",fr:"CONTRAT ACCEPTÉ ET SIGNÉ PAR"
+    },
+    "Contrato de empréstimo assinado nesta data": {
+      en:"Loan agreement signed on this date",de:"Darlehensvertrag unterzeichnet am",pl:"Umowa pożyczki podpisana w dniu",es:"Contrato de préstamo firmado en esta fecha",it:"Contratto di prestito firmato in data",el:"Η σύμβαση δανείου υπογράφηκε την ημερομηνία",sk:"Zmluva o úvere podpísaná dňa",hr:"Ugovor o zajmu potpisan na datum",fr:"Contrat de prêt signé à la date du"
+    }
+  };
+  for (const [source, entries] of Object.entries(electronicDocumentTranslations)) {
+    for (const [lang, value] of Object.entries(entries)) translations[lang][source] = value;
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
   } else {
