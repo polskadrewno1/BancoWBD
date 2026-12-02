@@ -610,6 +610,20 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
  .transfer-confirm-row strong{font-size:16px}
 }
 
+
+/* Perfil do cliente — adição isolada */
+.profile-form{display:grid;gap:12px}
+.profile-form label{display:block;margin:0 0 5px;color:#263b59;font-size:13px;font-weight:700}
+.profile-form input,.profile-form select{box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:#172b4d;font:inherit}
+.profile-form .profile-field{min-width:0}
+.profile-form .profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profile-action{width:100%;min-height:46px;margin:4px 0 0;border-radius:9px;background:#123f83;color:#fff;font-weight:700}
+.profile-file-preview{display:none;width:100%;max-height:220px;object-fit:contain;margin-top:8px;border:1px solid #dce5f2;border-radius:10px;background:#f7f9fc}
+.profile-file-note{margin:5px 0 0;color:#64748b;font-size:12px;line-height:1.45}
+.profile-status{padding:13px;border-radius:10px;background:#edf4ff;color:#123f83;font-weight:700;line-height:1.45}
+.profile-disclaimer{font-size:12px;line-height:1.5;color:#6b7280}
+@media(max-width:380px){.profile-form .profile-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -707,6 +721,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       <button type="button" data-demo-action="more">Mais opções</button>
       <button type="button" data-demo-action="insurance">Contratar Seguros</button>
       <button type="button" data-demo-action="debit">Carte</button>
+      <button type="button" id="openProfileButton">👤 Perfil</button>
     </div>
     <div class="demo-menu-account-actions">
       <button id="openLanguagePicker" class="demo-menu-action-button" type="button">
@@ -731,6 +746,48 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
   </section>
   <section id="demoMessagePanel" class="panel hidden">
     <div id="clientMessagesList"><p>Vous n'avez pas encore de notification</p></div>
+    <button type="button" class="backButton" onclick="fecharDemoPanel()">Voltar</button>
+  </section>
+
+  <section id="clientProfilePanel" class="panel hidden">
+    <h2>Perfil</h2>
+    <p class="profile-disclaimer">Preencha os seus dados pessoais. As imagens dos documentos e a selfie ficam apenas na pré-visualização deste dispositivo: não são enviadas nem utilizadas para verificar uma identidade real.</p>
+    <form id="clientProfileForm" class="profile-form">
+      <div class="profile-grid">
+        <div class="profile-field"><label for="profileFirstName">Nome</label><input id="profileFirstName" name="first_name" type="text" maxlength="100" autocomplete="given-name" required></div>
+        <div class="profile-field"><label for="profileLastName">Apelido</label><input id="profileLastName" name="last_name" type="text" maxlength="100" autocomplete="family-name" required></div>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-field"><label for="profileAge">Idade</label><input id="profileAge" name="age" type="number" min="18" max="120" required></div>
+        <div class="profile-field"><label for="profileCountry">País</label><input id="profileCountry" name="country" type="text" maxlength="100" autocomplete="country-name" required></div>
+      </div>
+      <div class="profile-grid">
+        <div class="profile-field"><label for="profileCity">Cidade</label><input id="profileCity" name="city" type="text" maxlength="100" autocomplete="address-level2"></div>
+        <div class="profile-field"><label for="profileProfession">Profissão</label><input id="profileProfession" name="profession" type="text" maxlength="120" autocomplete="organization-title"></div>
+      </div>
+      <div class="profile-field"><label for="profilePhone">Telefone / WhatsApp</label><input id="profilePhone" name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+      <div class="profile-field">
+        <label for="profileDocumentFront">Documento de identificação — frente</label>
+        <input id="profileDocumentFront" type="file" accept="image/*">
+        <img id="profileDocumentFrontPreview" class="profile-file-preview" alt="Pré-visualização da frente do documento">
+      </div>
+      <div class="profile-field">
+        <label for="profileDocumentBack">Documento de identificação — verso</label>
+        <input id="profileDocumentBack" type="file" accept="image/*">
+        <img id="profileDocumentBackPreview" class="profile-file-preview" alt="Pré-visualização do verso do documento">
+      </div>
+      <div class="profile-field">
+        <label for="profileSelfie">Selfie</label>
+        <input id="profileSelfie" type="file" accept="image/*" capture="user">
+        <img id="profileSelfiePreview" class="profile-file-preview" alt="Pré-visualização da selfie">
+        <p class="profile-file-note">O dispositivo poderá abrir a câmara para tirar a selfie.</p>
+      </div>
+      <button class="profile-action" type="submit">Guardar informações</button>
+    </form>
+    <div style="height:12px"></div>
+    <button type="button" id="startProfileSimulationButton" class="profile-action">Iniciar simulação</button>
+    <p id="profileSimulationStatus" class="profile-status" role="status" aria-live="polite">Informações ainda não submetidas para simulação.</p>
+    <p class="profile-disclaimer">Simulação visual: nenhuma identidade real foi verificada. As imagens selecionadas permanecem neste dispositivo e não são transmitidas.</p>
     <button type="button" class="backButton" onclick="fecharDemoPanel()">Voltar</button>
   </section>
 
@@ -1556,6 +1613,115 @@ document.getElementById("insuranceButton")?.addEventListener("click", () => exec
 document.getElementById("simulateCreditButton")?.addEventListener("click", () => {
   if (approvedRequest) { mostrarDemoAviso("Já existe um financiamento aprovado nesta conta. Não é possível apresentar um novo pedido."); return; }
   window.location.href = "inscricao.html?source=client";
+});
+
+
+/* Perfil do cliente: dados básicos em metadados do utilizador; imagens apenas locais. */
+let profileSimulationTimeoutId = null;
+function mostrarPrevisualizacaoPerfil(inputId, imageId) {
+  const input = document.getElementById(inputId);
+  const image = document.getElementById(imageId);
+  if (!input || !image) return;
+  if (image.dataset.objectUrl) URL.revokeObjectURL(image.dataset.objectUrl);
+  const file = input.files && input.files[0];
+  if (!file) { image.removeAttribute("src"); image.style.display = "none"; delete image.dataset.objectUrl; return; }
+  if (!file.type.startsWith("image/")) { input.value = ""; image.removeAttribute("src"); image.style.display = "none"; return; }
+  const objectUrl = URL.createObjectURL(file);
+  image.dataset.objectUrl = objectUrl;
+  image.src = objectUrl;
+  image.style.display = "block";
+}
+["profileDocumentFront","profileDocumentBack","profileSelfie"].forEach((inputId) => {
+  const previewId = inputId + "Preview";
+  document.getElementById(inputId)?.addEventListener("change", () => mostrarPrevisualizacaoPerfil(inputId, previewId));
+});
+function carregarDadosPerfil() {
+  const profile = currentUser?.user_metadata?.intereuropa_profile || {};
+  const fields = {
+    profileFirstName: profile.first_name,
+    profileLastName: profile.last_name,
+    profileAge: profile.age,
+    profileCountry: profile.country,
+    profileCity: profile.city,
+    profileProfession: profile.profession,
+    profilePhone: profile.phone
+  };
+  Object.entries(fields).forEach(([id,value]) => {
+    const el = document.getElementById(id);
+    if (el && value !== undefined && value !== null) el.value = String(value);
+  });
+  atualizarEstadoSimulacaoPerfil(profile.simulation_started_at);
+}
+function atualizarEstadoSimulacaoPerfil(startedAt) {
+  const status = document.getElementById("profileSimulationStatus");
+  const startButton = document.getElementById("startProfileSimulationButton");
+  if (!status) return;
+  if (profileSimulationTimeoutId) window.clearTimeout(profileSimulationTimeoutId);
+  if (!startedAt) {
+    status.textContent = "Informações ainda não submetidas para simulação.";
+    if (startButton) startButton.disabled = false;
+    return;
+  }
+  const elapsed = Date.now() - new Date(startedAt).getTime();
+  const remaining = 300000 - elapsed;
+  if (remaining <= 0) {
+    status.textContent = "Simulação verificada — nenhuma identidade real foi controlada.";
+    if (startButton) startButton.disabled = true;
+    return;
+  }
+  status.textContent = "Verificação em curso — simulação visual. Tempo restante: " + Math.ceil(remaining/1000) + " s.";
+  if (startButton) startButton.disabled = true;
+  profileSimulationTimeoutId = window.setTimeout(() => atualizarEstadoSimulacaoPerfil(startedAt), Math.min(remaining,1000));
+}
+document.getElementById("openProfileButton")?.addEventListener("click", () => {
+  abrirDemoPanel("clientProfilePanel");
+  carregarDadosPerfil();
+});
+document.getElementById("clientProfileForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!currentUser) return;
+  const form = event.currentTarget;
+  const profile = {
+    first_name: form.elements.first_name.value.trim(),
+    last_name: form.elements.last_name.value.trim(),
+    age: Number(form.elements.age.value),
+    country: form.elements.country.value.trim(),
+    city: form.elements.city.value.trim(),
+    profession: form.elements.profession.value.trim(),
+    phone: form.elements.phone.value.trim(),
+    updated_at: new Date().toISOString(),
+    simulation_started_at: currentUser.user_metadata?.intereuropa_profile?.simulation_started_at || null
+  };
+  if (!profile.first_name || !profile.last_name || !Number.isInteger(profile.age) || profile.age < 18 || !profile.country) {
+    document.getElementById("profileSimulationStatus").textContent = "Verifique o nome, apelido, idade e país.";
+    return;
+  }
+  const { data, error } = await supabaseClient.auth.updateUser({ data: { intereuropa_profile: profile } });
+  if (error) {
+    document.getElementById("profileSimulationStatus").textContent = "Não foi possível guardar as informações. Tente novamente.";
+    console.error("Erro ao guardar perfil:", error);
+    return;
+  }
+  currentUser = data.user || currentUser;
+  document.getElementById("profileSimulationStatus").textContent = "Informações guardadas no seu perfil.";
+});
+document.getElementById("startProfileSimulationButton")?.addEventListener("click", async () => {
+  if (!currentUser) return;
+  const profile = currentUser.user_metadata?.intereuropa_profile;
+  if (!profile?.first_name || !profile?.last_name || !profile?.age || !profile?.country) {
+    document.getElementById("profileSimulationStatus").textContent = "Guarde primeiro as informações pessoais obrigatórias.";
+    return;
+  }
+  const startedAt = new Date().toISOString();
+  const updatedProfile = { ...profile, simulation_started_at: startedAt };
+  const { data, error } = await supabaseClient.auth.updateUser({ data: { intereuropa_profile: updatedProfile } });
+  if (error) {
+    document.getElementById("profileSimulationStatus").textContent = "Não foi possível iniciar a simulação. Tente novamente.";
+    console.error("Erro ao iniciar simulação de perfil:", error);
+    return;
+  }
+  currentUser = data.user || currentUser;
+  atualizarEstadoSimulacaoPerfil(startedAt);
 });
 
 async function iniciarPagina() {
