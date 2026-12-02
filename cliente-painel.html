@@ -830,6 +830,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       <div id="profileSummaryList" class="profile-summary-list"></div>
     </section>
     <p id="profileSummaryNote" class="profile-summary-note hidden">Os dados apresentados foram fornecidos pelo cliente. O documento e a selfie não foram autenticados.</p>
+    <section id="profileVideoSelfieResult" class="profile-video-selfie-result hidden" aria-live="polite"><h3>Vídeo selfie <span class="profile-summary-pending">En attente</span></h3><video id="profileSavedSelfieVideo" controls playsinline style="width:100%;max-width:420px;border-radius:14px;background:#111"></video></section>
     <button type="button" class="backButton" onclick="fecharDemoPanel()">Voltar</button>
   </section>
 
@@ -1724,7 +1725,8 @@ function construirResumoPerfil(profile) {
     { value: profile.phone || "" },
     { value: currentUser?.email || "" },
     { value: "Carte", status: "En attente" },
-    { value: "Verificação facial", status: "En attente" }
+    { value: "Verificação facial", status: "En attente" },
+    ...(localStorage.getItem("intereuropa_selfie_video_status") === "pending" ? [{ value: "Vídeo selfie", status: "En attente" }] : [])
   ].filter(row => row.value && String(row.value).trim());
 
   rows.forEach(item => {
@@ -1748,6 +1750,31 @@ function construirResumoPerfil(profile) {
     list.appendChild(row);
   });
 }
+function carregarVideoSelfieEnregistre() {
+  const section = document.getElementById("profileVideoSelfieResult");
+  const player = document.getElementById("profileSavedSelfieVideo");
+  if (!section || !player || !("indexedDB" in window)) return;
+  const request = indexedDB.open("intereuropa-profile-media", 1);
+  request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains("media")) request.result.createObjectStore("media"); };
+  request.onsuccess = () => {
+    const db = request.result;
+    const tx = db.transaction("media", "readonly");
+    const get = tx.objectStore("media").get("selfie-video");
+    get.onsuccess = () => {
+      if (get.result instanceof Blob && get.result.size) {
+        if (player.dataset.objectUrl) URL.revokeObjectURL(player.dataset.objectUrl);
+        const url = URL.createObjectURL(get.result);
+        player.src = url;
+        player.dataset.objectUrl = url;
+        section.classList.remove("hidden");
+      }
+      db.close();
+    };
+    get.onerror = () => db.close();
+  };
+}
+window.addEventListener("pageshow", carregarVideoSelfieEnregistre);
+document.addEventListener("DOMContentLoaded", carregarVideoSelfieEnregistre);
 function mostrarResumoPerfil() {
   const edit = document.getElementById("profileEditContent");
   const card = document.getElementById("profileSummaryCard");
