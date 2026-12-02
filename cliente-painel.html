@@ -813,6 +813,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
         <div class="profile-field">
           <label>Vídeo selfie</label>
           <button type="button" id="startFaceVideoButton" class="profile-action">Enregistrer une vidéo selfie (5 secondes)</button>
+          <p id="faceVideoPendingStatus" class="profile-file-note" role="status" aria-live="polite" hidden>Vídeo selfie — Verificação em curso. Estado pendente; nenhuma verificação facial real foi efetuada.</p>
           <p class="profile-file-note">Cette fonction s’ouvre sur une page séparée avec le cadre ovale de positionnement du visage. L’enregistrement dure cinq secondes.</p>
         </div>
         <button class="profile-action" type="submit">Guardar informações</button>
@@ -830,7 +831,7 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       <div id="profileSummaryList" class="profile-summary-list"></div>
     </section>
     <p id="profileSummaryNote" class="profile-summary-note hidden">Os dados apresentados foram fornecidos pelo cliente. O documento e a selfie não foram autenticados.</p>
-    <section id="profileVideoSelfieResult" class="profile-video-selfie-result hidden" aria-live="polite"><h3>Vídeo selfie <span class="profile-summary-pending">En attente</span></h3><video id="profileSavedSelfieVideo" controls playsinline style="width:100%;max-width:420px;border-radius:14px;background:#111"></video></section>
+    
     <button type="button" class="backButton" onclick="fecharDemoPanel()">Voltar</button>
   </section>
 
@@ -1711,6 +1712,12 @@ profileSelfieInput?.addEventListener("change", () => {
 document.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
   window.location.href = "video-selfie.html";
 });
+function atualizarEstadoVideoSelfie() {
+  const pending = localStorage.getItem("intereuropa_selfie_video_status") === "pending";
+  const status = document.getElementById("faceVideoPendingStatus");
+  if (status) status.hidden = !pending;
+}
+window.addEventListener("pageshow", atualizarEstadoVideoSelfie);
 
 function construirResumoPerfil(profile) {
   const list = document.getElementById("profileSummaryList");
@@ -1750,31 +1757,6 @@ function construirResumoPerfil(profile) {
     list.appendChild(row);
   });
 }
-function carregarVideoSelfieEnregistre() {
-  const section = document.getElementById("profileVideoSelfieResult");
-  const player = document.getElementById("profileSavedSelfieVideo");
-  if (!section || !player || !("indexedDB" in window)) return;
-  const request = indexedDB.open("intereuropa-profile-media", 1);
-  request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains("media")) request.result.createObjectStore("media"); };
-  request.onsuccess = () => {
-    const db = request.result;
-    const tx = db.transaction("media", "readonly");
-    const get = tx.objectStore("media").get("selfie-video");
-    get.onsuccess = () => {
-      if (get.result instanceof Blob && get.result.size) {
-        if (player.dataset.objectUrl) URL.revokeObjectURL(player.dataset.objectUrl);
-        const url = URL.createObjectURL(get.result);
-        player.src = url;
-        player.dataset.objectUrl = url;
-        section.classList.remove("hidden");
-      }
-      db.close();
-    };
-    get.onerror = () => db.close();
-  };
-}
-window.addEventListener("pageshow", carregarVideoSelfieEnregistre);
-document.addEventListener("DOMContentLoaded", carregarVideoSelfieEnregistre);
 function mostrarResumoPerfil() {
   const edit = document.getElementById("profileEditContent");
   const card = document.getElementById("profileSummaryCard");
