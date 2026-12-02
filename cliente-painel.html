@@ -1750,9 +1750,9 @@ function atualizarEstadoSimulacaoPerfil(startedAt) {
     if (startButton) startButton.disabled = true;
     return;
   }
-  if (status) status.textContent = "Verificação em curso — simulação visual. Tempo restante: " + Math.ceil(remaining/1000) + " s.";
+  if (status) status.textContent = "Verificação em curso — simulação visual.";
   if (startButton) startButton.disabled = true;
-  profileSimulationTimeoutId = window.setTimeout(() => atualizarEstadoSimulacaoPerfil(startedAt), Math.min(remaining,1000));
+  profileSimulationTimeoutId = window.setTimeout(() => atualizarEstadoSimulacaoPerfil(startedAt), remaining);
 }
 function abrirPerfilCliente() {
   fecharDemoPanel();
