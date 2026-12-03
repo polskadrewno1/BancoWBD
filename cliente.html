@@ -546,7 +546,7 @@ document.getElementById("recoveryForm")
     return;
   }
 
-  const idiomaAtual = new URLSearchParams(window.location.search).get("lang") || "pt";
+  const idiomaAtual = new URLSearchParams(window.location.search).get("lang") || localStorage.getItem("intereuropa_language") || "pt";
   window.location.href = "email-verificacao.html?reason=password-reset&lang=" + encodeURIComponent(idiomaAtual);
 });
 
