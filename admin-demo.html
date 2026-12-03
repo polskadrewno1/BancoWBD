@@ -839,6 +839,15 @@ async function carregarClientes() {
     };
     const currentStatus = clientData.estado || "active";
     adicionarCampo(card, "Estado da conta", statusNames[currentStatus] || currentStatus);
+    if (currentStatus === "blocked") {
+      const blockReason = clientData.motivo_bloqueio === "failed_login_attempts"
+        ? "Três tentativas consecutivas de palavra-passe incorreta"
+        : "Bloqueio manual pela administração";
+      adicionarCampo(card, "Motivo do bloqueio", blockReason);
+      if (clientData.bloqueado_em) {
+        adicionarCampo(card, "Data do bloqueio", new Date(clientData.bloqueado_em).toLocaleString());
+      }
+    }
 
     const actions = document.createElement("div");
     actions.style.display = "flex";
