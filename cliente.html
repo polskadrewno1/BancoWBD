@@ -429,10 +429,46 @@ document.getElementById("loginForm")
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
+  let data = null;
+  let error = null;
+
+  try {
+    const loginResponse = await fetch(
+      SUPABASE_URL + "/functions/v1/intereuropa-client-login",
+      {
+        method: "POST",
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+      }
+    );
+    const loginResult = await loginResponse.json().catch(() => ({}));
+
+    if (!loginResponse.ok) {
+      error = {
+        message: loginResult.message || loginResult.msg || loginResult.error || "Authentication failed",
+        code: loginResult.error || loginResult.code || ""
+      };
+    } else {
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.setSession({
+          access_token: loginResult.access_token,
+          refresh_token: loginResult.refresh_token
+        });
+      if (sessionError) {
+        error = sessionError;
+      } else {
+        data = {
+          ...loginResult,
+          user: sessionData?.user || loginResult.user
+        };
+      }
+    }
+  } catch (loginNetworkError) {
+    error = loginNetworkError;
+  }
 
   button.disabled = false;
 
