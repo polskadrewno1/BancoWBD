@@ -97,6 +97,8 @@ Deno.serve(async (req) => {
           criado_em: listedUser.created_at,
           email_confirmado: Boolean(listedUser.email_confirmed_at),
           estado: listedUser.app_metadata?.intereuropa_status || "active",
+          motivo_bloqueio: listedUser.app_metadata?.intereuropa_block_reason || "",
+          bloqueado_em: listedUser.app_metadata?.intereuropa_blocked_at || "",
           identificador_ficticio: identifiersByUser.get(listedUser.id) || "",
         });
       }
