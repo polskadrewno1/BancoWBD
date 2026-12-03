@@ -1562,7 +1562,7 @@ function executarAcaoDemo(action) {
   if (action === "documents") {
     (async () => {
       const { data: { session } } = await supabaseClient.auth.getSession();
-      if (!session) { window.location.href = "cliente-demo.html"; return; }
+      if (!session) { window.location.href = "cliente.html"; return; }
       const { data, error } = await supabaseClient
         .from("demandes_financement")
         .select("id,contrato_visivel")
@@ -2047,7 +2047,7 @@ async function terminarSessao() {
   try {
     const { error } = await supabaseClient.auth.signOut();
     if (error) throw error;
-    window.location.href = "cliente-demo.html";
+    window.location.href = "cliente.html";
   } catch (error) {
     console.error("Erro ao terminar sessão:", error);
     const status = document.getElementById("status");
