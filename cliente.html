@@ -465,7 +465,24 @@ document.getElementById("loginForm")
       window.location.href = "compte-bloque.html?lang=" + encodeURIComponent(selectedLanguage);
       return;
     } else {
-      message.textContent = "Erro de autenticação: " + error.message;
+      const loginErrorMessages = {
+        pt: "Endereço de e-mail ou palavra-passe incorretos. Ou não está autorizado a realizar esta ação. Tente novamente mais tarde ou contacte a INTEREUROPA.",
+        en: "Incorrect email address or password. Alternatively, you are not authorized to perform this action. Please try again later or contact INTEREUROPA.",
+        fr: "Adresse e-mail ou mot de passe incorrect. Ou, vous n’êtes pas autorisé à effectuer cette action. Veuillez réessayer plus tard ou contacter INTEREUROPA.",
+        de: "E-Mail-Adresse oder Passwort falsch. Oder Sie sind nicht berechtigt, diese Aktion auszuführen. Bitte versuchen Sie es später erneut oder wenden Sie sich an INTEREUROPA.",
+        pl: "Nieprawidłowy adres e-mail lub hasło. Możliwe również, że nie masz uprawnień do wykonania tej czynności. Spróbuj ponownie później lub skontaktuj się z INTEREUROPA.",
+        es: "Dirección de correo electrónico o contraseña incorrectos. O bien, no está autorizado para realizar esta acción. Inténtelo de nuevo más tarde o póngase en contacto con INTEREUROPA.",
+        it: "Indirizzo e-mail o password errati. Oppure non è autorizzato a eseguire questa operazione. Riprovi più tardi o contatti INTEREUROPA.",
+        el: "Λανθασμένη διεύθυνση email ή κωδικός πρόσβασης. Εναλλακτικά, δεν έχετε εξουσιοδότηση να εκτελέσετε αυτήν την ενέργεια. Δοκιμάστε ξανά αργότερα ή επικοινωνήστε με την INTEREUROPA.",
+        sk: "Nesprávna e-mailová adresa alebo heslo. Alebo nemáte oprávnenie vykonať túto akciu. Skúste to znova neskôr alebo kontaktujte INTEREUROPA.",
+        hr: "Neispravna adresa e-pošte ili lozinka. Ili nemate ovlaštenje za izvršavanje ove radnje. Pokušajte ponovno kasnije ili kontaktirajte INTEREUROPA."
+      };
+      const selectedLanguage =
+        localStorage.getItem("intereuropa_language") ||
+        new URLSearchParams(window.location.search).get("lang") ||
+        "pt";
+      message.textContent =
+        loginErrorMessages[selectedLanguage] || loginErrorMessages.pt;
     }
     return;
   }
