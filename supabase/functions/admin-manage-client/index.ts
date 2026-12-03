@@ -213,9 +213,25 @@ Deno.serve(async (req) => {
 
     const nextStatus = action === "block" ? "blocked" : "active";
     const banDuration = action === "block" ? "876000h" : "none";
+    const nextMeta = { ...currentMeta, intereuropa_status: nextStatus };
+
+    if (action === "block") {
+      nextMeta.intereuropa_block_reason = "admin_manual";
+      nextMeta.intereuropa_blocked_at = new Date().toISOString();
+    }
+
+    if (action === "unblock") {
+      delete nextMeta.intereuropa_block_reason;
+      delete nextMeta.intereuropa_blocked_at;
+      const { error: resetAttemptsError } = await admin.rpc(
+        "reset_intereuropa_login_failures",
+        { p_user_id: user_id }
+      );
+      if (resetAttemptsError) throw resetAttemptsError;
+    }
 
     const { error: updateError } = await admin.auth.admin.updateUserById(user_id, {
-      app_metadata: { ...currentMeta, intereuropa_status: nextStatus },
+      app_metadata: nextMeta,
       ban_duration: banDuration,
     });
     if (updateError) throw updateError;
