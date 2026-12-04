@@ -193,6 +193,7 @@ footer {
       7 — Mensagens e notificações dos clientes
     </button>
 
+    <button class="menu-button" type="button" onclick="abrirGestaoManutencao()">8 — Manutenção geral do serviço</button>
   </div>
 
   <button id="logoutButton" type="button">
@@ -200,6 +201,13 @@ footer {
   </button>
 </section>
 
+<section class="card" id="maintenanceSection" style="display:none;">
+<button class="back-button" type="button" onclick="voltarMenu()">← Voltar ao menu</button>
+<h2>Manutenção geral do serviço</h2>
+<p id="maintenanceStatus" class="message">A verificar o estado do serviço...</p>
+<button id="maintenanceToggleButton" type="button">A carregar...</button>
+<p id="maintenanceMessage" aria-live="polite"></p>
+</section>
 <section class="card" id="inviteSection" style="display:none;">
 
   <button class="back-button" type="button" onclick="voltarMenu()">
@@ -409,6 +417,7 @@ function mostrarSecao(id) {
   document.getElementById("smsSection").style.display = "none";
   document.getElementById("contractManagementSection").style.display = "none";
   document.getElementById("clientMessagesNotificationsSection").style.display = "none";
+  document.getElementById("maintenanceSection").style.display = "none";
   document.getElementById("adminMenu").style.display = "none";
 
   document.getElementById(id).style.display = "block";
@@ -426,6 +435,30 @@ function voltarMenu() {
   document.getElementById("adminMenu").style.display = "block";
 }
 
+
+async function abrirGestaoManutencao() {
+  mostrarSecao("maintenanceSection");
+  await atualizarEstadoManutencao();
+}
+async function atualizarEstadoManutencao() {
+  const status=document.getElementById("maintenanceStatus"), button=document.getElementById("maintenanceToggleButton"), note=document.getElementById("maintenanceMessage");
+  button.disabled=true; status.textContent="A verificar o estado do serviço...";
+  const {data,error}=await client.functions.invoke("intereuropa-maintenance",{body:{action:"status"}});
+  if(error||!data||data.error){status.textContent="Não foi possível consultar o estado do serviço.";button.textContent="Tentar novamente";button.disabled=false;return;}
+  const enabled=data.maintenance_enabled===true;
+  status.textContent=enabled?"A manutenção está ATIVA. Os clientes não podem iniciar sessão.":"O serviço está NORMAL. Os clientes podem iniciar sessão.";
+  button.textContent=enabled?"Rétablir le service":"Ativar manutenção";
+  button.dataset.enabled=enabled?"true":"false";button.disabled=false;note.textContent="";
+}
+document.getElementById("maintenanceToggleButton").addEventListener("click",async()=>{
+  const button=document.getElementById("maintenanceToggleButton"),note=document.getElementById("maintenanceMessage");
+  const next=button.dataset.enabled!=="true";
+  if(!confirm(next?"Ativar a manutenção geral? Todos os clientes deixarão de poder iniciar sessão. A administração continuará com acesso.":"Rétablir le service INTEREUROPA e permitir novamente o acesso dos clientes?"))return;
+  button.disabled=true;note.textContent="A atualizar...";
+  const {data,error}=await client.functions.invoke("intereuropa-maintenance",{body:{action:"set",maintenance_enabled:next}});
+  if(error||!data||data.error||!data.success){note.textContent="Não foi possível alterar o estado do serviço.";button.disabled=false;return;}
+  await atualizarEstadoManutencao();
+});
 async function abrirClientes() {
   mostrarSecao("clientsSection");
   await carregarClientes();
