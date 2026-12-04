@@ -150,7 +150,7 @@ Deno.serve(async (req) => {
     const action = payload?.action;
 
     if (typeof user_id !== "string" ||
-        !["approve", "block", "unblock", "confirm_profile_review"].includes(action)) {
+        !["approve", "block", "unblock", "confirm_profile_review", "authorize_transfer_timeline"].includes(action)) {
       return json({ error: "Ação ou cliente inválido." }, 400);
     }
 
@@ -198,6 +198,13 @@ Deno.serve(async (req) => {
     }
 
     const currentMeta = target.app_metadata || {};
+    if (action === "authorize_transfer_timeline") {
+      const { error: authorizationError } = await admin.auth.admin.updateUserById(user_id, {
+        app_metadata: { ...currentMeta, intereuropa_transfer_timeline_authorized: true }
+      });
+      if (authorizationError) throw authorizationError;
+      return json({ success: true, transfer_timeline_authorized: true });
+    }
     const currentStatus = currentMeta.intereuropa_status || "active";
 
     // Não alterar por engano contas antigas nem os seus estados existentes.
