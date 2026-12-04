@@ -13,7 +13,7 @@
 "Código PIN intereuropa":"Intereuropa PIN Code"
 },
 de: {
-      "Número do documento de identificação":"Ausweisnummer:",
+      "Número do documento de identificação":"Ausweisnummer:","Código PIN intereuropa":"Intereuropa-PIN-Code",
       "Início":"Startseite","Serviços":"Dienstleistungen","Financiamento":"Finanzierung","Área de cliente":"Kundenbereich","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"FINANZIERUNGSLÖSUNGEN","O futuro financeiro começa com uma nova experiência.":"Die finanzielle Zukunft beginnt mit einer neuen Erfahrung.",
       "Solicitar um empréstimo":"Finanzierung beantragen","Entrar na minha conta":"Bei meinem Konto anmelden","Conheça os nossos serviços":"Entdecken Sie unsere Dienstleistungen",
