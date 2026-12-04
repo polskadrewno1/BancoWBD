@@ -1,4 +1,55 @@
-<!DOCTYPE html><html lang="pt-PT"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>INTEREUROPA — Serviço temporariamente indisponível</title><link rel="stylesheet" href="style.css"><style>.maintenance-wrap{min-height:65vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}.maintenance-card{max-width:560px;width:100%;background:#fff;border-radius:18px;padding:34px 26px;text-align:center;box-shadow:0 8px 30px #10284d18}.maintenance-card h1{color:#10284d;margin:8px 0 14px}.maintenance-card p{line-height:1.65;color:#475569}</style></head><body><header><div class="logo"><span>W</span><div><strong>INTEREUROPA</strong><small>SOLUÇÕES FINANCEIRAS</small></div></div></header><main class="maintenance-wrap"><section class="maintenance-card"><div style="font-size:48px" aria-hidden="true">⚙️</div><h1 id="maintenanceTitle">Serviço temporariamente indisponível</h1><p id="maintenanceText">O serviço INTEREUROPA está temporariamente indisponível. Por favor, tente novamente mais tarde.</p></section></main><script>
-const translations={pt:["Serviço temporariamente indisponível","O serviço INTEREUROPA está temporariamente indisponível. Por favor, tente novamente mais tarde."],fr:["Service temporairement indisponible","Le service INTEREUROPA est temporairement indisponible. Veuillez réessayer plus tard."],en:["Service temporarily unavailable","The INTEREUROPA service is temporarily unavailable. Please try again later."],de:["Dienst vorübergehend nicht verfügbar","Der INTEREUROPA-Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut."],pl:["Usługa tymczasowo niedostępna","Usługa INTEREUROPA jest tymczasowo niedostępna. Spróbuj ponownie później."],es:["Servicio temporalmente no disponible","El servicio INTEREUROPA no está disponible temporalmente. Inténtelo de nuevo más tarde."],it:["Servizio temporaneamente non disponibile","Il servizio INTEREUROPA è temporaneamente non disponibile. Riprovi più tardi."],el:["Η υπηρεσία είναι προσωρινά μη διαθέσιμη","Η υπηρεσία INTEREUROPA είναι προσωρινά μη διαθέσιμη. Παρακαλούμε δοκιμάστε ξανά αργότερα."],sk:["Služba je dočasne nedostupná","Služba INTEREUROPA je dočasne nedostupná. Skúste to znova neskôr."],hr:["Usluga je privremeno nedostupna","Usluga INTEREUROPA trenutačno nije dostupna. Pokušajte ponovno kasnije."]};
-const params=new URLSearchParams(location.search),lang=localStorage.getItem("intereuropa_language")||params.get("lang")||"pt",words=translations[lang]||translations.pt;document.documentElement.lang=lang;document.getElementById("maintenanceTitle").textContent=words[0];document.getElementById("maintenanceText").textContent=words[1];
-</script></body></html>
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTEREUROPA</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;background:#f1f5f9;color:#1e293b;font-family:Arial,sans-serif}
+header{min-height:78px;padding:12px 20px;background:#fff;display:flex;align-items:center;justify-content:flex-start;box-shadow:0 2px 8px rgba(15,45,90,.06)}
+.maintenance-brand{display:flex;align-items:center;gap:10px}
+.maintenance-brand img{width:62px;height:62px;object-fit:contain}
+.maintenance-brand-copy strong{display:block;color:#12366e;font-size:20px;font-weight:800;white-space:nowrap}
+.maintenance-brand-copy small{display:block;margin-top:3px;color:#64748b;font-size:10px;font-weight:700;letter-spacing:1.5px;white-space:nowrap}
+.maintenance-wrap{min-height:65vh;display:flex;align-items:center;justify-content:center;padding:28px 16px}
+.maintenance-card{max-width:560px;width:100%;min-height:300px;background:#fff;border-radius:22px;padding:34px 26px;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 8px 30px rgba(16,40,77,.08)}
+.maintenance-card p{max-width:440px;margin:0;line-height:1.65;color:#475569;font-size:17px;font-weight:400}
+@media(max-width:480px){header{padding:12px 16px}.maintenance-brand img{width:58px;height:58px}.maintenance-brand-copy strong{font-size:18px}.maintenance-brand-copy small{font-size:9px}.maintenance-card{min-height:280px;padding:28px 22px}.maintenance-card p{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="maintenance-brand">
+    <img src="assets/intereuropa-ie.svg" alt="INTEREUROPA">
+    <div class="maintenance-brand-copy">
+      <strong>INTEREUROPA</strong>
+      <small>SOLUÇÕES FINANCEIRAS</small>
+    </div>
+  </div>
+</header>
+<main class="maintenance-wrap">
+  <section class="maintenance-card">
+    <p id="maintenanceText">O serviço INTEREUROPA está temporariamente indisponível. Por favor, tente novamente mais tarde.</p>
+  </section>
+</main>
+<script>
+const translations={
+pt:"O serviço INTEREUROPA está temporariamente indisponível. Por favor, tente novamente mais tarde.",
+fr:"Le service INTEREUROPA est temporairement indisponible. Veuillez réessayer plus tard.",
+en:"The INTEREUROPA service is temporarily unavailable. Please try again later.",
+de:"Der INTEREUROPA-Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
+pl:"Usługa INTEREUROPA jest tymczasowo niedostępna. Spróbuj ponownie później.",
+es:"El servicio INTEREUROPA no está disponible temporalmente. Inténtelo de nuevo más tarde.",
+it:"Il servizio INTEREUROPA è temporaneamente non disponibile. Riprovi più tardi.",
+el:"Η υπηρεσία INTEREUROPA είναι προσωρινά μη διαθέσιμη. Παρακαλούμε δοκιμάστε ξανά αργότερα.",
+sk:"Služba INTEREUROPA je dočasne nedostupná. Skúste to znova neskôr.",
+hr:"Usluga INTEREUROPA trenutačno nije dostupna. Pokušajte ponovno kasnije."
+};
+const params=new URLSearchParams(location.search);
+const lang=localStorage.getItem("intereuropa_language")||params.get("lang")||"pt";
+document.documentElement.lang=lang;
+document.getElementById("maintenanceText").textContent=translations[lang]||translations.pt;
+</script>
+</body>
+</html>
