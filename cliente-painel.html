@@ -1562,7 +1562,7 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", ()
   const entered = inputs.map(input => input.value).join("");
   const message = document.getElementById("transferDemoCodeMessage");
   const expected = obterCodigoDemoSSMMHH();
-  if (!/^\\d{6}$/.test(entered)) {
+  if (!/^[0-9]{6}$/.test(entered)) {
     message.textContent = "Introduza os seis algarismos do código de demonstração.";
     return;
   }
