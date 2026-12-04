@@ -14,6 +14,7 @@
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação",
       "Número do documento de identificação":"Número do documento de identificação:",},
     en: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira) que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Your transfer has been registered. Its execution is awaiting intervention by the UIF (Financial Intelligence Unit) which suspects that the available funds may be related to money laundering. Please contact INTEREUROPA to declare the origin of the funds and obtain the official statement from the Public Prosecutor's Office.",
  "Execução da transferência...":"Transfer execution...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Incorrect PIN. Please try again or contact Intereuropa",
       "Introduza o código de 6 dígitos":"Enter the 6-digit code",
