@@ -910,6 +910,7 @@ async function carregarPedidos() {
     .from("demandes_financement")
     .select(`
       id,
+      user_id,
       nome_completo,
       idade,
       pais,
@@ -1153,6 +1154,35 @@ async function carregarPedidos() {
     });
 
     card.appendChild(saveButton);
+
+    if (pedido.user_id) {
+      const timelineButton = document.createElement("button");
+      timelineButton.type = "button";
+      timelineButton.textContent = "Autorizar página final da simulação";
+      timelineButton.style.background = "#1762bd";
+      timelineButton.addEventListener("click", async () => {
+        if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+          alert("Acesso não autorizado.");
+          return;
+        }
+        if (!confirm("Autorizar este cliente a consultar a página final do acompanhamento da simulação? Esta autorização é independente da aprovação do financiamento.")) return;
+        timelineButton.disabled = true;
+        timelineButton.textContent = "A autorizar...";
+        const { data: result, error: actionError } = await client.functions.invoke(
+          "admin-manage-client",
+          { body: { user_id: pedido.user_id, action: "authorize_transfer_timeline" } }
+        );
+        if (actionError || result?.error || !result?.success) {
+          alert("Não foi possível autorizar: " + (result?.error || actionError?.message || "Erro desconhecido."));
+          timelineButton.disabled = false;
+          timelineButton.textContent = "Autorizar página final da simulação";
+          return;
+        }
+        timelineButton.textContent = "Página final autorizada";
+        timelineButton.disabled = true;
+      });
+      card.appendChild(timelineButton);
+    }
     requestsList.appendChild(card);
   });
 }
