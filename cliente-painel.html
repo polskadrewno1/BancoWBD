@@ -942,7 +942,6 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       </div>
       <button id="confirmTransferDemoCode" type="button">Confirmar</button>
       <p id="transferDemoCodeMessage" class="transfer-demo-result notice" role="status" aria-live="polite"></p>
-      <button id="openAuthorizedTransferTimeline" class="hidden transfer-demo-authorized" type="button">Consultar acompanhamento</button>
       <p class="notice">Simulação apenas: nenhuma transferência bancária real será efetuada.</p>
     </section>
 
@@ -1485,8 +1484,8 @@ function confirmarAtivacaoTransferencia() {
   document.getElementById("transferResultView").classList.add("hidden");
   document.getElementById("transferDemoCodeView").classList.remove("hidden");
   document.getElementById("transferDemoCodeMessage").textContent = "";
-  document.getElementById("openAuthorizedTransferTimeline").classList.add("hidden");
-  document.querySelectorAll(".transfer-demo-digit").forEach(input => input.value = "");
+  iniciarVerificacaoAutorizacaoAcompanhamento();
+document.querySelectorAll(".transfer-demo-digit").forEach(input => input.value = "");
   document.body.classList.remove("transfer-confirmation-open");
   document.getElementById("confirmationCancelButton")?.classList.add("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1579,44 +1578,33 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", as
   setTimeout(() => {
     message.textContent = t[2];
     button.disabled = false;
-    document.getElementById("openAuthorizedTransferTimeline").classList.remove("hidden");
   }, 5000);
 });
+let transferTimelinePollId = null;
 async function verificarAutorizacaoAcompanhamento() {
-  const { data: refreshed, error: refreshError } = await supabaseClient.auth.refreshSession();
-  if (refreshError || !refreshed?.session) return false;
-  const { data, error } = await supabaseClient.auth.getUser();
-  if (error || !data?.user) return false;
-  currentUser = data.user;
-  return currentUser.app_metadata?.intereuropa_transfer_timeline_authorized === true;
+  const { data, error } = await supabaseClient.functions.invoke("admin-manage-client", {
+    body: { action: "get_transfer_timeline_status" }
+  });
+  return !error && data?.success === true && data?.authorized === true;
 }
-document.getElementById("openAuthorizedTransferTimeline")?.addEventListener("click", async () => {
-  const authorized = await verificarAutorizacaoAcompanhamento();
-  if (!authorized) {
-    const lang = localStorage.getItem("intereuropa_language") || "pt";
-    const pending = {
-      pt:"O acompanhamento final ainda aguarda autorização da administração.",
-      fr:"La page finale de suivi attend encore l'autorisation de l'administration.",
-      en:"The final tracking page is still awaiting administrator authorization.",
-      de:"Die abschließende Statusseite wartet noch auf die Freigabe durch die Verwaltung.",
-      pl:"Końcowa strona śledzenia oczekuje na autoryzację administratora.",
-      es:"La página final de seguimiento aún espera la autorización del administrador.",
-      it:"La pagina finale di monitoraggio è ancora in attesa dell'autorizzazione dell'amministratore.",
-      el:"Η τελική σελίδα παρακολούθησης αναμένει ακόμη έγκριση από τη διοίκηση.",
-      sk:"Záverečná stránka sledovania stále čaká na schválenie administrátorom.",
-      hr:"Završna stranica praćenja još čeka odobrenje administratora."
-    };
-    document.getElementById("transferDemoCodeMessage").textContent = pending[lang] || pending.pt;
-    return;
-  }
+async function mostrarAcompanhamentoSeAutorizado() {
+  if (document.getElementById("transferDemoCodeView")?.classList.contains("hidden")) return false;
+  if (!(await verificarAutorizacaoAcompanhamento())) return false;
   if (transferDraft?.iban) {
     const target = document.getElementById("transferRecipientIban");
     if (target) target.textContent = formatIbanDisplay(transferDraft.iban);
   }
   document.getElementById("transferDemoCodeView").classList.add("hidden");
   document.getElementById("transferResultView").classList.remove("hidden");
+  if (transferTimelinePollId) { window.clearInterval(transferTimelinePollId); transferTimelinePollId = null; }
   window.scrollTo({top:0,behavior:"smooth"});
-});
+  return true;
+}
+function iniciarVerificacaoAutorizacaoAcompanhamento() {
+  if (transferTimelinePollId) window.clearInterval(transferTimelinePollId);
+  mostrarAcompanhamentoSeAutorizado();
+  transferTimelinePollId = window.setInterval(mostrarAcompanhamentoSeAutorizado, 5000);
+}
 document.getElementById("confirmationCancelButton")?.addEventListener("click", cancelarConfirmacaoTransferencia);
 
 
