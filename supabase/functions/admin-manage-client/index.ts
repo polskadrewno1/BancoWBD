@@ -147,7 +147,7 @@ Deno.serve(async (req) => {
 
     if (action === "verify_transfer_demo_code") {
       const code = typeof payload?.code === "string" ? payload.code : "";
-      if (!/^\\d{6}$/.test(code)) return json({ error: "Código inválido." }, 400);
+      if (!/^\d{6}$/.test(code)) return json({ error: "Código inválido." }, 400);
       const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
       const { data: selfData, error: selfError } = await admin.auth.admin.getUserById(sessionUser.id);
       if (selfError || !selfData.user) return json({ error: "Cliente não encontrado." }, 404);
