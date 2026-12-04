@@ -1546,16 +1546,15 @@ document.querySelectorAll(".transfer-demo-digit").forEach((input, index, inputs)
   });
 });
 function obterCodigoDemoSSMMHH() {
-  const agora = new Date();
+  if (!currentUser?.created_at) return "";
+  const dataCriacao = new Date(currentUser.created_at);
   const dois = valor => String(valor).padStart(2, "0");
-  return dois(agora.getSeconds()) + dois(agora.getMinutes()) + dois(agora.getHours());
+  return dois(dataCriacao.getSeconds()) + dois(dataCriacao.getMinutes()) + dois(dataCriacao.getHours());
 }
 function atualizarCodigoDemoVisivel() {
   const display = document.getElementById("transferDemoExpectedCode");
-  if (display) display.textContent = obterCodigoDemoSSMMHH();
+  if (display) display.textContent = obterCodigoDemoSSMMHH() || "------";
 }
-atualizarCodigoDemoVisivel();
-window.setInterval(atualizarCodigoDemoVisivel, 1000);
 
 document.getElementById("confirmTransferDemoCode")?.addEventListener("click", () => {
   const inputs = [...document.querySelectorAll(".transfer-demo-digit")];
@@ -2024,6 +2023,7 @@ async function iniciarPagina() {
   }
 
   currentUser = data.session.user;
+  atualizarCodigoDemoVisivel();
   await atualizarContadorMensagensNaoLidas();
 const clientTitleName =
   currentUser.user_metadata?.full_name ||
