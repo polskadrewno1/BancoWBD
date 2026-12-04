@@ -23,6 +23,7 @@
 "Código PIN intereuropa":"Intereuropa PIN Code"
 },
 de: {
+  "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Ihre Überweisung wurde registriert. Die Ausführung wartet auf das Eingreifen der UIF (Finanzielle Informationsstelle), die vermutet, dass die verfügbaren Gelder mit Geldwäsche in Verbindung stehen könnten. Bitte kontaktieren Sie INTEREUROPA, um die Herkunft der Gelder anzugeben und die offizielle Erklärung der Staatsanwaltschaft zu erhalten.",
   "Execução da transferência...":"Überweisung wird ausgeführt...",
   "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Falsche PIN. Bitte versuchen Sie es erneut oder kontaktieren Sie Intereuropa",
   "Introduza o código de 6 dígitos":"Geben Sie den 6-stelligen Code ein",
