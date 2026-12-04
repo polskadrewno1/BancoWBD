@@ -1559,11 +1559,11 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", ()
   const message = document.getElementById("transferDemoCodeMessage");
   const expected = obterCodigoDemoSSMMHH();
   if (!/^[0-9]{6}$/.test(entered)) {
-    message.textContent = "Introduza o código de 6 dígitos";
+    message.textContent = window.intereuropaTranslate("Introduza o código de 6 dígitos");
     return;
   }
   if (entered !== expected) {
-    message.textContent = "PIN incorreto. Tente novamente ou contacte a Intereuropa";
+    message.textContent = window.intereuropaTranslate("PIN incorreto. Tente novamente ou contacte a Intereuropa");
     return;
   }
   const button = document.getElementById("confirmTransferDemoCode");
