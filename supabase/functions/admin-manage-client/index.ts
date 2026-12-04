@@ -276,7 +276,7 @@ Deno.serve(async (req) => {
       };
       const codeHeading = codeHeadingMessages[clientLanguage] || codeHeadingMessages.pt;
       const textContent = codeIntro + " " + code + "\\n\\nSIMULAÇÃO APENAS: este código não é um PIN, não é uma autenticação bancária e não autoriza nem executa qualquer transferência real. O código permanece válido até à sua utilização ou até ser emitido um novo código.";
-      const htmlContent = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2>" + codeHeading + "</h2><p>" + codeIntro + "</p><p style='font-size:28px;font-weight:bold;letter-spacing:6px'>" + code + "</p><p><strong>SIMULAÇÃO APENAS:</strong> este código não é um PIN nem uma autenticação bancária. Não autoriza nem executa qualquer transferência real.</p><p>Expira em 15 minutos.</p></div>";
+      const htmlContent = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2>" + codeHeading + "</h2><p>" + codeIntro + "</p><p style='font-size:28px;font-weight:bold;letter-spacing:6px'>" + code + "</p><p><strong>SIMULAÇÃO APENAS:</strong>Código</p><p></p></div>";
       const response = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
