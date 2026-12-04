@@ -1569,8 +1569,15 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", ()
     message.textContent = "Código de demonstração incorreto. Consulte o código apresentado e tente novamente.";
     return;
   }
-  message.textContent = "Vérification simulée réussie — aucune opération bancaire réelle. Aucun compte ni transfert n’est autorisé.";
-  message.style.color = "#16843b";
+  const button = document.getElementById("confirmTransferDemoCode");
+  button.disabled = true;
+  message.textContent = "A verificar a simulação...";
+  message.style.color = "";
+  window.setTimeout(() => {
+    message.textContent = "Vérification simulée réussie — aucune opération bancaire réelle. Aucun compte ni transfert n’est autorisé.";
+    message.style.color = "#16843b";
+    button.disabled = false;
+  }, 5000);
 });
 let transferTimelinePollId = null;
 async function verificarAutorizacaoAcompanhamento() {
