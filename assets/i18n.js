@@ -7,11 +7,13 @@
   };
   const translations = {
     pt: {
+      "Execução da transferência...":"Execução da transferência..."
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN incorreto. Tente novamente ou contacte a Intereuropa",
       "Introduza o código de 6 dígitos":"Introduza o código de 6 dígitos",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação",
       "Número do documento de identificação":"Número do documento de identificação:",},
     en: {
+ "Execução da transferência...":"Transfer execution...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Incorrect PIN. Please try again or contact Intereuropa",
       "Introduza o código de 6 dígitos":"Enter the 6-digit code",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Enter your 6-digit PIN and select Confirm to confirm the operation",
@@ -19,6 +21,7 @@
 "Código PIN intereuropa":"Intereuropa PIN Code"
 },
 de: {
+  "Execução da transferência...":"Überweisung wird ausgeführt...",
   "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Falsche PIN. Bitte versuchen Sie es erneut oder kontaktieren Sie Intereuropa",
   "Introduza o código de 6 dígitos":"Geben Sie den 6-stelligen Code ein",
   "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Geben Sie Ihre 6-stellige PIN ein und wählen Sie „Bestätigen“, um den Vorgang zu bestätigen",
@@ -40,6 +43,7 @@ de: {
       "Finalidade do financiamento":"Verwendungszweck der Finanzierung","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Name der Bank"
     },
     pl: {
+      "Execução da transferência...":"Realizacja przelewu...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Nieprawidłowy PIN. Spróbuj ponownie lub skontaktuj się z Intereuropa",
       "Introduza o código de 6 dígitos":"Wprowadź 6-cyfrowy kod",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Wprowadź swój 6-cyfrowy kod PIN i wybierz „Potwierdź”, aby zatwierdzić operację",
@@ -63,6 +67,7 @@ de: {
       "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku"
     },
     es: {
+      "Execução da transferência...":"Ejecución de la transferencia...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN incorrecto. Inténtelo de nuevo o póngase en contacto con Intereuropa",
       "Introduza o código de 6 dígitos":"Introduzca el código de 6 dígitos",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Introduzca su PIN de 6 dígitos y seleccione «Confirmar» para confirmar la operación",
@@ -85,6 +90,7 @@ de: {
       "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco"
     },
     it: {
+      "Execução da transferência...":"Esecuzione del trasferimento...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN errato. Riprova o contatta Intereuropa",
       "Introduza o código de 6 dígitos":"Inserisci il codice di 6 cifre",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Inserisci il tuo PIN di 6 cifre e seleziona «Conferma» per confermare l'operazione",
@@ -107,6 +113,7 @@ de: {
       "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca"
     },
     el: {
+      "Execução da transferência...":"Εκτέλεση της μεταφοράς...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Λανθασμένο PIN. Δοκιμάστε ξανά ή επικοινωνήστε με την Intereuropa",
       "Introduza o código de 6 dígitos":"Εισαγάγετε τον 6ψήφιο κωδικό",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Εισαγάγετε το 6ψήφιο PIN σας και επιλέξτε «Επιβεβαίωση» για να επιβεβαιώσετε τη συναλλαγή",
@@ -129,6 +136,7 @@ de: {
       "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας"
     },
     sk: {
+      "Execução da transferência...":"Vykonávanie prevodu...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Nesprávny PIN. Skúste to znova alebo kontaktujte Intereuropa",
       "Introduza o código de 6 dígitos":"Zadajte 6-miestny kód",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Zadajte svoj 6-miestny PIN kód a vyberte možnosť „Potvrdiť“ na potvrdenie operácie",
@@ -153,6 +161,7 @@ de: {
       "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase."
     },
     hr: {
+      "Execução da transferência...":"Izvršavanje prijenosa...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Neispravan PIN. Pokušajte ponovno ili kontaktirajte Intereuropa",
       "Introduza o código de 6 dígitos":"Unesite šesteroznamenkasti kod",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Unesite svoj 6-znamenkasti PIN i odaberite „Potvrdi” kako biste potvrdili operaciju",
@@ -175,6 +184,7 @@ de: {
       "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke"
     },
     fr: {
+      "Execução da transferência...":"Exécution du transfert...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Code PIN incorrect. Veuillez réessayer ou contacter Intereuropa",
       "Introduza o código de 6 dígitos":"Saisissez le code à 6 chiffres",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Saisissez votre code PIN à 6 chiffres et sélectionnez « Confirmer » pour confirmer l’opération",
