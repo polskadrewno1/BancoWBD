@@ -139,18 +139,38 @@ Deno.serve(async (req) => {
     const authClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: { user: adminUser }, error: authError } = await authClient.auth.getUser();
-
-    if (authError || !adminUser || adminUser.app_metadata?.role !== "admin") {
-      return json({ error: "Acesso reservado à administração." }, 403);
-    }
+    const { data: { user: sessionUser }, error: authError } = await authClient.auth.getUser();
+    if (authError || !sessionUser) return json({ error: "Sessão não autorizada." }, 401);
 
     const payload = await req.json();
-    const user_id = payload?.user_id;
     const action = payload?.action;
 
+    if (action === "verify_transfer_demo_code") {
+      const code = typeof payload?.code === "string" ? payload.code : "";
+      if (!/^\\d{6}$/.test(code)) return json({ error: "Código inválido." }, 400);
+      const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+      const { data: selfData, error: selfError } = await admin.auth.admin.getUserById(sessionUser.id);
+      if (selfError || !selfData.user) return json({ error: "Cliente não encontrado." }, 404);
+      const meta = selfData.user.app_metadata || {};
+      const expiresAt = Number(meta.intereuropa_transfer_demo_code_expires || 0);
+      const savedHash = meta.intereuropa_transfer_demo_code_hash || "";
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
+      const hash = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+      if (!savedHash || expiresAt < Date.now() || hash !== savedHash) return json({ error: "Código incorreto ou expirado." }, 400);
+      const nextMeta = { ...meta };
+      delete nextMeta.intereuropa_transfer_demo_code_hash;
+      delete nextMeta.intereuropa_transfer_demo_code_expires;
+      const { error: consumeError } = await admin.auth.admin.updateUserById(sessionUser.id, { app_metadata: nextMeta });
+      if (consumeError) throw consumeError;
+      return json({ success: true, simulation_only: true });
+    }
+
+    if (sessionUser.app_metadata?.role !== "admin") return json({ error: "Acesso reservado à administração." }, 403);
+    const adminUser = sessionUser;
+    const user_id = payload?.user_id;
+
     if (typeof user_id !== "string" ||
-        !["approve", "block", "unblock", "confirm_profile_review", "authorize_transfer_timeline"].includes(action)) {
+        !["approve", "block", "unblock", "confirm_profile_review", "authorize_transfer_timeline", "send_transfer_demo_code"].includes(action)) {
       return json({ error: "Ação ou cliente inválido." }, 400);
     }
 
@@ -204,6 +224,34 @@ Deno.serve(async (req) => {
       });
       if (authorizationError) throw authorizationError;
       return json({ success: true, transfer_timeline_authorized: true });
+    }
+    if (action === "send_transfer_demo_code") {
+      const email = target.email || "";
+      if (!email) throw new Error("O cliente não tem um endereço de e-mail.");
+      const random = new Uint32Array(1);
+      crypto.getRandomValues(random);
+      const code = String(random[0] % 1000000).padStart(6, "0");
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
+      const codeHash = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+      const expiresAt = Date.now() + 15 * 60 * 1000;
+      const { error: saveCodeError } = await admin.auth.admin.updateUserById(user_id, {
+        app_metadata: { ...currentMeta, intereuropa_transfer_demo_code_hash: codeHash, intereuropa_transfer_demo_code_expires: expiresAt }
+      });
+      if (saveCodeError) throw saveCodeError;
+      const apiKey = Deno.env.get("BREVO_API_KEY");
+      const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL");
+      const senderName = Deno.env.get("BREVO_SENDER_NAME") || "INTEREUROPA — DEMONSTRAÇÃO";
+      if (!apiKey || !senderEmail) throw new Error("Configuração Brevo incompleta.");
+      const subject = "Código de demonstração — INTEREUROPA (simulação)";
+      const textContent = "O seu código de demonstração é: " + code + "\\n\\nSIMULAÇÃO APENAS: este código não é um PIN, não é uma autenticação bancária e não autoriza nem executa qualquer transferência real. Expira em 15 minutos.";
+      const htmlContent = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2>INTEREUROPA — SIMULAÇÃO</h2><p>O seu código de demonstração é:</p><p style='font-size:28px;font-weight:bold;letter-spacing:6px'>" + code + "</p><p><strong>SIMULAÇÃO APENAS:</strong> este código não é um PIN nem uma autenticação bancária. Não autoriza nem executa qualquer transferência real.</p><p>Expira em 15 minutos.</p></div>";
+      const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
+        body: JSON.stringify({ sender: { name: senderName, email: senderEmail }, to: [{ email }], subject, textContent, htmlContent })
+      });
+      if (!response.ok) throw new Error("Falha no envio do e-mail: " + (await response.text()).slice(0, 400));
+      return json({ success: true, demo_only: true, expires_in_minutes: 15 });
     }
     const currentStatus = currentMeta.intereuropa_status || "active";
 
