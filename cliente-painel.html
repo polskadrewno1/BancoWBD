@@ -1563,7 +1563,7 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", as
     hr:["Pogrešan kod. Upotrijebite prikazani demonstracijski kod.","Provjera simulacije...","Simulacija je završena — nije izvršena stvarna bankovna transakcija."]
   };
   const t = words[lang] || words.pt;
-  if (!/^\\d{6}$/.test(entered)) { message.textContent = t[0]; return; }
+  if (!/^\d{6}$/.test(entered)) { message.textContent = t[0]; return; }
   const button = document.getElementById("confirmTransferDemoCode");
   button.disabled = true;
   message.textContent = t[1];
