@@ -9,8 +9,10 @@
     pt: {
       "Número do documento de identificação":"Número do documento de identificação:",},
     en: {
-      "Número do documento de identificação":"Identification document number:",},
-    de: {
+      "Número do documento de identificação":"Identification document number:",
+"Código PIN intereuropa":"Intereuropa PIN Code"
+},
+de: {
       "Número do documento de identificação":"Ausweisnummer:",
       "Início":"Startseite","Serviços":"Dienstleistungen","Financiamento":"Finanzierung","Área de cliente":"Kundenbereich","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"FINANZIERUNGSLÖSUNGEN","O futuro financeiro começa com uma nova experiência.":"Die finanzielle Zukunft beginnt mit einer neuen Erfahrung.",
