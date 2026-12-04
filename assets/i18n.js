@@ -7,6 +7,7 @@
   };
   const translations = {
     pt: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.",
       "Execução da transferência...":"Execução da transferência...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN incorreto. Tente novamente ou contacte a Intereuropa",
       "Introduza o código de 6 dígitos":"Introduza o código de 6 dígitos",
