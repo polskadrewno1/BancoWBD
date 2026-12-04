@@ -1549,15 +1549,15 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", as
   const lang = localStorage.getItem("intereuropa_language") || "pt";
   const words = {
     pt:["PIN incorreto. Introduza o seu PIN de 6 dígitos","A verificar a simulação...","Simulação concluída — nenhuma operação bancária real foi efetuada."],
-    fr:["PIN incorreto. Introduza o seu PIN de 6 dígitos","Vérification de la simulation...","Simulation terminée — aucune opération bancaire réelle n'a été effectuée."],
-    en:["Incorrect code. Use the displayed demonstration code.","Checking the simulation...","Simulation complete — no real banking operation was performed."],
-    de:["Falscher Code. Verwenden Sie den angezeigten Demonstrationscode.","Simulation wird überprüft...","Simulation abgeschlossen — es wurde kein echter Bankvorgang durchgeführt."],
-    pl:["Nieprawidłowy kod. Użyj wyświetlonego kodu demonstracyjnego.","Sprawdzanie symulacji...","Symulacja zakończona — nie wykonano żadnej rzeczywistej operacji bankowej."],
-    es:["Código incorrecto. Utilice el código de demostración mostrado.","Comprobando la simulación...","Simulación finalizada: no se ha realizado ninguna operación bancaria real."],
-    it:["Codice errato. Utilizzi il codice dimostrativo visualizzato.","Verifica della simulazione...","Simulazione completata — non è stata effettuata alcuna operazione bancaria reale."],
-    el:["Λανθασμένος κωδικός. Χρησιμοποιήστε τον κωδικό επίδειξης που εμφανίζεται.","Έλεγχος προσομοίωσης...","Η προσομοίωση ολοκληρώθηκε — δεν πραγματοποιήθηκε πραγματική τραπεζική συναλλαγή."],
-    sk:["Nesprávny kód. Použite zobrazený demonstračný kód.","Kontrola simulácie...","Simulácia dokončená — nebola vykonaná žiadna skutočná banková operácia."],
-    hr:["Pogrešan kod. Upotrijebite prikazani demonstracijski kod.","Provjera simulacije...","Simulacija je završena — nije izvršena stvarna bankovna transakcija."]
+    fr:["Code PIN incorrect. Veuillez saisir votre code PIN à 6 chiffres","Vérification de la simulation...","Simulation terminée — aucune opération bancaire réelle n'a été effectuée."],
+    en:["Incorrect PIN. Please enter your 6-digit PIN","Checking the simulation...","Simulation complete — no real banking operation was performed."],
+    de:["Falsche PIN. Bitte geben Sie Ihre 6-stellige PIN ein","Simulation wird überprüft...","Simulation abgeschlossen — es wurde kein echter Bankvorgang durchgeführt."],
+    pl:["Nieprawidłowy PIN. Wprowadź 6-cyfrowy kod PIN","Sprawdzanie symulacji...","Symulacja zakończona — nie wykonano żadnej rzeczywistej operacji bankowej."],
+    es:["PIN incorrecto. Introduzca su PIN de 6 dígitos","Comprobando la simulación...","Simulación finalizada: no se ha realizado ninguna operación bancaria real."],
+    it:["PIN errato. Inserisci il tuo PIN di 6 cifre","Verifica della simulazione...","Simulazione completata — non è stata effettuata alcuna operazione bancaria reale."],
+    el:["Λανθασμένο PIN. Εισαγάγετε το 6ψήφιο PIN σας","Έλεγχος προσομοίωσης...","Η προσομοίωση ολοκληρώθηκε — δεν πραγματοποιήθηκε πραγματική τραπεζική συναλλαγή."],
+    sk:["Nesprávny PIN. Zadajte svoj 6-ciferný PIN kód.","Kontrola simulácie...","Simulácia dokončená — nebola vykonaná žiadna skutočná banková operácia."],
+    hr:["Neispravan PIN. Unesite svoj šestocifreni PIN","Provjera simulacije...","Simulacija je završena — nije izvršena stvarna bankovna transakcija."]
   };
   const t = words[lang] || words.pt;
   if (!/^\d{6}$/.test(entered)) { message.textContent = t[0]; return; }
