@@ -473,6 +473,11 @@ document.getElementById("loginForm")
   button.disabled = false;
 
   if (error) {
+    if (/intereuropa_service_unavailable/i.test((error.message || "") + " " + (error.code || ""))) {
+      const lang=localStorage.getItem("intereuropa_language") || new URLSearchParams(window.location.search).get("lang") || "pt";
+      window.location.href="service-indisponible.html?lang="+encodeURIComponent(lang);
+      return;
+    }
     console.error("Erreur Supabase :", error);
 
     // Traduzir especificamente o bloqueio de autenticação do Supabase.
