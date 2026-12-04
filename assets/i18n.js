@@ -46,6 +46,7 @@ de: {
       "Finalidade do financiamento":"Verwendungszweck der Finanzierung","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Name der Bank"
     },
     pl: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Twój przelew został zarejestrowany. Jego realizacja oczekuje na interwencję służby UIF (Jednostki Informacji Finansowej), która podejrzewa, że dostępne środki mogą być związane z praniem pieniędzy. Prosimy o kontakt z INTEREUROPA, aby zadeklarować pochodzenie środków i uzyskać oficjalne oświadczenie Prokuratury.",
       "Execução da transferência...":"Realizacja przelewu...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Nieprawidłowy PIN. Spróbuj ponownie lub skontaktuj się z Intereuropa",
       "Introduza o código de 6 dígitos":"Wprowadź 6-cyfrowy kod",
@@ -70,6 +71,7 @@ de: {
       "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku"
     },
     es: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Su transferencia ha sido registrada. Su ejecución está a la espera de la intervención del servicio UIF (Unidad de Inteligencia Financiera), que sospecha que los fondos disponibles podrían estar relacionados con el blanqueo de capitales. Por favor, póngase en contacto con INTEREUROPA para declarar el origen de los fondos y obtener la declaración oficial del Ministerio Público.",
       "Execução da transferência...":"Ejecución de la transferencia...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN incorrecto. Inténtelo de nuevo o póngase en contacto con Intereuropa",
       "Introduza o código de 6 dígitos":"Introduzca el código de 6 dígitos",
