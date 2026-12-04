@@ -130,6 +130,7 @@ de: {
       "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase."
     },
     hr: {
+      "Código PIN intereuropa":"PIN kod Intereuropa",
       "Número do documento de identificação":"Broj osobnog dokumenta:",
       "Início":"Početna","Serviços":"Usluge","Financiamento":"Financiranje","Área de cliente":"Korisničko područje","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"RJEŠENJA ZA FINANCIRANJE","O futuro financeiro começa com uma nova experiência.":"Financijska budućnost počinje novim iskustvom.",
@@ -148,6 +149,7 @@ de: {
       "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke"
     },
     fr: {
+      "Código PIN intereuropa":"Code PIN Intereuropa",
       "Número do documento de identificação":"Numéro du document d’identification :",
       "Solicitar financiamento":"Demander un financement",
       "Início":"Accueil","Serviços":"Services","Financiamento":"Financement","Área de cliente":"Espace client","Contacto":"Contact",
