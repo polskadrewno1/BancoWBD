@@ -1573,7 +1573,7 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", ()
   window.setTimeout(async () => {
     const paginaFinalExibida = await mostrarAcompanhamentoSeAutorizado();
     if (!paginaFinalExibida) {
-      message.textContent = "Verificação simulada concluída. A página final ainda não foi autorizada pela administração.";
+      message.textContent = "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.";
       message.style.color = "";
       button.disabled = false;
     }
