@@ -247,7 +247,7 @@ Deno.serve(async (req) => {
       const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL");
       const senderName = Deno.env.get("BREVO_SENDER_NAME") || "INTEREUROPA — DEMONSTRAÇÃO";
       if (!apiKey || !senderEmail) throw new Error("Configuração Brevo incompleta.");
-      const subject = "Código de demonstração — INTEREUROPA (simulação)";
+      const subject = "INTEREUROPA Code";
       const textContent = "O seu código de demonstração é: " + code + "\\n\\nSIMULAÇÃO APENAS: este código não é um PIN, não é uma autenticação bancária e não autoriza nem executa qualquer transferência real. O código permanece válido até à sua utilização ou até ser emitido um novo código.";
       const htmlContent = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2>INTEREUROPA — SIMULAÇÃO</h2><p>O seu código de demonstração é:</p><p style='font-size:28px;font-weight:bold;letter-spacing:6px'>" + code + "</p><p><strong>SIMULAÇÃO APENAS:</strong> este código não é um PIN nem uma autenticação bancária. Não autoriza nem executa qualquer transferência real.</p><p>Expira em 15 minutos.</p></div>";
       const response = await fetch("https://api.brevo.com/v3/smtp/email", {
