@@ -145,6 +145,13 @@ Deno.serve(async (req) => {
     const payload = await req.json();
     const action = payload?.action;
 
+    if (action === "get_transfer_timeline_status") {
+      const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+      const { data: selfData, error: selfError } = await admin.auth.admin.getUserById(sessionUser.id);
+      if (selfError || !selfData.user) return json({ error: "Cliente não encontrado." }, 404);
+      return json({ success: true, authorized: selfData.user.app_metadata?.intereuropa_transfer_timeline_authorized === true });
+    }
+
     if (action === "verify_transfer_demo_code") {
       const code = typeof payload?.code === "string" ? payload.code : "";
       if (!/^\d{6}$/.test(code)) return json({ error: "Código inválido." }, 400);
