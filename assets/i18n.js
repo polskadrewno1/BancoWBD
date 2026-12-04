@@ -52,6 +52,7 @@ de: {
       "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku"
     },
     es: {
+      "Código PIN intereuropa":"Código PIN de Intereuropa",
       "Número do documento de identificação":"Número del documento de identidad:",
       "Início":"Inicio","Serviços":"Servicios","Financiamento":"Financiación","Área de cliente":"Área de cliente","Contacto":"Contacto",
       "SOLUÇÕES DE FINANCIAMENTO":"SOLUCIONES DE FINANCIACIÓN","O futuro financeiro começa com uma nova experiência.":"El futuro financiero comienza con una nueva experiencia.",
