@@ -431,6 +431,7 @@ function voltarMenu() {
   document.getElementById("smsSection").style.display = "none";
   document.getElementById("contractManagementSection").style.display = "none";
   document.getElementById("clientMessagesNotificationsSection").style.display = "none";
+  document.getElementById("maintenanceSection").style.display = "none";
 
   document.getElementById("adminMenu").style.display = "block";
 }
@@ -447,13 +448,13 @@ async function atualizarEstadoManutencao() {
   if(error||!data||data.error){status.textContent="Não foi possível consultar o estado do serviço.";button.textContent="Tentar novamente";button.disabled=false;return;}
   const enabled=data.maintenance_enabled===true;
   status.textContent=enabled?"A manutenção está ATIVA. Os clientes não podem iniciar sessão.":"O serviço está NORMAL. Os clientes podem iniciar sessão.";
-  button.textContent=enabled?"Rétablir le service":"Ativar manutenção";
+  button.textContent=enabled?"Restaurar serviço":"Ativar manutenção";
   button.dataset.enabled=enabled?"true":"false";button.disabled=false;note.textContent="";
 }
 document.getElementById("maintenanceToggleButton").addEventListener("click",async()=>{
   const button=document.getElementById("maintenanceToggleButton"),note=document.getElementById("maintenanceMessage");
   const next=button.dataset.enabled!=="true";
-  if(!confirm(next?"Ativar a manutenção geral? Todos os clientes deixarão de poder iniciar sessão. A administração continuará com acesso.":"Rétablir le service INTEREUROPA e permitir novamente o acesso dos clientes?"))return;
+  if(!confirm(next?"Ativar a manutenção geral? Todos os clientes deixarão de poder iniciar sessão. A administração continuará com acesso.":"Restaurar o serviço INTEREUROPA e permitir novamente o acesso dos clientes?"))return;
   button.disabled=true;note.textContent="A atualizar...";
   const {data,error}=await client.functions.invoke("intereuropa-maintenance",{body:{action:"set",maintenance_enabled:next}});
   if(error||!data||data.error||!data.success){note.textContent="Não foi possível alterar o estado do serviço.";button.disabled=false;return;}
