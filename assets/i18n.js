@@ -7,7 +7,7 @@
   };
   const translations = {
     pt: {
-      "Execução da transferência...":"Execução da transferência..."
+      "Execução da transferência...":"Execução da transferência...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN incorreto. Tente novamente ou contacte a Intereuropa",
       "Introduza o código de 6 dígitos":"Introduza o código de 6 dígitos",
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação",
