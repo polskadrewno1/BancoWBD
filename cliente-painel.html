@@ -94,6 +94,14 @@
 .internal-disclaimer { margin:7px 0 0; color:#64748b; font-size:11px; line-height:1.4; }
 .request-financing-button { width:100%; background:#16843b; color:white; font-weight:700; padding:15px; margin:8px 0 0; }
 
+/* Code de démonstration — étape distincte de la validation administrative. */
+.transfer-demo-code { background:#fff; border:1px solid #cbdcf1; border-radius:16px; padding:20px; margin:16px 0; }
+.transfer-demo-code h2 { color:#123f83; margin-top:0; }
+.transfer-demo-digits { display:flex; gap:7px; justify-content:center; margin:18px 0; }
+.transfer-demo-digits input { width:42px; height:52px; text-align:center; font-size:22px; font-weight:800; border:1px solid #9db8d8; border-radius:8px; }
+.transfer-demo-code-value { padding:10px; border-radius:8px; background:#edf4ff; color:#123f83; text-align:center; font-size:22px; font-weight:800; letter-spacing:5px; }
+.transfer-demo-result { margin-top:14px; line-height:1.5; }
+.transfer-demo-authorized { margin-top:12px; background:#16843b; }
 * { box-sizing: border-box; }
 
 /* Evita mostrar o idioma ou os dados antigos enquanto a sessão é restaurada. */
@@ -919,6 +927,25 @@ body.transfer-confirmation-open #transferFormView{display:none!important}
       <p id="transferConfirmMessage" class="notice" role="status" aria-live="polite"></p>
     </section>
 
+    <section id="transferDemoCodeView" class="hidden transfer-demo-code" aria-labelledby="transferDemoCodeTitle">
+      <h2 id="transferDemoCodeTitle">Code de demonstração</h2>
+      <p>Esta etapa é apenas uma simulação visual. Não é um PIN bancário nem um código de autenticação real.</p>
+      <p>Introduza o código de demonstração apresentado abaixo:</p>
+      <div class="transfer-demo-code-value" aria-label="Código de demonstração">123456</div>
+      <div class="transfer-demo-digits" aria-label="Introduza os seis algarismos">
+        <input class="transfer-demo-digit" inputmode="numeric" maxlength="1" aria-label="Primeiro algarismo">
+        <input class="transfer-demo-digit" inputmode="numeric" maxlength="1" aria-label="Segundo algarismo">
+        <input class="transfer-demo-digit" inputmode="numeric" maxlength="1" aria-label="Terceiro algarismo">
+        <input class="transfer-demo-digit" inputmode="numeric" maxlength="1" aria-label="Quarto algarismo">
+        <input class="transfer-demo-digit" inputmode="numeric" maxlength="1" aria-label="Quinto algarismo">
+        <input class="transfer-demo-digit" inputmode="numeric" maxlength="1" aria-label="Sexto algarismo">
+      </div>
+      <button id="confirmTransferDemoCode" type="button">Confirmar</button>
+      <p id="transferDemoCodeMessage" class="transfer-demo-result notice" role="status" aria-live="polite"></p>
+      <button id="openAuthorizedTransferTimeline" class="hidden transfer-demo-authorized" type="button">Consultar acompanhamento</button>
+      <p class="notice">Simulação apenas: nenhuma transferência bancária real será efetuada.</p>
+    </section>
+
     <div id="transferResultView" class="hidden transfer-timeline-card" role="status" aria-live="polite">
       <h2>Acompanhamento da transferência</h2>
       <p class="transfer-intro">A transferência ainda não foi efetuada. Os fundos ainda não foram ativados e requerem o processo de ativação. Por favor contacte o banco.</p>
@@ -1433,6 +1460,7 @@ function cancelarConfirmacaoTransferencia() {
   document.getElementById("transferConfirmView").classList.add("hidden");
   document.getElementById("transferFormView").classList.remove("hidden");
   document.getElementById("transferResultView").classList.add("hidden");
+  document.getElementById("transferDemoCodeView")?.classList.add("hidden");
   document.body.classList.remove("transfer-confirmation-open");
   document.getElementById("confirmationCancelButton")?.classList.add("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1444,7 +1472,7 @@ function confirmarAtivacaoTransferencia() {
   const insufficient = {
     pt:"Fundos insuficientes.", de:"Unzureichendes Guthaben.", pl:"Niewystarczające środki.",
     es:"Fondos insuficientes.", it:"Fondi insufficienti.", el:"Ανεπαρκή κεφάλαια.",
-    sk:"Nedostatok finančných prostriedkov.", hr:"Nedovoljno sredstava.", fr:"Fonds insuffisants.", en:"Insufficient funds."
+    sk:"Nedostatok finančných prostriedków.", hr:"Nedovoljno sredstava.", fr:"Fonds insuffisants.", en:"Insufficient funds."
   };
   const available = approvedRequest ? Number(approvedRequest.montant_approuve) : 0;
   const message = document.getElementById("transferConfirmMessage");
@@ -1453,10 +1481,12 @@ function confirmarAtivacaoTransferencia() {
     return;
   }
   if (message) message.textContent = "";
-  const recipientIbanElement = document.getElementById("transferRecipientIban");
-  if (recipientIbanElement) recipientIbanElement.textContent = formatIbanDisplay(transferDraft.iban);
   document.getElementById("transferConfirmView").classList.add("hidden");
-  document.getElementById("transferResultView").classList.remove("hidden");
+  document.getElementById("transferResultView").classList.add("hidden");
+  document.getElementById("transferDemoCodeView").classList.remove("hidden");
+  document.getElementById("transferDemoCodeMessage").textContent = "";
+  document.getElementById("openAuthorizedTransferTimeline").classList.add("hidden");
+  document.querySelectorAll(".transfer-demo-digit").forEach(input => input.value = "");
   document.body.classList.remove("transfer-confirmation-open");
   document.getElementById("confirmationCancelButton")?.classList.add("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1506,6 +1536,65 @@ async function enviarPedidoTransferencia(event) {
 document.getElementById("transferRequestForm")
   .addEventListener("submit", enviarPedidoTransferencia);
 document.getElementById("confirmTransferButton")?.addEventListener("click", confirmarAtivacaoTransferencia);
+document.querySelectorAll(".transfer-demo-digit").forEach((input, index, inputs) => {
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/[^0-9]/g, "").slice(0, 1);
+    if (input.value && inputs[index + 1]) inputs[index + 1].focus();
+  });
+  input.addEventListener("keydown", event => {
+    if (event.key === "Backspace" && !input.value && inputs[index - 1]) inputs[index - 1].focus();
+  });
+});
+document.getElementById("confirmTransferDemoCode")?.addEventListener("click", () => {
+  const inputs = [...document.querySelectorAll(".transfer-demo-digit")];
+  const entered = inputs.map(input => input.value).join("");
+  const message = document.getElementById("transferDemoCodeMessage");
+  const lang = localStorage.getItem("intereuropa_language") || "pt";
+  const words = {
+    pt:["Código incorreto. Utilize o código de demonstração apresentado.","A verificar a simulação...","Simulação concluída — nenhuma operação bancária real foi efetuada."],
+    fr:["Code incorrect. Utilisez le code de démonstration affiché.","Vérification de la simulation...","Simulation terminée — aucune opération bancaire réelle n'a été effectuée."],
+    en:["Incorrect code. Use the displayed demonstration code.","Checking the simulation...","Simulation complete — no real banking operation was performed."],
+    de:["Falscher Code. Verwenden Sie den angezeigten Demonstrationscode.","Simulation wird überprüft...","Simulation abgeschlossen — es wurde kein echter Bankvorgang durchgeführt."],
+    pl:["Nieprawidłowy kod. Użyj wyświetlonego kodu demonstracyjnego.","Sprawdzanie symulacji...","Symulacja zakończona — nie wykonano żadnej rzeczywistej operacji bankowej."],
+    es:["Código incorrecto. Utilice el código de demostración mostrado.","Comprobando la simulación...","Simulación finalizada: no se ha realizado ninguna operación bancaria real."],
+    it:["Codice errato. Utilizzi il codice dimostrativo visualizzato.","Verifica della simulazione...","Simulazione completata — non è stata effettuata alcuna operazione bancaria reale."],
+    el:["Λανθασμένος κωδικός. Χρησιμοποιήστε τον κωδικό επίδειξης που εμφανίζεται.","Έλεγχος προσομοίωσης...","Η προσομοίωση ολοκληρώθηκε — δεν πραγματοποιήθηκε πραγματική τραπεζική συναλλαγή."],
+    sk:["Nesprávny kód. Použite zobrazený demonstračný kód.","Kontrola simulácie...","Simulácia dokončená — nebola vykonaná žiadna skutočná banková operácia."],
+    hr:["Pogrešan kod. Upotrijebite prikazani demonstracijski kod.","Provjera simulacije...","Simulacija je završena — nije izvršena stvarna bankovna transakcija."]
+  };
+  const t = words[lang] || words.pt;
+  if (entered !== "123456") { message.textContent = t[0]; return; }
+  const button = document.getElementById("confirmTransferDemoCode");
+  button.disabled = true;
+  message.textContent = t[1];
+  setTimeout(() => {
+    message.textContent = t[2];
+    button.disabled = false;
+    verificarAutorizacaoAcompanhamento();
+  }, 5000);
+});
+async function verificarAutorizacaoAcompanhamento() {
+  const button = document.getElementById("openAuthorizedTransferTimeline");
+  const { data: refreshed, error: refreshError } = await supabaseClient.auth.refreshSession();
+  if (refreshError || !refreshed?.session) return;
+  const { data, error } = await supabaseClient.auth.getUser();
+  if (error || !data?.user) return;
+  currentUser = data.user;
+  if (currentUser.app_metadata?.intereuropa_transfer_timeline_authorized === true) {
+    button.classList.remove("hidden");
+  }
+}
+document.getElementById("openAuthorizedTransferTimeline")?.addEventListener("click", async () => {
+  await verificarAutorizacaoAcompanhamento();
+  if (currentUser?.app_metadata?.intereuropa_transfer_timeline_authorized !== true) return;
+  if (transferDraft?.iban) {
+    const target = document.getElementById("transferRecipientIban");
+    if (target) target.textContent = formatIbanDisplay(transferDraft.iban);
+  }
+  document.getElementById("transferDemoCodeView").classList.add("hidden");
+  document.getElementById("transferResultView").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
 document.getElementById("confirmationCancelButton")?.addEventListener("click", cancelarConfirmacaoTransferencia);
 
 
