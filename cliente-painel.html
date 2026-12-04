@@ -1573,6 +1573,8 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", as
     button.disabled = false;
     return;
   }
+  // Após validar o código, não apresentar qualquer mensagem de sucesso/intermédia.
+  message.textContent = "";
   setTimeout(async () => {
     const shown = await mostrarAcompanhamentoSeAutorizado();
     if (!shown) {
