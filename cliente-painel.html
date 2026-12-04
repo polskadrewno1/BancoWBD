@@ -1482,7 +1482,7 @@ function confirmarAtivacaoTransferencia() {
   document.getElementById("transferResultView").classList.add("hidden");
   document.getElementById("transferDemoCodeView").classList.remove("hidden");
   document.getElementById("transferDemoCodeMessage").textContent = "";
-  iniciarVerificacaoAutorizacaoAcompanhamento();
+  // A autorização administrativa só é consultada depois da validação do código enviado por e-mail.
 document.querySelectorAll(".transfer-demo-digit").forEach(input => input.value = "");
   document.body.classList.remove("transfer-confirmation-open");
   document.getElementById("confirmationCancelButton")?.classList.add("hidden");
