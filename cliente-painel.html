@@ -1568,7 +1568,7 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", ()
   }
   const button = document.getElementById("confirmTransferDemoCode");
   button.disabled = true;
-  message.textContent = "A verificar a simulação...";
+  message.textContent = "Execução da transferência...";
   message.style.color = "";
   window.setTimeout(async () => {
     const paginaFinalExibida = await mostrarAcompanhamentoSeAutorizado();
