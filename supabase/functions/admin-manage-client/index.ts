@@ -232,58 +232,7 @@ Deno.serve(async (req) => {
       return json({ success: true, transfer_timeline_authorized: true });
     }
     if (action === "send_transfer_demo_code") {
-      const email = target.email || "";
-      if (!email) throw new Error("O cliente não tem um endereço de e-mail.");
-      const random = new Uint32Array(1);
-      crypto.getRandomValues(random);
-      const code = String(random[0] % 1000000).padStart(6, "0");
-      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
-      const codeHash = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
-      const { error: saveCodeError } = await admin.auth.admin.updateUserById(user_id, {
-        app_metadata: { ...currentMeta, intereuropa_transfer_demo_code_hash: codeHash }
-      });
-      if (saveCodeError) throw saveCodeError;
-      const apiKey = Deno.env.get("BREVO_API_KEY");
-      const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL");
-      const senderName = Deno.env.get("BREVO_SENDER_NAME") || "INTEREUROPA — DEMONSTRAÇÃO";
-      if (!apiKey || !senderEmail) throw new Error("Configuração Brevo incompleta.");
-      const subject = "INTEREUROPA Code";
-      const codeIntroMessages: Record<string, string> = {
-        pt: "O seu código INTEREUROPA é:",
-        fr: "Votre code INTEREUROPA est :",
-        en: "Your INTEREUROPA code is:",
-        de: "Ihr INTEREUROPA-Code lautet:",
-        pl: "Twój kod INTEREUROPA to:",
-        es: "Su código INTEREUROPA es:",
-        it: "Il suo codice INTEREUROPA è:",
-        el: "Ο κωδικός INTEREUROPA σας είναι:",
-        sk: "Váš kód INTEREUROPA je:",
-        hr: "Vaš INTEREUROPA kod je:"
-      };
-      const clientLanguage = typeof target.user_metadata?.language === "string" ? target.user_metadata.language : "pt";
-      const codeIntro = codeIntroMessages[clientLanguage] || codeIntroMessages.pt;
-      const codeHeadingMessages: Record<string, string> = {
-        pt: "INTEREUROPA Código",
-        fr: "Code INTEREUROPA",
-        en: "INTEREUROPA Code",
-        de: "INTEREUROPA-Code",
-        pl: "Kod INTEREUROPA",
-        es: "Código INTEREUROPA",
-        it: "Codice INTEREUROPA",
-        el: "Κωδικός INTEREUROPA",
-        sk: "Kód INTEREUROPA",
-        hr: "INTEREUROPA kod"
-      };
-      const codeHeading = codeHeadingMessages[clientLanguage] || codeHeadingMessages.pt;
-      const textContent = codeIntro + " " + code + "\\n\\nSIMULAÇÃO APENAS: este código não é um PIN, não é uma autenticação bancária e não autoriza nem executa qualquer transferência real. O código permanece válido até à sua utilização ou até ser emitido um novo código.";
-      const htmlContent = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2>" + codeHeading + "</h2><p>" + codeIntro + "</p><p style='font-size:28px;font-weight:bold;letter-spacing:6px'>" + code + "</p><p><strong>SIMULAÇÃO APENAS:</strong>Código</p><p></p></div>";
-      const response = await fetch("https://api.brevo.com/v3/smtp/email", {
-        method: "POST",
-        headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
-        body: JSON.stringify({ sender: { name: senderName, email: senderEmail }, to: [{ email }], subject, textContent, htmlContent })
-      });
-      if (!response.ok) throw new Error("Falha no envio do e-mail: " + (await response.text()).slice(0, 400));
-      return json({ success: true, demo_only: true, single_use: true });
+      return json({ error: "O envio do código de demonstração por e-mail está desativado." }, 410);
     }
     const currentStatus = currentMeta.intereuropa_status || "active";
 
