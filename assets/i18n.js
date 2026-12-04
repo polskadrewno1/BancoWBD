@@ -32,7 +32,6 @@ de: {
     },
     pl: {
   "Código PIN intereuropa":"Kod PIN Intereuropa",
-  "Número do documento de identificação": ...
       "Número do documento de identificação":"Numer dokumentu tożsamości:",
       "Início":"Strona główna","Serviços":"Usługi","Financiamento":"Finansowanie","Área de cliente":"Strefa klienta","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"ROZWIĄZANIA FINANSOWE","O futuro financeiro começa com uma nova experiência.":"Finansowa przyszłość zaczyna się od nowego doświadczenia.",
