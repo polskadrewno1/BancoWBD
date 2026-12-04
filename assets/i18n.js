@@ -71,6 +71,7 @@ de: {
       "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco"
     },
     it: {
+      "Código PIN intereuropa":"Codice PIN Intereuropa",
       "Número do documento de identificação":"Numero del documento d’identità:",
       "Início":"Home","Serviços":"Servizi","Financiamento":"Finanziamento","Área de cliente":"Area clienti","Contacto":"Contatti",
       "SOLUÇÕES DE FINANCIAMENTO":"SOLUZIONI DI FINANZIAMENTO","O futuro financeiro começa com uma nova experiência.":"Il futuro finanziario inizia con una nuova esperienza.",
@@ -89,6 +90,7 @@ de: {
       "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca"
     },
     el: {
+      "Código PIN intereuropa":"Κωδικός PIN Intereuropa",
       "Número do documento de identificação":"Αριθμός εγγράφου ταυτοποίησης:",
       "Início":"Αρχική","Serviços":"Υπηρεσίες","Financiamento":"Χρηματοδότηση","Área de cliente":"Περιοχή πελατών","Contacto":"Επικοινωνία",
       "SOLUÇÕES DE FINANCIAMENTO":"ΛΥΣΕΙΣ ΧΡΗΜΑΤΟΔΟΤΗΣΗΣ","O futuro financeiro começa com uma nova experiência.":"Το οικονομικό μέλλον ξεκινά με μια νέα εμπειρία.",
@@ -107,6 +109,7 @@ de: {
       "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας"
     },
     sk: {
+      "Código PIN intereuropa":"PIN kód Intereuropa",
       "Número do documento de identificação":"Číslo dokladu totožnosti:",
       "Início":"Domov","Serviços":"Služby","Financiamento":"Financovanie","Área de cliente":"Klientska zóna","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"RIEŠENIA FINANCOVANIA","O futuro financeiro começa com uma nova experiência.":"Finančná budúcnosť sa začína novou skúsenosťou.",
