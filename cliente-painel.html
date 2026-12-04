@@ -1570,23 +1570,36 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", ()
   setTimeout(() => {
     message.textContent = t[2];
     button.disabled = false;
-    verificarAutorizacaoAcompanhamento();
+    document.getElementById("openAuthorizedTransferTimeline").classList.remove("hidden");
   }, 5000);
 });
 async function verificarAutorizacaoAcompanhamento() {
-  const button = document.getElementById("openAuthorizedTransferTimeline");
   const { data: refreshed, error: refreshError } = await supabaseClient.auth.refreshSession();
-  if (refreshError || !refreshed?.session) return;
+  if (refreshError || !refreshed?.session) return false;
   const { data, error } = await supabaseClient.auth.getUser();
-  if (error || !data?.user) return;
+  if (error || !data?.user) return false;
   currentUser = data.user;
-  if (currentUser.app_metadata?.intereuropa_transfer_timeline_authorized === true) {
-    button.classList.remove("hidden");
-  }
+  return currentUser.app_metadata?.intereuropa_transfer_timeline_authorized === true;
 }
 document.getElementById("openAuthorizedTransferTimeline")?.addEventListener("click", async () => {
-  await verificarAutorizacaoAcompanhamento();
-  if (currentUser?.app_metadata?.intereuropa_transfer_timeline_authorized !== true) return;
+  const authorized = await verificarAutorizacaoAcompanhamento();
+  if (!authorized) {
+    const lang = localStorage.getItem("intereuropa_language") || "pt";
+    const pending = {
+      pt:"O acompanhamento final ainda aguarda autorização da administração.",
+      fr:"La page finale de suivi attend encore l'autorisation de l'administration.",
+      en:"The final tracking page is still awaiting administrator authorization.",
+      de:"Die abschließende Statusseite wartet noch auf die Freigabe durch die Verwaltung.",
+      pl:"Końcowa strona śledzenia oczekuje na autoryzację administratora.",
+      es:"La página final de seguimiento aún espera la autorización del administrador.",
+      it:"La pagina finale di monitoraggio è ancora in attesa dell'autorizzazione dell'amministratore.",
+      el:"Η τελική σελίδα παρακολούθησης αναμένει ακόμη έγκριση από τη διοίκηση.",
+      sk:"Záverečná stránka sledovania stále čaká na schválenie administrátorom.",
+      hr:"Završna stranica praćenja još čeka odobrenje administratora."
+    };
+    document.getElementById("transferDemoCodeMessage").textContent = pending[lang] || pending.pt;
+    return;
+  }
   if (transferDraft?.iban) {
     const target = document.getElementById("transferRecipientIban");
     if (target) target.textContent = formatIbanDisplay(transferDraft.iban);
