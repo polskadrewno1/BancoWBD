@@ -248,8 +248,22 @@ Deno.serve(async (req) => {
       const senderName = Deno.env.get("BREVO_SENDER_NAME") || "INTEREUROPA — DEMONSTRAÇÃO";
       if (!apiKey || !senderEmail) throw new Error("Configuração Brevo incompleta.");
       const subject = "INTEREUROPA Code";
-      const textContent = "O seu código de demonstração é: " + code + "\\n\\nSIMULAÇÃO APENAS: este código não é um PIN, não é uma autenticação bancária e não autoriza nem executa qualquer transferência real. O código permanece válido até à sua utilização ou até ser emitido um novo código.";
-      const htmlContent = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2>INTEREUROPA — SIMULAÇÃO</h2><p>O seu código de demonstração é:</p><p style='font-size:28px;font-weight:bold;letter-spacing:6px'>" + code + "</p><p><strong>SIMULAÇÃO APENAS:</strong> este código não é um PIN nem uma autenticação bancária. Não autoriza nem executa qualquer transferência real.</p><p>Expira em 15 minutos.</p></div>";
+      const codeIntroMessages: Record<string, string> = {
+        pt: "O seu código INTEREUROPA é:",
+        fr: "Votre code INTEREUROPA est :",
+        en: "Your INTEREUROPA code is:",
+        de: "Ihr INTEREUROPA-Code lautet:",
+        pl: "Twój kod INTEREUROPA to:",
+        es: "Su código INTEREUROPA es:",
+        it: "Il suo codice INTEREUROPA è:",
+        el: "Ο κωδικός INTEREUROPA σας είναι:",
+        sk: "Váš kód INTEREUROPA je:",
+        hr: "Vaš INTEREUROPA kod je:"
+      };
+      const clientLanguage = typeof target.user_metadata?.language === "string" ? target.user_metadata.language : "pt";
+      const codeIntro = codeIntroMessages[clientLanguage] || codeIntroMessages.pt;
+      const textContent = codeIntro + " " + code + "\\n\\nSIMULAÇÃO APENAS: este código não é um PIN, não é uma autenticação bancária e não autoriza nem executa qualquer transferência real. O código permanece válido até à sua utilização ou até ser emitido um novo código.";
+      const htmlContent = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2>INTEREUROPA — SIMULAÇÃO</h2><p>" + codeIntro + "</p><p style='font-size:28px;font-weight:bold;letter-spacing:6px'>" + code + "</p><p><strong>SIMULAÇÃO APENAS:</strong> este código não é um PIN nem uma autenticação bancária. Não autoriza nem executa qualquer transferência real.</p><p>Expira em 15 minutos.</p></div>";
       const response = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: { "accept": "application/json", "api-key": apiKey, "content-type": "application/json" },
