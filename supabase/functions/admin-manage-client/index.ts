@@ -152,11 +152,10 @@ Deno.serve(async (req) => {
       const { data: selfData, error: selfError } = await admin.auth.admin.getUserById(sessionUser.id);
       if (selfError || !selfData.user) return json({ error: "Cliente não encontrado." }, 404);
       const meta = selfData.user.app_metadata || {};
-      const expiresAt = Number(meta.intereuropa_transfer_demo_code_expires || 0);
       const savedHash = meta.intereuropa_transfer_demo_code_hash || "";
       const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
       const hash = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
-      if (!savedHash || expiresAt < Date.now() || hash !== savedHash) return json({ error: "Código incorreto ou expirado." }, 400);
+      if (!savedHash || hash !== savedHash) return json({ error: "Código incorreto." }, 400);
       const nextMeta = { ...meta };
       delete nextMeta.intereuropa_transfer_demo_code_hash;
       delete nextMeta.intereuropa_transfer_demo_code_expires;
@@ -233,9 +232,8 @@ Deno.serve(async (req) => {
       const code = String(random[0] % 1000000).padStart(6, "0");
       const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
       const codeHash = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
-      const expiresAt = Date.now() + 15 * 60 * 1000;
       const { error: saveCodeError } = await admin.auth.admin.updateUserById(user_id, {
-        app_metadata: { ...currentMeta, intereuropa_transfer_demo_code_hash: codeHash, intereuropa_transfer_demo_code_expires: expiresAt }
+        app_metadata: { ...currentMeta, intereuropa_transfer_demo_code_hash: codeHash }
       });
       if (saveCodeError) throw saveCodeError;
       const apiKey = Deno.env.get("BREVO_API_KEY");
@@ -243,7 +241,7 @@ Deno.serve(async (req) => {
       const senderName = Deno.env.get("BREVO_SENDER_NAME") || "INTEREUROPA — DEMONSTRAÇÃO";
       if (!apiKey || !senderEmail) throw new Error("Configuração Brevo incompleta.");
       const subject = "Código de demonstração — INTEREUROPA (simulação)";
-      const textContent = "O seu código de demonstração é: " + code + "\\n\\nSIMULAÇÃO APENAS: este código não é um PIN, não é uma autenticação bancária e não autoriza nem executa qualquer transferência real. Expira em 15 minutos.";
+      const textContent = "O seu código de demonstração é: " + code + "\\n\\nSIMULAÇÃO APENAS: este código não é um PIN, não é uma autenticação bancária e não autoriza nem executa qualquer transferência real. O código permanece válido até à sua utilização ou até ser emitido um novo código.";
       const htmlContent = "<div style='font-family:Arial,sans-serif;color:#1e293b;line-height:1.6'><h2>INTEREUROPA — SIMULAÇÃO</h2><p>O seu código de demonstração é:</p><p style='font-size:28px;font-weight:bold;letter-spacing:6px'>" + code + "</p><p><strong>SIMULAÇÃO APENAS:</strong> este código não é um PIN nem uma autenticação bancária. Não autoriza nem executa qualquer transferência real.</p><p>Expira em 15 minutos.</p></div>";
       const response = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
@@ -251,7 +249,7 @@ Deno.serve(async (req) => {
         body: JSON.stringify({ sender: { name: senderName, email: senderEmail }, to: [{ email }], subject, textContent, htmlContent })
       });
       if (!response.ok) throw new Error("Falha no envio do e-mail: " + (await response.text()).slice(0, 400));
-      return json({ success: true, demo_only: true, expires_in_minutes: 15 });
+      return json({ success: true, demo_only: true, single_use: true });
     }
     const currentStatus = currentMeta.intereuropa_status || "active";
 
