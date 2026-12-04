@@ -1573,16 +1573,12 @@ document.getElementById("confirmTransferDemoCode")?.addEventListener("click", as
     button.disabled = false;
     return;
   }
-  setTimeout(() => {
-    message.textContent = t[2];
-    // Mantém a notificação de confirmação visível durante 1 segundo antes de mudar de página.
-    setTimeout(async () => {
-      const shown = await mostrarAcompanhamentoSeAutorizado();
-      if (!shown) {
-        button.disabled = false;
-        iniciarVerificacaoAutorizacaoAcompanhamento();
-      }
-    }, 1000);
+  setTimeout(async () => {
+    const shown = await mostrarAcompanhamentoSeAutorizado();
+    if (!shown) {
+      button.disabled = false;
+      iniciarVerificacaoAutorizacaoAcompanhamento();
+    }
   }, 5000);
 });
 let transferTimelinePollId = null;
