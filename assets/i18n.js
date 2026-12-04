@@ -7,12 +7,18 @@
   };
   const translations = {
     pt: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação",
+},
       "Número do documento de identificação":"Número do documento de identificação:",},
     en: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Enter your 6-digit PIN and select Confirm to confirm the operation",
+},
       "Número do documento de identificação":"Identification document number:",
 "Código PIN intereuropa":"Intereuropa PIN Code"
 },
 de: {
+  "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Geben Sie Ihre 6-stellige PIN ein und wählen Sie „Bestätigen“, um den Vorgang zu bestätigen",
+},
       "Número do documento de identificação":"Ausweisnummer:","Código PIN intereuropa":"Intereuropa-PIN-Code",
       "Início":"Startseite","Serviços":"Dienstleistungen","Financiamento":"Finanzierung","Área de cliente":"Kundenbereich","Contacto":"Kontakt",
       "SOLUÇÕES DE FINANCIAMENTO":"FINANZIERUNGSLÖSUNGEN","O futuro financeiro começa com uma nova experiência.":"Die finanzielle Zukunft beginnt mit einer neuen Erfahrung.",
@@ -31,6 +37,8 @@ de: {
       "Finalidade do financiamento":"Verwendungszweck der Finanzierung","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Name der Bank"
     },
     pl: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Wprowadź swój 6-cyfrowy kod PIN i wybierz „Potwierdź”, aby zatwierdzić operację",
+},
   "Código PIN intereuropa":"Kod PIN Intereuropa",
       "Número do documento de identificação":"Numer dokumentu tożsamości:",
       "Início":"Strona główna","Serviços":"Usługi","Financiamento":"Finansowanie","Área de cliente":"Strefa klienta","Contacto":"Kontakt",
@@ -51,6 +59,8 @@ de: {
       "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku"
     },
     es: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Introduzca su PIN de 6 dígitos y seleccione «Confirmar» para confirmar la operación",
+},
       "Código PIN intereuropa":"Código PIN de Intereuropa",
       "Número do documento de identificação":"Número del documento de identidad:",
       "Início":"Inicio","Serviços":"Servicios","Financiamento":"Financiación","Área de cliente":"Área de cliente","Contacto":"Contacto",
@@ -70,6 +80,8 @@ de: {
       "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco"
     },
     it: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Inserisci il tuo PIN di 6 cifre e seleziona «Conferma» per confermare l'operazione",
+},
       "Código PIN intereuropa":"Codice PIN Intereuropa",
       "Número do documento de identificação":"Numero del documento d’identità:",
       "Início":"Home","Serviços":"Servizi","Financiamento":"Finanziamento","Área de cliente":"Area clienti","Contacto":"Contatti",
@@ -89,6 +101,8 @@ de: {
       "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca"
     },
     el: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Εισαγάγετε το 6ψήφιο PIN σας και επιλέξτε «Επιβεβαίωση» για να επιβεβαιώσετε τη συναλλαγή",
+},
       "Código PIN intereuropa":"Κωδικός PIN Intereuropa",
       "Número do documento de identificação":"Αριθμός εγγράφου ταυτοποίησης:",
       "Início":"Αρχική","Serviços":"Υπηρεσίες","Financiamento":"Χρηματοδότηση","Área de cliente":"Περιοχή πελατών","Contacto":"Επικοινωνία",
@@ -108,6 +122,8 @@ de: {
       "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας"
     },
     sk: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Zadajte svoj 6-miestny PIN kód a vyberte možnosť „Potvrdiť“ na potvrdenie operácie",
+},
       "Código PIN intereuropa":"PIN kód Intereuropa",
       "Número do documento de identificação":"Číslo dokladu totožnosti:",
       "Início":"Domov","Serviços":"Služby","Financiamento":"Financovanie","Área de cliente":"Klientska zóna","Contacto":"Kontakt",
@@ -129,6 +145,8 @@ de: {
       "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase."
     },
     hr: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Unesite svoj 6-znamenkasti PIN i odaberite „Potvrdi” kako biste potvrdili operaciju",
+},
       "Código PIN intereuropa":"PIN kod Intereuropa",
       "Número do documento de identificação":"Broj osobnog dokumenta:",
       "Início":"Početna","Serviços":"Usluge","Financiamento":"Financiranje","Área de cliente":"Korisničko područje","Contacto":"Kontakt",
@@ -148,6 +166,8 @@ de: {
       "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke"
     },
     fr: {
+      "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Saisissez votre code PIN à 6 chiffres et sélectionnez « Confirmer » pour confirmer l’opération",
+},
       "Código PIN intereuropa":"Code PIN Intereuropa",
       "Número do documento de identificação":"Numéro du document d’identification :",
       "Solicitar financiamento":"Demander un financement",
