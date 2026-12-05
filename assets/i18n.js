@@ -169,6 +169,7 @@ de: {
       "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase."
     },
     hr: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Vaš prijenos je registriran. Njegova realizacija čeka intervenciju službe UIF (Jedinica za financijsko-obavještajne poslove), koja sumnja da bi raspoloživa sredstva mogla biti povezana s pranjem novca. Molimo kontaktirajte INTEREUROPA-u kako biste prijavili podrijetlo sredstava i pribavili službenu izjavu Državnog odvjetništva.",
       "Execução da transferência...":"Izvršavanje prijenosa...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Neispravan PIN. Pokušajte ponovno ili kontaktirajte Intereuropa",
       "Introduza o código de 6 dígitos":"Unesite šesteroznamenkasti kod",
@@ -192,6 +193,7 @@ de: {
       "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke"
     },
     fr: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Votre transfert est enregistré. Son exécution est en attente de l’intervention du service UIF (Unité d’information financière), qui soupçonne que les fonds disponibles pourraient être liés au blanchiment de capitaux. Veuillez contacter INTEREUROPA afin de déclarer l’origine des fonds et d’obtenir la déclaration officielle du ministère public.",
       "Execução da transferência...":"Exécution du transfert...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Code PIN incorrect. Veuillez réessayer ou contacter Intereuropa",
       "Introduza o código de 6 dígitos":"Saisissez le code à 6 chiffres",
