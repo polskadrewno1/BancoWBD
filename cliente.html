@@ -358,6 +358,9 @@ document.getElementById("registerForm")
   const email = document.getElementById("registerEmail").value.trim();
   const password = document.getElementById("registerPassword").value;
 
+  // Um novo registo permite iniciar um novo processo de confirmação.
+  localStorage.removeItem("intereuropa_email_confirmation_link_consumed");
+
   const selectedSignupLanguage =
     localStorage.getItem("intereuropa_language") || "pt";
   const signupRedirectUrl =
@@ -631,10 +634,21 @@ document.getElementById("recoveryForm")
 });
 
 
-// CONFIRMAÇÃO DO E-MAIL: só avançar quando a sessão autenticada existir.
+// CONFIRMAÇÃO DO E-MAIL: aceitar uma única vez neste navegador.
 (async function handleEmailConfirmation() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("auth") !== "confirmed") return;
+
+  const confirmationUsedKey = "intereuropa_email_confirmation_link_consumed";
+
+  // Um link já utilizado não deve voltar a abrir o percurso de confirmação.
+  if (localStorage.getItem(confirmationUsedKey) === "true") {
+    document.documentElement.style.visibility = "hidden";
+    document.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.innerHTML = "";
+    }, { once: true });
+    return;
+  }
 
   const { data, error } = await supabaseClient.auth.getSession();
   if (error || !data.session) {
@@ -642,6 +656,10 @@ document.getElementById("recoveryForm")
     showArea(loginArea);
     return;
   }
+
+  // Marcar antes do redirecionamento para impedir uma segunda utilização.
+  localStorage.setItem(confirmationUsedKey, "true");
+
   const selectedLanguage = params.get("lang") || localStorage.getItem("intereuropa_language") || "pt";
   window.location.replace(
     "inscricao-aguarda-aprovacao.html?lang=" + encodeURIComponent(selectedLanguage)
