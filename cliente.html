@@ -3,6 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Neutraliser silencieusement les liens d’authentification déjà consommés ou expirés. -->
+<script>
+(() => {
+  const query = new URLSearchParams(window.location.search);
+  const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const errorCode = query.get("error_code") || fragment.get("error_code") || "";
+  const errorType = query.get("error") || fragment.get("error") || "";
+  const description = query.get("error_description") || fragment.get("error_description") || "";
+  const inactiveAuthLink =
+    ["otp_expired", "access_denied", "invalid_token", "flow_state_expired"].includes(errorCode) ||
+    (errorType && /access_denied|invalid_token/i.test(errorType)) ||
+    /invalid.*(email|recovery|link|token)|expired.*(email|recovery|link|token)/i.test(description);
+
+  if (inactiveAuthLink) {
+    document.documentElement.style.visibility = "hidden";
+    document.addEventListener("DOMContentLoaded", () => {
+      document.documentElement.innerHTML = "";
+    }, { once: true });
+  }
+})();
+</script>
 <title>INTEREUROPA | Área de cliente</title>
 <link rel="stylesheet" href="style.css">
 
