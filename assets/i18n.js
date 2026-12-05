@@ -95,6 +95,7 @@ de: {
       "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco"
     },
     it: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Il suo trasferimento è stato registrato. La sua esecuzione è in attesa dell’intervento del servizio UIF (Unità di Informazione Finanziaria), che sospetta che i fondi disponibili possano essere collegati al riciclaggio di denaro. La preghiamo di contattare INTEREUROPA per dichiarare l’origine dei fondi e ottenere la dichiarazione ufficiale della Procura della Repubblica.",
       "Execução da transferência...":"Esecuzione del trasferimento...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN errato. Riprova o contatta Intereuropa",
       "Introduza o código de 6 dígitos":"Inserisci il codice di 6 cifre",
@@ -118,6 +119,7 @@ de: {
       "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca"
     },
     el: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Η μεταφορά σας έχει καταχωριστεί. Η εκτέλεσή της αναμένει την παρέμβαση της υπηρεσίας UIF (Μονάδα Χρηματοοικονομικών Πληροφοριών), η οποία υποψιάζεται ότι τα διαθέσιμα κεφάλαια ενδέχεται να σχετίζονται με ξέπλυμα χρήματος. Παρακαλούμε επικοινωνήστε με την INTEREUROPA για να δηλώσετε την προέλευση των κεφαλαίων και να λάβετε την επίσημη δήλωση της Εισαγγελίας.",
       "Execução da transferência...":"Εκτέλεση της μεταφοράς...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Λανθασμένο PIN. Δοκιμάστε ξανά ή επικοινωνήστε με την Intereuropa",
       "Introduza o código de 6 dígitos":"Εισαγάγετε τον 6ψήφιο κωδικό",
@@ -141,6 +143,7 @@ de: {
       "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας"
     },
     sk: {
+      "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Váš prevod bol zaregistrovaný. Jeho vykonanie čaká na zásah služby UIF (Jednotka finančného spravodajstva), ktorá má podozrenie, že dostupné finančné prostriedky môžu súvisieť s praním špinavých peňazí. Kontaktujte, prosím, INTEREUROPA, aby ste deklarovali pôvod finančných prostriedkov a získali oficiálne vyhlásenie prokuratúry.",
       "Execução da transferência...":"Vykonávanie prevodu...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Nesprávny PIN. Skúste to znova alebo kontaktujte Intereuropa",
       "Introduza o código de 6 dígitos":"Zadajte 6-miestny kód",
