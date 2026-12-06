@@ -1984,7 +1984,16 @@ document.getElementById("clientProfileForm")?.addEventListener("submit", async (
   mostrarEtapaPerfil(2);
 });
 
-document.getElementById("continueProfileButton")?.addEventListener("click", () => { if (!perfilDefinitivamenteConfirmado()) mostrarEtapaPerfil(3); });
+document.getElementById("continueProfileButton")?.addEventListener("click", () => {
+  if (perfilDefinitivamenteConfirmado()) return;
+  const requiredProfileImages = ["profileDocumentFront", "profileDocumentBack", "profileSelfie"];
+  const allImagesSelected = requiredProfileImages.every((id) => {
+    const input = document.getElementById(id);
+    return Boolean(input?.files?.[0] && input.files[0].type.startsWith("image/"));
+  });
+  if (!allImagesSelected) return;
+  mostrarEtapaPerfil(3);
+});
 document.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
   if (perfilDefinitivamenteConfirmado()) return;
   localStorage.removeItem("intereuropa_selfie_video_status");
