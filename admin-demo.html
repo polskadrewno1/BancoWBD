@@ -1189,37 +1189,6 @@ async function carregarPedidos() {
 
     card.appendChild(saveButton);
 
-    const deleteButton = document.createElement("button");
-    deleteButton.type = "button";
-    deleteButton.textContent = "Supprimer cette demande";
-    deleteButton.style.background = "#b42318";
-    deleteButton.style.marginTop = "10px";
-    deleteButton.addEventListener("click", async () => {
-      if (!adminUser || adminUser.app_metadata?.role !== "admin") {
-        alert("Acesso não autorizado.");
-        return;
-      }
-      if (!confirm("Confirme a eliminação definitiva apenas deste pedido de financiamento. A conta do cliente e os restantes pedidos não serão eliminados.")) return;
-
-      deleteButton.disabled = true;
-      deleteButton.textContent = "A eliminar...";
-      const { data: deletedRows, error: deleteError } = await client
-        .from("demandes_financement")
-        .delete()
-        .eq("id", pedido.id)
-        .select("id");
-
-      if (deleteError || !deletedRows || deletedRows.length !== 1) {
-        alert("Não foi possível eliminar este pedido: " +
-          (deleteError?.message || "O pedido não foi encontrado ou não foi eliminado."));
-        deleteButton.disabled = false;
-        deleteButton.textContent = "Supprimer cette demande";
-        return;
-      }
-
-      await carregarPedidos();
-    });
-    card.appendChild(deleteButton);
 
     if (pedido.user_id) {
       const timelineButton = document.createElement("button");
@@ -1256,6 +1225,37 @@ async function carregarPedidos() {
       emailCodeButton.title = "Cette fonction de démonstration est désactivée.";
       card.appendChild(emailCodeButton);
     }
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Supprimer cette demande";
+    deleteButton.style.background = "#b42318";
+    deleteButton.style.marginTop = "10px";
+    deleteButton.addEventListener("click", async () => {
+      if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+        alert("Acesso não autorizado.");
+        return;
+      }
+      if (!confirm("Confirme a eliminação definitiva apenas deste pedido de financiamento. A conta do cliente e os restantes pedidos não serão eliminados.")) return;
+
+      deleteButton.disabled = true;
+      deleteButton.textContent = "A eliminar...";
+      const { data: deletedRows, error: deleteError } = await client
+        .from("demandes_financement")
+        .delete()
+        .eq("id", pedido.id)
+        .select("id");
+
+      if (deleteError || !deletedRows || deletedRows.length !== 1) {
+        alert("Não foi possível eliminar este pedido: " +
+          (deleteError?.message || "O pedido não foi encontrado ou não foi eliminado."));
+        deleteButton.disabled = false;
+        deleteButton.textContent = "Supprimer cette demande";
+        return;
+      }
+
+      await carregarPedidos();
+    });
+    card.appendChild(deleteButton);
     requestsList.appendChild(card);
   });
 }
