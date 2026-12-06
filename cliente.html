@@ -100,21 +100,38 @@
   border-radius: 8px;
   font-weight: bold;
 }
+
+.client-site-header { gap: 10px; padding: 14px 5%; }
+.client-site-header .logo { gap: 8px; min-width: 0; }
+.client-site-header .logo img { display: block; width: 72px; height: 44px; object-fit: contain; flex: 0 0 72px; }
+.client-site-header .client-site-brand-copy { min-width: 0; }
+.client-site-header .logo strong { font-size: 18px; line-height: 1.15; white-space: nowrap; }
+.client-site-header .logo small { font-size: 8px; letter-spacing: 1.6px; white-space: nowrap; }
+.client-site-header nav { flex: 0 0 auto; }
+.client-site-header nav a { font-size: 14px; white-space: nowrap; }
+@media (max-width: 420px) {
+  .client-site-header { padding: 12px 4%; }
+  .client-site-header .logo { gap: 6px; }
+  .client-site-header .logo img { width: 64px; height: 40px; flex-basis: 64px; }
+  .client-site-header .logo strong { font-size: 16px; }
+  .client-site-header .logo small { font-size: 7px; letter-spacing: 1.2px; }
+  .client-site-header nav a { font-size: 12px; }
+}
 </style>
 </head>
 
 <body>
 
-<header>
+<header class="client-site-header">
   <div class="logo">
     <img src="assets/intereuropa-ie.svg" alt="Logótipo IE INTEREUROPA.PT">
-    <div>
+    <div class="client-site-brand-copy">
       <strong>INTEREUROPA</strong>
       <small>SOLUÇÕES FINANCEIRAS</small>
     </div>
   </div>
   <nav>
-    <a href="index.html">Página inicial</a>
+    <a href="index.html">Página d’accueil</a>
   </nav>
 </header>
 
