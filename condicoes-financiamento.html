@@ -14,13 +14,31 @@
 .finance-cta{display:block;text-align:center;background:#17447e;color:#fff;text-decoration:none;font-weight:bold;padding:17px 20px;border-radius:9px;margin:24px 0 8px}
 .back-home{display:inline-block;color:#17447e;font-weight:bold;margin-bottom:18px;text-decoration:none}
 @media(max-width:600px){.finance-wrap{padding:16px}.finance-card{padding:22px}}
+
+.finance-site-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 5%; }
+.finance-site-header .logo { display:flex; align-items:center; gap:8px; min-width:0; }
+.finance-site-header .logo img { display:block; width:72px; height:44px; object-fit:contain; flex:0 0 72px; }
+.finance-site-header .finance-brand-copy { min-width:0; }
+.finance-site-header .logo strong { display:block; color:#10284d; font-size:18px; line-height:1.15; white-space:nowrap; }
+.finance-site-header .logo small { display:block; color:#73829a; font-size:8px; letter-spacing:1.6px; white-space:nowrap; }
+.finance-site-header nav { display:flex; align-items:center; gap:16px; flex:0 0 auto; }
+.finance-site-header nav a { font-size:14px; white-space:nowrap; }
+@media(max-width:600px) {
+  .finance-site-header { flex-wrap:wrap; justify-content:flex-start; padding:12px 4%; gap:10px; }
+  .finance-site-header .logo { flex:1 1 100%; gap:6px; }
+  .finance-site-header .logo img { width:64px; height:40px; flex-basis:64px; }
+  .finance-site-header .logo strong { font-size:16px; }
+  .finance-site-header .logo small { font-size:7px; letter-spacing:1.2px; }
+  .finance-site-header nav { width:100%; gap:18px; flex-wrap:wrap; }
+  .finance-site-header nav a { font-size:13px; }
+}
 </style>
 </head>
 <body>
-<header>
+<header class="finance-site-header">
   <div class="logo">
     <img src="assets/intereuropa-ie.svg" alt="Logótipo IE INTEREUROPA.PT">
-    <div><strong>INTEREUROPA</strong><small>SOLUÇÕES FINANCEIRAS</small></div>
+    <div class="finance-brand-copy"><strong>INTEREUROPA</strong><small>SOLUÇÕES FINANCEIRAS</small></div>
   </div>
   <nav><a href="index.html">Página inicial</a><a href="cliente.html#">Área de cliente</a></nav>
 </header>
