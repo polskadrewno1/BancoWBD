@@ -312,8 +312,8 @@ function showArea(area) {
 }
 
 // ABRIR DIRETAMENTE O FORMULÁRIO PEDIDO A PARTIR DA PÁGINA INICIAL
-const initialMode = new URLSearchParams(window.location.search).get("mode");
-if (initialMode === "register") showArea(registerArea);
+const initialParams = new URLSearchParams(window.location.search);
+if (initialParams.has("register") || initialParams.get("mode") === "register") showArea(registerArea);
 if (window.location.href.endsWith("#")) showArea(loginArea);
 if (new URLSearchParams(window.location.search).has("reiniciar")) showArea(recoveryArea);
 
