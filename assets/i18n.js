@@ -4048,6 +4048,66 @@ de: {
     for (const [lang, value] of Object.entries(entries)) translations[lang][source] = value;
   }
 
+
+  // Traductions strictement limitées aux titres, au descriptif,
+  // au menu principal, à ses huit boutons et aux messages de session admin.
+  const adminDashboardTranslations = {
+    "PAINEL DE ADMINISTRAÇÃO": {
+      en:"ADMINISTRATION PANEL",de:"ADMINISTRATIONSBEREICH",pl:"PANEL ADMINISTRACYJNY",es:"PANEL DE ADMINISTRACIÓN",it:"PANNELLO DI AMMINISTRAZIONE",el:"ΠΙΝΑΚΑΣ ΔΙΑΧΕΙΡΙΣΗΣ",sk:"ADMINISTRAČNÝ PANEL",hr:"ADMINISTRATORSKA PLOČA",fr:"PANNEAU D’ADMINISTRATION"
+    },
+    "Gestão de pedidos": {
+      en:"Request management",de:"Antragsverwaltung",pl:"Zarządzanie wnioskami",es:"Gestión de solicitudes",it:"Gestione delle richieste",el:"Διαχείριση αιτημάτων",sk:"Správa žiadostí",hr:"Upravljanje zahtjevima",fr:"Gestion des demandes"
+    },
+    "Consulte e acompanhe os pedidos de financiamento recebidos.": {
+      en:"Review and track received financing requests.",de:"Eingegangene Finanzierungsanträge einsehen und verfolgen.",pl:"Przeglądaj otrzymane wnioski o finansowanie i śledź ich status.",es:"Consulte y haga seguimiento de las solicitudes de financiación recibidas.",it:"Consulta e monitora le richieste di finanziamento ricevute.",el:"Εξετάστε και παρακολουθήστε τα αιτήματα χρηματοδότησης που έχουν ληφθεί.",sk:"Prezerajte si prijaté žiadosti o financovanie a sledujte ich stav.",hr:"Pregledajte zaprimljene zahtjeve za financiranje i pratite njihov status.",fr:"Consultez et suivez les demandes de financement reçues."
+    },
+    "Menu de administração": {
+      en:"Administration menu",de:"Administrationsmenü",pl:"Menu administracyjne",es:"Menú de administración",it:"Menu di amministrazione",el:"Μενού διαχείρισης",sk:"Administrátorská ponuka",hr:"Administratorski izbornik",fr:"Menu d’administration"
+    },
+    "1 — Criar conta de cliente": {
+      en:"1 — Create client account",de:"1 — Kundenkonto erstellen",pl:"1 — Utwórz konto klienta",es:"1 — Crear cuenta de cliente",it:"1 — Crea account cliente",el:"1 — Δημιουργία λογαριασμού πελάτη",sk:"1 — Vytvoriť klientsky účet",hr:"1 — Izraditi korisnički račun",fr:"1 — Créer un compte client"
+    },
+    "2 — Clientes registados": {
+      en:"2 — Registered clients",de:"2 — Registrierte Kunden",pl:"2 — Zarejestrowani klienci",es:"2 — Clientes registrados",it:"2 — Clienti registrati",el:"2 — Εγγεγραμμένοι πελάτες",sk:"2 — Registrovaní klienti",hr:"2 — Registrirani klijenti",fr:"2 — Clients inscrits"
+    },
+    "3 — Pedidos de financiamento": {
+      en:"3 — Financing requests",de:"3 — Finanzierungsanträge",pl:"3 — Wnioski o finansowanie",es:"3 — Solicitudes de financiación",it:"3 — Richieste di finanziamento",el:"3 — Αιτήματα χρηματοδότησης",sk:"3 — Žiadosti o financovanie",hr:"3 — Zahtjevi za financiranje",fr:"3 — Demandes de financement"
+    },
+    "4 — Registar pedido de financiamento para cliente": {
+      en:"4 — Register a financing request for a client",de:"4 — Finanzierungsantrag für einen Kunden erfassen",pl:"4 — Zarejestruj wniosek o finansowanie dla klienta",es:"4 — Registrar una solicitud de financiación para un cliente",it:"4 — Registra una richiesta di finanziamento per un cliente",el:"4 — Καταχώριση αιτήματος χρηματοδότησης για πελάτη",sk:"4 — Zaregistrovať žiadosť o financovanie pre klienta",hr:"4 — Zabilježiti zahtjev za financiranje za klijenta",fr:"4 — Enregistrer une demande de financement pour un client"
+    },
+    "5 — Gestão de contratos": {
+      en:"5 — Contract management",de:"5 — Vertragsverwaltung",pl:"5 — Zarządzanie umowami",es:"5 — Gestión de contratos",it:"5 — Gestione dei contratti",el:"5 — Διαχείριση συμβάσεων",sk:"5 — Správa zmlúv",hr:"5 — Upravljanje ugovorima",fr:"5 — Gestion des contrats"
+    },
+    "6 — Envio Manual de SMS": {
+      en:"6 — Manual SMS sending",de:"6 — SMS manuell senden",pl:"6 — Ręczna wysyłka SMS",es:"6 — Envío manual de SMS",it:"6 — Invio manuale di SMS",el:"6 — Χειροκίνητη αποστολή SMS",sk:"6 — Manuálne odoslanie SMS",hr:"6 — Ručno slanje SMS poruka",fr:"6 — Envoi manuel de SMS"
+    },
+    "7 — Mensagens e notificações dos clientes": {
+      en:"7 — Client messages and notifications",de:"7 — Kundennachrichten und Benachrichtigungen",pl:"7 — Wiadomości i powiadomienia klientów",es:"7 — Mensajes y notificaciones de clientes",it:"7 — Messaggi e notifiche dei clienti",el:"7 — Μηνύματα και ειδοποιήσεις πελατών",sk:"7 — Správy a oznámenia klientov",hr:"7 — Poruke i obavijesti klijenata",fr:"7 — Messages et notifications des clients"
+    },
+    "8 — Manutenção geral do serviço": {
+      en:"8 — General service maintenance",de:"8 — Allgemeine Dienstwartung",pl:"8 — Ogólna konserwacja usługi",es:"8 — Mantenimiento general del servicio",it:"8 — Manutenzione generale del servizio",el:"8 — Γενική συντήρηση υπηρεσίας",sk:"8 — Všeobecná údržba služby",hr:"8 — Opće održavanje usluge",fr:"8 — Maintenance générale du service"
+    },
+    "A verificar a sessão...": {
+      en:"Checking session...",de:"Sitzung wird überprüft...",pl:"Sprawdzanie sesji...",es:"Verificando la sesión...",it:"Verifica della sessione...",el:"Έλεγχος συνεδρίας...",sk:"Overuje sa relácia...",hr:"Provjera sesije...",fr:"Vérification de la session..."
+    },
+    "A carregar...": {
+      en:"Loading...",de:"Wird geladen...",pl:"Ładowanie...",es:"Cargando...",it:"Caricamento...",el:"Φόρτωση...",sk:"Načítava sa...",hr:"Učitavanje...",fr:"Chargement..."
+    },
+    "Administrador autenticado:": {
+      en:"Authenticated administrator:",de:"Authentifizierter Administrator:",pl:"Uwierzytelniony administrator:",es:"Administrador autenticado:",it:"Amministratore autenticato:",el:"Πιστοποιημένος διαχειριστής:",sk:"Autentifikovaný administrátor:",hr:"Autentificirani administrator:",fr:"Administrateur authentifié :"
+    },
+    "A sessão de administração está ativa.": {
+      en:"The administration session is active.",de:"Die Administrationssitzung ist aktiv.",pl:"Sesja administracyjna jest aktywna.",es:"La sesión de administración está activa.",it:"La sessione di amministrazione è attiva.",el:"Η συνεδρία διαχείρισης είναι ενεργή.",sk:"Administrátorská relácia je aktívna.",hr:"Administratorska sesija je aktivna.",fr:"La session d’administration est active."
+    },
+    "Terminar sessão": {
+      en:"Sign out",de:"Abmelden",pl:"Wyloguj się",es:"Cerrar sesión",it:"Esci",el:"Αποσύνδεση",sk:"Odhlásiť sa",hr:"Odjava",fr:"Se déconnecter"
+    }
+  };
+  for (const [source, entries] of Object.entries(adminDashboardTranslations)) {
+    for (const [lang, value] of Object.entries(entries)) translations[lang][source] = value;
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
   } else {
