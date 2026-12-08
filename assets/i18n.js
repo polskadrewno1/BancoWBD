@@ -1662,7 +1662,7 @@ de: {
     en: {
       "Activation du virement en attente":"Transfer activation pending",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"The transfer has not yet been executed. The funds are therefore not yet available in the beneficiary's account.",
-      "Pedido simulado":"Simulated request",
+      "Transferência registada":"Transfer recorded",
       "Demande enregistrée":"Simulated request",
       "Examen de la demande":"Request review",
       "Activation en attente":"Activation pending",
@@ -1676,7 +1676,7 @@ de: {
     pt: {
       "Activation du virement en attente":"Ativação da transferência pendente",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"A transferência ainda não foi executada. Por isso, os fundos ainda não estão disponíveis na conta do beneficiário.",
-      "Demande enregistrée":"Pedido registado",
+      "Transferência registada":"Transferência registada",
       "Examen de la demande":"Análise do pedido",
       "Activation en attente":"Ativação pendente",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"A transferência ainda não foi ativada. O beneficiário pode contactar a INTEREUROPA.PT para conhecer os procedimentos necessários.",
@@ -1687,7 +1687,7 @@ de: {
     de: {
       "Activation du virement en attente":"Überweisungsaktivierung ausstehend",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"Die Überweisung wurde noch nicht ausgeführt. Daher sind die Gelder noch nicht auf dem Konto des Begünstigten verfügbar.",
-      "Demande enregistrée":"Antrag registriert",
+      "Transferência registada":"Überweisung registriert",
       "Examen de la demande":"Prüfung des Antrags",
       "Activation en attente":"Aktivierung ausstehend",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"Die Überweisung ist noch nicht aktiviert. Der Begünstigte kann INTEREUROPA.PT kontaktieren, um sich über die erforderlichen Schritte zu informieren.",
@@ -1698,7 +1698,7 @@ de: {
     pl: {
       "Activation du virement en attente":"Oczekiwanie na aktywację przelewu",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"Przelew nie został jeszcze zrealizowany. Środki nie są więc jeszcze dostępne na rachunku odbiorcy.",
-      "Demande enregistrée":"Wniosek zarejestrowany",
+      "Transferência registada":"Przelew zarejestrowany",
       "Examen de la demande":"Rozpatrywanie wniosku",
       "Activation en attente":"Oczekiwanie na aktywację",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"Przelew nie został jeszcze aktywowany. Odbiorca może skontaktować się z INTEREUROPA.PT, aby poznać wymagane formalności.",
@@ -1709,7 +1709,7 @@ de: {
     es: {
       "Activation du virement en attente":"Activación de la transferencia pendiente",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"La transferencia todavía no se ha ejecutado. Por lo tanto, los fondos aún no están disponibles en la cuenta del beneficiario.",
-      "Demande enregistrée":"Solicitud registrada",
+      "Transferência registada":"Transferencia registrada",
       "Examen de la demande":"Revisión de la solicitud",
       "Activation en attente":"Activación pendiente",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"La transferencia aún no está activada. El beneficiario puede ponerse en contacto con INTEREUROPA.PT para conocer los trámites necesarios.",
@@ -1720,7 +1720,7 @@ de: {
     it: {
       "Activation du virement en attente":"Attivazione del bonifico in attesa",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"Il trasferimento non è ancora stato eseguito. Pertanto, i fondi non sono ancora disponibili sul conto del beneficiario.",
-      "Demande enregistrée":"Richiesta registrata",
+      "Transferência registada":"Trasferimento registrato",
       "Examen de la demande":"Esame della richiesta",
       "Activation en attente":"Attivazione in attesa",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"Il trasferimento non è ancora attivato. Il beneficiario può contattare INTEREUROPA.PT per conoscere le procedure necessarie.",
@@ -1731,7 +1731,7 @@ de: {
     el: {
       "Activation du virement en attente":"Εκκρεμεί η ενεργοποίηση της μεταφοράς",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"Η μεταφορά δεν έχει εκτελεστεί ακόμη. Επομένως, τα χρήματα δεν είναι ακόμη διαθέσιμα στον λογαριασμό του δικαιούχου.",
-      "Demande enregistrée":"Το αίτημα καταχωρίστηκε",
+      "Transferência registada":"Η μεταφορά καταχωρίστηκε",
       "Examen de la demande":"Εξέταση του αιτήματος",
       "Activation en attente":"Εκκρεμεί η ενεργοποίηση",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"Η μεταφορά δεν έχει ενεργοποιηθεί ακόμη. Ο δικαιούχος μπορεί να επικοινωνήσει με την INTEREUROPA.PT για να ενημερωθεί σχετικά με τις απαραίτητες διαδικασίες.",
@@ -1742,7 +1742,7 @@ de: {
     sk: {
       "Activation du virement en attente":"Čaká sa na aktiváciu prevodu",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"Prevod ešte nebol vykonaný. Finančné prostriedky preto zatiaľ nie sú dostupné na účte príjemcu.",
-      "Demande enregistrée":"Žiadosť bola zaregistrovaná",
+      "Transferência registada":"Prevod bol zaznamenaný",
       "Examen de la demande":"Posúdenie žiadosti",
       "Activation en attente":"Čaká sa na aktiváciu",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"Prevod ešte nie je aktivovaný. Príjemca môže kontaktovať INTEREUROPA.PT a zistiť potrebné postupy.",
@@ -1753,7 +1753,7 @@ de: {
     hr: {
       "Activation du virement en attente":"Aktivacija prijenosa na čekanju",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"Prijenos još nije izvršen. Stoga sredstva još nisu dostupna na računu primatelja.",
-      "Demande enregistrée":"Zahtjev je zaprimljen",
+      "Transferência registada":"Prijenos je evidentiran",
       "Examen de la demande":"Pregled zahtjeva",
       "Activation en attente":"Aktivacija na čekanju",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"Prijenos još nije aktiviran. Primatelj može kontaktirati INTEREUROPA.PT kako bi saznao potrebne postupke.",
@@ -1764,7 +1764,7 @@ de: {
     fr: {
       "Activation du virement en attente":"Activation du virement en attente",
       "Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.":"Le transfert n'est pas encore exécuté. Les fonds ne sont donc pas encore disponibles sur le compte du bénéficiaire.",
-      "Demande enregistrée":"Demande enregistrée",
+      "Transferência registada":"Transfert enregistré",
       "Examen de la demande":"Examen de la demande",
       "Activation en attente":"Activation en attente",
       "Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.":"Le transfert n'est pas encore activé. Le bénéficiaire peut contacter INTEREUROPA.PT pour connaître les démarches nécessaires.",
