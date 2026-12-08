@@ -1792,7 +1792,36 @@ de: {
     Object.assign(translations[lang], clientTransferStatusTranslations[lang] || {});
     Object.assign(translations[lang], clientTransferPageTranslations[lang] || {});
   }
-
+  Object.assign(translations.pt, {
+    "Contratar um empréstimo":"Contratar um empréstimo"
+  });
+  Object.assign(translations.en, {
+    "Contratar um empréstimo":"Take out a loan"
+  });
+  Object.assign(translations.de, {
+    "Contratar um empréstimo":"Einen Kredit aufnehmen"
+  });
+  Object.assign(translations.pl, {
+    "Contratar um empréstimo":"Zaciągnąć pożyczkę"
+  });
+  Object.assign(translations.es, {
+    "Contratar um empréstimo":"Contratar un préstamo"
+  });
+  Object.assign(translations.it, {
+    "Contratar um empréstimo":"Richiedere un prestito"
+  });
+  Object.assign(translations.el, {
+    "Contratar um empréstimo":"Σύναψη δανείου"
+  });
+  Object.assign(translations.sk, {
+    "Contratar um empréstimo":"Zobrať si úver"
+  });
+  Object.assign(translations.hr, {
+    "Contratar um empréstimo":"Ugovoriti zajam"
+  });
+  Object.assign(translations.fr, {
+    "Contratar um empréstimo":"Contracter un prêt"
+  });
   Object.assign(translations.en, {
     "Início":"Home","Serviços":"Services","Financiamento":"Financing","Área de cliente":"Client area","Contacto":"Contact",
     "SOLUÇÕES DE FINANCIAMENTO":"FINANCING SOLUTIONS","O futuro financeiro começa com uma nova experiência.":"The financial future begins with a new experience.",
