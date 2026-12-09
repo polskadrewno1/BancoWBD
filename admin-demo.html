@@ -1022,6 +1022,40 @@ async function carregarClientes() {
         "Desbloquear este cliente e reativar o acesso à conta?");
     }
 
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Eliminar conta";
+    deleteButton.style.background = "#b42318";
+    deleteButton.style.marginTop = "14px";
+    deleteButton.addEventListener("click", async () => {
+      const confirmation = confirm(
+        "ATENÇÃO: pretende eliminar definitivamente a conta de " +
+        (clientData.email || clientData.nome || "este cliente") +
+        "? Esta ação elimina também as três fotografias, o vídeo de identificação e os dados associados. Não pode ser anulada."
+      );
+      if (!confirmation) return;
+      const secondConfirmation = confirm(
+        "Confirma definitivamente a eliminação desta conta e dos respetivos documentos?"
+      );
+      if (!secondConfirmation) return;
+      deleteButton.disabled = true;
+      deleteButton.textContent = "A eliminar conta...";
+      const { data: result, error: actionError } = await client.functions.invoke(
+        "admin-manage-client",
+        { body: { user_id: clientData.id, action: "delete_client_account" } }
+      );
+      if (actionError || result?.error || !result?.success) {
+        alert("Não foi possível eliminar a conta: " +
+          (result?.error || actionError?.message || "Erro desconhecido."));
+        deleteButton.disabled = false;
+        deleteButton.textContent = "Eliminar conta";
+        return;
+      }
+      alert("A conta e os documentos de identificação foram eliminados.");
+      await carregarClientes();
+    });
+    actions.appendChild(deleteButton);
+
     card.appendChild(actions);
     clientsList.appendChild(card);
   }
