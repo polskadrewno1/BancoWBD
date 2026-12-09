@@ -168,22 +168,39 @@ Deno.serve(async (req) => {
       return json({ success: true });
     }
 
+    if (action === "save_profile_video") {
+      const encoded = payload?.video;
+      if (typeof encoded !== "string" || encoded.length < 100 || encoded.length > 28_000_000) return json({ error: "Vídeo inválido ou demasiado grande." }, 400);
+      const binary = atob(encoded);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      if (bytes.length > 20 * 1024 * 1024) return json({ error: "O vídeo excede o limite permitido." }, 400);
+      const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+      const path = sessionUser.id + "/selfie-video.webm";
+      const { error: uploadError } = await admin.storage.from("intereuropa-private-identity").upload(path, bytes, { contentType: "video/webm", upsert: true });
+      if (uploadError) throw uploadError;
+      const { error: saveError } = await admin.from("intereuropa_profile_documents").upsert({ user_id: sessionUser.id, video_path: path, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+      if (saveError) throw saveError;
+      return json({ success: true });
+    }
+
     if (action === "list_profile_documents") {
       if (sessionUser.app_metadata?.role !== "admin") return json({ error: "Acesso reservado à administração." }, 403);
       const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
-      const { data: rows, error: rowsError } = await admin.from("intereuropa_profile_documents").select("user_id,front_path,back_path,selfie_path,submitted_at").order("submitted_at", { ascending: false }).limit(200);
+      const { data: rows, error: rowsError } = await admin.from("intereuropa_profile_documents").select("user_id,front_path,back_path,selfie_path,video_path,submitted_at").order("submitted_at", { ascending: false }).limit(200);
       if (rowsError) throw rowsError;
       const documents = [];
       for (const row of rows || []) {
         const { data: userData } = await admin.auth.admin.getUserById(row.user_id);
         const bucket = admin.storage.from("intereuropa-private-identity");
-        const [front, back, selfie] = await Promise.all([
+        const [front, back, selfie, video] = await Promise.all([
           bucket.createSignedUrl(row.front_path, 300),
           bucket.createSignedUrl(row.back_path, 300),
-          bucket.createSignedUrl(row.selfie_path, 300)
+          bucket.createSignedUrl(row.selfie_path, 300),
+          row.video_path ? bucket.createSignedUrl(row.video_path, 300) : Promise.resolve({ data: { signedUrl: "" }, error: null })
         ]);
-        if (front.error || back.error || selfie.error) continue;
-        documents.push({ user_id: row.user_id, email: userData?.user?.email || "", submitted_at: row.submitted_at, front_url: front.data.signedUrl, back_url: back.data.signedUrl, selfie_url: selfie.data.signedUrl });
+        if (front.error || back.error || selfie.error || video.error) continue;
+        documents.push({ user_id: row.user_id, email: userData?.user?.email || "", submitted_at: row.submitted_at, front_url: front.data.signedUrl, back_url: back.data.signedUrl, selfie_url: selfie.data.signedUrl, video_url: video.data.signedUrl || null });
       }
       return json({ success: true, documents });
     }
