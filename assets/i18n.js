@@ -4185,6 +4185,24 @@ de: {
     Object.assign(translations[language], entries);
   }
 
+
+  // Traduction ciblée de la phrase précédant le taux de 3 % dans la section TAEG.
+  const taegRateLeadTranslations = {
+    pt: "A taxa de juro anual (TAEG) é definida em",
+    en: "The annual interest rate (APR) is set at",
+    de: "Der jährliche Zinssatz (effektiver Jahreszins) beträgt",
+    pl: "Roczna stopa oprocentowania (RRSO) wynosi",
+    es: "El tipo de interés anual (TAE) se fija en",
+    it: "Il tasso di interesse annuo (TAEG) è fissato al",
+    el: "Το ετήσιο επιτόκιο (ΣΕΠΕ) ορίζεται στο",
+    sk: "Ročná úroková sadzba (RPMN) je stanovená na",
+    hr: "Godišnja kamatna stopa (EKS) određena je na",
+    fr: "Le taux d’intérêt annuel (TAEG) est fixé à"
+  };
+  for (const [language, value] of Object.entries(taegRateLeadTranslations)) {
+    translations[language]["A taxa de juro anual (TAEG) é definida em"] = value;
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
   } else {
