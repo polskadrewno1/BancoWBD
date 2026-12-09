@@ -145,6 +145,49 @@ Deno.serve(async (req) => {
     const payload = await req.json();
     const action = payload?.action;
 
+    if (action === "save_profile_documents") {
+      const userId = sessionUser.id;
+      const imageFields = [["front", payload?.front, "front.jpg"], ["back", payload?.back, "back.jpg"], ["selfie", payload?.selfie, "selfie.jpg"]] as const;
+      const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+      const paths: Record<string, string> = {};
+      for (const [key, encoded, filename] of imageFields) {
+        if (typeof encoded !== "string" || encoded.length < 100 || encoded.length > 7_000_000) return json({ error: "Imagem inválida ou demasiado grande." }, 400);
+        const binary = atob(encoded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        if (bytes.length > 5 * 1024 * 1024 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff) return json({ error: "Formato de imagem inválido." }, 400);
+        const path = userId + "/" + filename;
+        const { error: uploadError } = await admin.storage.from("intereuropa-private-identity").upload(path, bytes, { contentType: "image/jpeg", upsert: true });
+        if (uploadError) throw uploadError;
+        paths[key] = path;
+      }
+      const { error: saveError } = await admin.from("intereuropa_profile_documents").upsert({
+        user_id: userId, front_path: paths.front, back_path: paths.back, selfie_path: paths.selfie, submitted_at: new Date().toISOString(), updated_at: new Date().toISOString()
+      }, { onConflict: "user_id" });
+      if (saveError) throw saveError;
+      return json({ success: true });
+    }
+
+    if (action === "list_profile_documents") {
+      if (sessionUser.app_metadata?.role !== "admin") return json({ error: "Acesso reservado à administração." }, 403);
+      const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+      const { data: rows, error: rowsError } = await admin.from("intereuropa_profile_documents").select("user_id,front_path,back_path,selfie_path,submitted_at").order("submitted_at", { ascending: false }).limit(200);
+      if (rowsError) throw rowsError;
+      const documents = [];
+      for (const row of rows || []) {
+        const { data: userData } = await admin.auth.admin.getUserById(row.user_id);
+        const bucket = admin.storage.from("intereuropa-private-identity");
+        const [front, back, selfie] = await Promise.all([
+          bucket.createSignedUrl(row.front_path, 300),
+          bucket.createSignedUrl(row.back_path, 300),
+          bucket.createSignedUrl(row.selfie_path, 300)
+        ]);
+        if (front.error || back.error || selfie.error) continue;
+        documents.push({ user_id: row.user_id, email: userData?.user?.email || "", submitted_at: row.submitted_at, front_url: front.data.signedUrl, back_url: back.data.signedUrl, selfie_url: selfie.data.signedUrl });
+      }
+      return json({ success: true, documents });
+    }
+
     if (action === "get_transfer_timeline_status") {
       const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
       const { data: selfData, error: selfError } = await admin.auth.admin.getUserById(sessionUser.id);
