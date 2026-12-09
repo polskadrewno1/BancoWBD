@@ -149,8 +149,24 @@ Deno.serve(async (req) => {
       const userId = sessionUser.id;
       const imageFields = [["front", payload?.front, "front.jpg"], ["back", payload?.back, "back.jpg"], ["selfie", payload?.selfie, "selfie.jpg"]] as const;
       const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
-      const paths: Record<string, string> = {};
-      for (const [key, encoded, filename] of imageFields) {
+      const { data: existing, error: existingError } = await admin
+        .from("intereuropa_profile_documents")
+        .select("front_path,back_path,selfie_path")
+        .eq("user_id", userId)
+        .maybeSingle();
+      if (existingError) throw existingError;
+      const paths: Record<string, string | null> = {
+        front: existing?.front_path || null,
+        back: existing?.back_path || null,
+        selfie: existing?.selfie_path || null
+      };
+      const supplied = imageFields.filter(([, encoded]) => encoded !== null && encoded !== undefined);
+      if (!supplied.length) return json({ error: "Selecione pelo menos uma fotografia para substituir." }, 400);
+      const suppliedKeys = new Set(supplied.map(([key]) => key));
+      if ((!paths.front && !suppliedKeys.has("front")) || (!paths.back && !suppliedKeys.has("back")) || (!paths.selfie && !suppliedKeys.has("selfie"))) {
+        return json({ error: "Para a primeira gravação, envie as três fotografias de identificação." }, 400);
+      }
+      for (const [key, encoded, filename] of supplied) {
         if (typeof encoded !== "string" || encoded.length < 100 || encoded.length > 7_000_000) return json({ error: "Imagem inválida ou demasiado grande." }, 400);
         const binary = atob(encoded);
         const bytes = new Uint8Array(binary.length);
@@ -161,8 +177,9 @@ Deno.serve(async (req) => {
         if (uploadError) throw uploadError;
         paths[key] = path;
       }
+      const now = new Date().toISOString();
       const { error: saveError } = await admin.from("intereuropa_profile_documents").upsert({
-        user_id: userId, front_path: paths.front, back_path: paths.back, selfie_path: paths.selfie, submitted_at: new Date().toISOString(), updated_at: new Date().toISOString()
+        user_id: userId, front_path: paths.front, back_path: paths.back, selfie_path: paths.selfie, submitted_at: now, updated_at: now
       }, { onConflict: "user_id" });
       if (saveError) throw saveError;
       return json({ success: true });
