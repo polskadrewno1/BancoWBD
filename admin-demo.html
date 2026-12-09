@@ -658,6 +658,9 @@ async function carregarDocumentosIdentidade() {
     list.textContent = "Ainda não existem documentos enviados.";
     return;
   }
+  const sessionResult = await client.auth.getSession();
+  const accessToken = sessionResult.data?.session?.access_token;
+  if (!accessToken) { list.textContent = "Sessão administrativa expirada. Inicie sessão novamente."; return; }
   data.documents.forEach(item => {
     const row = document.createElement("article");
     row.className = "request";
@@ -673,25 +676,47 @@ async function carregarDocumentosIdentidade() {
     summary.style.cssText = "cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:#e8f0fa;color:#17447e;font-size:22px;list-style:none;";
     const media = document.createElement("div");
     media.style.cssText = "padding-top:14px;";
-    [["Documento — frente", item.front_url], ["Documento — verso", item.back_url], ["Fotografia selfie", item.selfie_url]].forEach(([label, url]) => {
-      const title = document.createElement("p"); title.textContent = label;
-      const image = document.createElement("img"); image.src = url; image.alt = label; image.loading = "lazy";
-      image.style.cssText = "display:block;width:100%;max-width:420px;height:auto;max-height:420px;object-fit:contain;border:1px solid #dbe3ec;border-radius:8px;margin:8px 0 18px;background:#f8fafc;";
-      media.append(title, image);
+    const objectUrls = [];
+    const loadMedia = async (kind, label, isVideo = false) => {
+      const title = document.createElement("p"); title.textContent = label; media.appendChild(title);
+      const element = isVideo ? document.createElement("video") : document.createElement("img");
+      if (isVideo) { element.controls = true; element.preload = "metadata"; }
+      else { element.alt = label; element.loading = "lazy"; }
+      element.style.cssText = isVideo
+        ? "display:block;width:100%;max-width:420px;border-radius:8px;margin:8px 0 18px;background:#111;"
+        : "display:block;width:100%;max-width:420px;height:auto;max-height:420px;object-fit:contain;border:1px solid #dbe3ec;border-radius:8px;margin:8px 0 18px;background:#f8fafc;";
+      media.appendChild(element);
+      try {
+        const response = await fetch(SUPABASE_URL + "/functions/v1/admin-manage-client", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY, "Authorization": "Bearer " + accessToken },
+          body: JSON.stringify({ action: "get_profile_media", user_id: item.user_id, media: kind })
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const url = URL.createObjectURL(await response.blob());
+        objectUrls.push(url);
+        element.src = url;
+      } catch (_) {
+        element.replaceWith(Object.assign(document.createElement("p"), { textContent: "Não foi possível carregar: " + label }));
+      }
+    };
+    details.addEventListener("toggle", async () => {
+      if (details.open && !details.dataset.loaded) {
+        details.dataset.loaded = "true";
+        await loadMedia("front", "Documento — frente");
+        await loadMedia("back", "Documento — verso");
+        await loadMedia("selfie", "Fotografia selfie");
+        if (item.video_path) await loadMedia("video", "Vídeo selfie — 10 segundos", true);
+        else { const pending = document.createElement("p"); pending.textContent = "Vídeo ainda não enviado."; media.appendChild(pending); }
+        const date = document.createElement("p"); date.textContent = "Enviado em: " + new Date(item.submitted_at).toLocaleString(); media.appendChild(date);
+      }
+      if (!details.open && objectUrls.length) {
+        objectUrls.forEach(url => URL.revokeObjectURL(url));
+        objectUrls.length = 0;
+        details.dataset.loaded = "";
+        media.replaceChildren();
+      }
     });
-    const videoTitle = document.createElement("p"); videoTitle.textContent = "Vídeo selfie — 10 segundos";
-    media.appendChild(videoTitle);
-    if (item.video_url) {
-      const video = document.createElement("video");
-      video.src = item.video_url; video.controls = true; video.preload = "metadata";
-      video.style.cssText = "display:block;width:100%;max-width:420px;border-radius:8px;margin:8px 0 18px;background:#111;";
-      media.appendChild(video);
-    } else {
-      const pending = document.createElement("p"); pending.textContent = "Vídeo ainda não enviado.";
-      media.appendChild(pending);
-    }
-    const date = document.createElement("p"); date.textContent = "Enviado em: " + new Date(item.submitted_at).toLocaleString();
-    media.appendChild(date);
     details.append(summary, media);
     row.append(email, details);
     list.appendChild(row);
