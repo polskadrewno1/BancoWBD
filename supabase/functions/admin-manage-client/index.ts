@@ -238,10 +238,10 @@ Deno.serve(async (req) => {
         const { data: userData } = await admin.auth.admin.getUserById(row.user_id);
         const bucket = admin.storage.from("intereuropa-private-identity");
         const [front, back, selfie, video] = await Promise.all([
-          bucket.createSignedUrl(row.front_path, 300),
-          bucket.createSignedUrl(row.back_path, 300),
-          bucket.createSignedUrl(row.selfie_path, 300),
-          row.video_path ? bucket.createSignedUrl(row.video_path, 300) : Promise.resolve({ data: { signedUrl: "" }, error: null })
+          bucket.createSignedUrl(row.front_path, 3600),
+          bucket.createSignedUrl(row.back_path, 3600),
+          bucket.createSignedUrl(row.selfie_path, 3600),
+          row.video_path ? bucket.createSignedUrl(row.video_path, 3600) : Promise.resolve({ data: { signedUrl: "" }, error: null })
         ]);
         if (front.error || back.error || selfie.error || video.error) continue;
         documents.push({ user_id: row.user_id, email: userData?.user?.email || "", submitted_at: row.submitted_at, front_url: front.data.signedUrl, back_url: back.data.signedUrl, selfie_url: selfie.data.signedUrl, video_url: video.data.signedUrl || null });
