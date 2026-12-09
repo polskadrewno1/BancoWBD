@@ -194,6 +194,8 @@ footer {
     </button>
 
     <button class="menu-button" type="button" onclick="abrirGestaoManutencao()">8 — Manutenção geral do serviço</button>
+
+    <button class="menu-button" type="button" onclick="abrirDocumentosIdentidade()">9 — Fotografias de identificação</button>
   </div>
 
   <button id="logoutButton" type="button">
@@ -354,6 +356,13 @@ footer {
   <div id="adminClientNotificationsList"></div>
 </section>
 
+<section class="card" id="identityDocumentsSection" style="display:none;">
+  <button class="back-button" type="button" onclick="voltarMenu()">← Voltar ao menu</button>
+  <h2>Fotografias de identificação</h2>
+  <button id="refreshIdentityDocumentsButton" type="button">Atualizar</button>
+  <div id="identityDocumentsList"></div>
+</section>
+
 <section class="card" id="requestsSection" style="display:none;">
 
   <button class="back-button" type="button" onclick="voltarMenu()">
@@ -418,6 +427,7 @@ function mostrarSecao(id) {
   document.getElementById("contractManagementSection").style.display = "none";
   document.getElementById("clientMessagesNotificationsSection").style.display = "none";
   document.getElementById("maintenanceSection").style.display = "none";
+  document.getElementById("identityDocumentsSection").style.display = "none";
   document.getElementById("adminMenu").style.display = "none";
 
   document.getElementById(id).style.display = "block";
@@ -432,6 +442,7 @@ function voltarMenu() {
   document.getElementById("contractManagementSection").style.display = "none";
   document.getElementById("clientMessagesNotificationsSection").style.display = "none";
   document.getElementById("maintenanceSection").style.display = "none";
+  document.getElementById("identityDocumentsSection").style.display = "none";
 
   document.getElementById("adminMenu").style.display = "block";
 }
@@ -627,6 +638,49 @@ async function carregarNotificacoesClientes() {
   });
 }
 
+async function abrirDocumentosIdentidade() {
+  mostrarSecao("identityDocumentsSection");
+  await carregarDocumentosIdentidade();
+}
+async function carregarDocumentosIdentidade() {
+  const list = document.getElementById("identityDocumentsList");
+  list.replaceChildren();
+  if (!adminUser || adminUser.app_metadata?.role !== "admin") {
+    list.textContent = "Acesso não autorizado.";
+    return;
+  }
+  const { data, error } = await client.functions.invoke("admin-manage-client", { body: { action: "list_profile_documents" } });
+  if (error || data?.error || !data?.success) {
+    list.textContent = "Não foi possível carregar as fotografias.";
+    return;
+  }
+  if (!Array.isArray(data.documents) || !data.documents.length) {
+    list.textContent = "Ainda não existem fotografias enviadas.";
+    return;
+  }
+  data.documents.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "request";
+    const heading = document.createElement("h3");
+    heading.textContent = item.email || item.user_id;
+    card.appendChild(heading);
+    [["Frente do documento", item.front_url], ["Verso do documento", item.back_url], ["Fotografia selfie", item.selfie_url]].forEach(([label, url]) => {
+      const title = document.createElement("p");
+      title.textContent = label;
+      const image = document.createElement("img");
+      image.src = url;
+      image.alt = label;
+      image.loading = "lazy";
+      image.style.cssText = "display:block;width:100%;max-width:420px;height:auto;max-height:420px;object-fit:contain;border:1px solid #dbe3ec;border-radius:8px;margin:8px 0 18px;background:#f8fafc;";
+      card.append(title, image);
+    });
+    const date = document.createElement("p");
+    date.textContent = "Enviado em: " + new Date(item.submitted_at).toLocaleString();
+    card.appendChild(date);
+    list.appendChild(card);
+  });
+}
+document.getElementById("refreshIdentityDocumentsButton")?.addEventListener("click", carregarDocumentosIdentidade);
 document.getElementById("adminSendMessageButton")?.addEventListener("click", enviarMensagemCliente);
 document.getElementById("refreshClientNotificationsButton")?.addEventListener("click", carregarNotificacoesClientes);
 
