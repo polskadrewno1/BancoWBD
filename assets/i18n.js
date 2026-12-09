@@ -4137,6 +4137,54 @@ de: {
     for (const [lang, value] of Object.entries(entries)) translations[lang][source] = value;
   }
 
+
+  // Traductions ciblées de la section « Reembolso » dans les conditions de financement.
+  const repaymentSectionTranslations = {
+    pt: {
+      "4. Reembolso": "4. Reembolso",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo."
+    },
+    en: {
+      "4. Reembolso": "4. Repayment",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Repayment conditions are described in accordance with the amortization schedule of the loan agreement."
+    },
+    de: {
+      "4. Reembolso": "4. Rückzahlung",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Die Rückzahlungsbedingungen richten sich nach dem Tilgungsplan des Darlehensvertrags."
+    },
+    pl: {
+      "4. Reembolso": "4. Spłata",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Warunki spłaty są określone zgodnie z harmonogramem spłat umowy pożyczki."
+    },
+    es: {
+      "4. Reembolso": "4. Amortización",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Las condiciones de amortización se describen de acuerdo con el plan de amortización del contrato de préstamo."
+    },
+    it: {
+      "4. Reembolso": "4. Rimborso",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Le condizioni di rimborso sono descritte in base al piano di ammortamento del contratto di prestito."
+    },
+    el: {
+      "4. Reembolso": "4. Αποπληρωμή",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Οι όροι αποπληρωμής περιγράφονται σύμφωνα με το πρόγραμμα αποπληρωμής της σύμβασης δανείου."
+    },
+    sk: {
+      "4. Reembolso": "4. Splácanie",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Podmienky splácania sú uvedené v súlade so splátkovým kalendárom zmluvy o úvere."
+    },
+    hr: {
+      "4. Reembolso": "4. Otplata",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Uvjeti otplate opisani su u skladu s planom otplate iz ugovora o zajmu."
+    },
+    fr: {
+      "4. Reembolso": "4. Remboursement",
+      "As condições de reembolso são descritas de acordo com o plano de amortização do contrato de empréstimo.": "Les conditions de remboursement sont décrites conformément au plan d’amortissement du contrat de prêt."
+    }
+  };
+  for (const [language, entries] of Object.entries(repaymentSectionTranslations)) {
+    Object.assign(translations[language], entries);
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
   } else {
