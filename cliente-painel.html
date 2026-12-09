@@ -2029,6 +2029,46 @@ document.getElementById("startFaceVideoButton")?.addEventListener("click", () =>
   localStorage.setItem("intereuropa_profile_step","3");
   window.location.href = "video-selfie.html";
 });
+async function enviarVideoSelfieGuardado() {
+  if (localStorage.getItem("intereuropa_selfie_video_status") !== "pending" || localStorage.getItem("intereuropa_selfie_video_uploaded") === "1") return;
+  try {
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open("intereuropa-profile-media", 1);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    const blob = await new Promise((resolve, reject) => {
+      const tx = db.transaction("media", "readonly");
+      const req = tx.objectStore("media").get("selfie-video");
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    db.close();
+    if (!(blob instanceof Blob) || !blob.size) return;
+    if (blob.size > 20 * 1024 * 1024) throw new Error("O vídeo excede o limite permitido.");
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let binary = "";
+    for (let offset = 0; offset < bytes.length; offset += 0x8000) binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+    const { data, error } = await supabaseClient.functions.invoke("admin-manage-client", { body: { action: "save_profile_video", video: btoa(binary) } });
+    if (error || data?.error || !data?.success) throw new Error(data?.error || error?.message || "Falha no envio.");
+    localStorage.setItem("intereuropa_selfie_video_uploaded", "1");
+    const cleanDb = await new Promise((resolve, reject) => {
+      const req = indexedDB.open("intereuropa-profile-media", 1);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    await new Promise((resolve, reject) => {
+      const tx = cleanDb.transaction("media", "readwrite");
+      tx.objectStore("media").delete("selfie-video");
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+    cleanDb.close();
+  } catch (error) {
+    console.error("Falha ao enviar vídeo selfie:", error);
+    alert("Não foi possível enviar o vídeo selfie. Verifique a ligação e tente novamente.");
+  }
+}
 function atualizarEstadoVideoSelfie() {
   const pending = localStorage.getItem("intereuropa_selfie_video_status") === "pending";
   const step = Number(localStorage.getItem("intereuropa_profile_step") || "1");
@@ -2036,7 +2076,7 @@ function atualizarEstadoVideoSelfie() {
     mostrarResumoPerfil();
   }
 }
-window.addEventListener("pageshow", atualizarEstadoVideoSelfie);
+window.addEventListener("pageshow", () => { atualizarEstadoVideoSelfie(); enviarVideoSelfieGuardado(); });
 document.getElementById("profileBackButton")?.addEventListener("click", () => fecharDemoPanel());
 
 async function iniciarPagina() {
