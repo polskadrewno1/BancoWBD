@@ -288,7 +288,7 @@ Deno.serve(async (req) => {
     const user_id = payload?.user_id;
 
     if (typeof user_id !== "string" ||
-        !["approve", "block", "unblock", "confirm_profile_review", "authorize_transfer_timeline", "send_transfer_demo_code"].includes(action)) {
+        !["approve", "block", "unblock", "confirm_profile_review", "authorize_transfer_timeline", "send_transfer_demo_code", "delete_client_account"].includes(action)) {
       return json({ error: "Ação ou cliente inválido." }, 400);
     }
 
@@ -303,6 +303,41 @@ Deno.serve(async (req) => {
 
     if (target.app_metadata?.role === "admin") {
       throw new Error("Não é permitido alterar uma conta de administração.");
+    }
+
+    if (action === "delete_client_account") {
+      // Remove apenas os ficheiros da pasta privada correspondente ao UUID do cliente.
+      const bucket = admin.storage.from("intereuropa-private-identity");
+      const folder = user_id;
+      let offset = 0;
+      const pageSize = 100;
+      const paths: string[] = [];
+      while (true) {
+        const { data: files, error: listError } = await bucket.list(folder, {
+          limit: pageSize,
+          offset,
+          sortBy: { column: "name", order: "asc" }
+        });
+        if (listError) throw listError;
+        const entries = files || [];
+        for (const entry of entries) {
+          if (entry.name && !entry.id) {
+            throw new Error("Foi encontrada uma subpasta inesperada; a eliminação foi interrompida por segurança.");
+          }
+          if (entry.name) paths.push(folder + "/" + entry.name);
+        }
+        if (entries.length < pageSize) break;
+        offset += entries.length;
+      }
+      for (let i = 0; i < paths.length; i += 100) {
+        const { error: removeError } = await bucket.remove(paths.slice(i, i + 100));
+        if (removeError) throw removeError;
+      }
+      const { error: deleteError } = await admin.auth.admin.deleteUser(user_id);
+      if (deleteError) {
+        throw new Error("Os ficheiros privados foram eliminados, mas a conta não pôde ser eliminada. " + deleteError.message);
+      }
+      return json({ success: true, account_deleted: true, identity_files_deleted: paths.length });
     }
 
     if (action === "confirm_profile_review") {
