@@ -2065,8 +2065,7 @@ async function enviarVideoSelfieGuardado() {
     });
     cleanDb.close();
   } catch (error) {
-    console.error("Falha ao enviar vídeo selfie:", error);
-    alert("Não foi possível enviar o vídeo selfie. Verifique a ligação e tente novamente.");
+    console.error("Falha ao enviar vídeo selfie; o envio ficará pendente para uma nova tentativa:", error);
   }
 }
 function atualizarEstadoVideoSelfie() {
@@ -2216,8 +2215,9 @@ document.title = clientTitleName
       if (reviewInsertError) console.error("Falha ao enviar a notificação para a administração:", reviewInsertError);
     }
   }
-  // Envoie la vidéo après restauration et validation de la session client.
-  await enviarVideoSelfieGuardado();
+  // L'envoi de la vidéo se fait après l'ouverture de l'espace client,
+  // sans ralentir l'affichage ni bloquer l'initialisation.
+  window.setTimeout(() => { void enviarVideoSelfieGuardado(); }, 0);
 }
 
 async function terminarSessao() {
