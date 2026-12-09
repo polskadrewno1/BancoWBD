@@ -9,12 +9,11 @@ body{background:#f3f6fb;margin:0;font-family:Arial,sans-serif;color:#183252}
 h1{color:#10284d;font-size:29px;margin:10px 0}.status{display:inline-block;background:#fff4d6;color:#805b00;padding:10px 18px;border-radius:22px;font-weight:bold;margin:14px 0 20px}
 p{line-height:1.65;color:#5b6d83}.disclaimer{background:#f1f5fa;border-radius:12px;padding:16px;font-size:13px;margin-top:24px}
 a.button{display:inline-block;background:#17447e;color:#fff;text-decoration:none;padding:14px 24px;border-radius:9px;font-weight:bold;margin-top:22px}
-header{padding:18px;background:#fff;border-bottom:1px solid #e3e9f1}.language{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px}.language img{width:28px;height:28px}
-select{padding:8px;border:1px solid #d6dfeb;border-radius:8px;color:#183252}
+header{padding:18px;background:#fff;border-bottom:1px solid #e3e9f1}
 @media(max-width:520px){.notice-card{padding:28px 18px}.notice-wrap{margin:22px auto}h1{font-size:25px}}
 </style></head><body>
 <header><div class="brand"><img src="assets/intereuropa-ie.svg" alt="INTEREUROPA"><div><strong>INTEREUROPA.PT</strong><small>SOLUÇÕES FINANCEIRAS</small></div></div>
-<div class="language"><select id="lang" aria-label="Idioma"><option value="pt">Português</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option><option value="it">Italiano</option><option value="el">Ελληνικά</option><option value="sk">Slovenčina</option><option value="hr">Hrvatski</option><option value="fr">Français</option><option value="en">English</option></select></div></header>
+</header>
 <main class="notice-wrap"><section class="notice-card"><div class="illustration" aria-hidden="true">✓</div><h1 data-t="title">O seu pedido foi recebido</h1><div class="status" data-t="status">Estado: Em espera de análise</div>
 <p data-t="body">Recebemos o seu pedido de financiamento. A nossa equipa deverá analisar as informações enviadas. Se necessário, entraremos em contacto através dos dados fornecidos.</p>
 <div class="disclaimer" data-t="disclaimer">Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.</div>
@@ -33,5 +32,5 @@ fr:{title:"Votre demande a bien été reçue",status:"Statut : En attente d’ex
 en:{title:"Your request has been received",status:"Status: Awaiting review",body:"We have received your financing request. Our team will review the information submitted. If necessary, we will contact you using the details provided.",disclaimer:"Any decision is subject to an individual assessment and the terms communicated before any contract is signed. If approved, the financing may be made available as soon as possible.",home:"Back to the home page"}};
 const params=new URLSearchParams(location.search);const lang=T[params.get("lang")]?params.get("lang"):"pt";document.documentElement.lang=({pt:"pt-PT",de:"de-DE",pl:"pl-PL",es:"es-ES",it:"it-IT",el:"el-GR",sk:"sk-SK",hr:"hr-HR",fr:"fr-FR",en:"en"})[lang];document.getElementById("lang").value=lang;
 function applyLang(l){document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState({}, "",u);document.querySelector(".button").href="index.html?lang="+l}
-document.getElementById("lang").addEventListener("change",e=>applyLang(e.target.value));applyLang(lang);
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[lang][e.dataset.t]);
 </script></body></html>
