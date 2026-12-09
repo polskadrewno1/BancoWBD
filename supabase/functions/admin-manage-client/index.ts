@@ -161,7 +161,10 @@ Deno.serve(async (req) => {
         selfie: existing?.selfie_path || null
       };
       const supplied = imageFields.filter(([, encoded]) => encoded !== null && encoded !== undefined);
-      if (!supplied.length) return json({ error: "Selecione pelo menos uma fotografia para substituir." }, 400);
+      if (!supplied.length) {
+        if (paths.front && paths.back && paths.selfie) return json({ success: true, unchanged: true });
+        return json({ error: "Para a primeira gravação, envie as três fotografias de identificação." }, 400);
+      }
       const suppliedKeys = new Set(supplied.map(([key]) => key));
       if ((!paths.front && !suppliedKeys.has("front")) || (!paths.back && !suppliedKeys.has("back")) || (!paths.selfie && !suppliedKeys.has("selfie"))) {
         return json({ error: "Para a primeira gravação, envie as três fotografias de identificação." }, 400);
