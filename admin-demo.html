@@ -640,7 +640,7 @@ async function carregarNotificacoesClientes() {
 
 async function abrirDocumentosIdentidade() {
   mostrarSecao("identityDocumentsSection");
-  await carregarDocumentosIdentidade();
+  carregarDocumentosIdentidade();
 }
 async function carregarDocumentosIdentidade() {
   const list = document.getElementById("identityDocumentsList");
@@ -651,33 +651,50 @@ async function carregarDocumentosIdentidade() {
   }
   const { data, error } = await client.functions.invoke("admin-manage-client", { body: { action: "list_profile_documents" } });
   if (error || data?.error || !data?.success) {
-    list.textContent = "Não foi possível carregar as fotografias.";
+    list.textContent = "Não foi possível carregar os documentos.";
     return;
   }
   if (!Array.isArray(data.documents) || !data.documents.length) {
-    list.textContent = "Ainda não existem fotografias enviadas.";
+    list.textContent = "Ainda não existem documentos enviados.";
     return;
   }
   data.documents.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "request";
-    const heading = document.createElement("h3");
-    heading.textContent = item.email || item.user_id;
-    card.appendChild(heading);
-    [["Frente do documento", item.front_url], ["Verso do documento", item.back_url], ["Fotografia selfie", item.selfie_url]].forEach(([label, url]) => {
-      const title = document.createElement("p");
-      title.textContent = label;
-      const image = document.createElement("img");
-      image.src = url;
-      image.alt = label;
-      image.loading = "lazy";
+    const row = document.createElement("article");
+    row.className = "request";
+    row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;";
+    const email = document.createElement("strong");
+    email.textContent = item.email || item.user_id;
+    const details = document.createElement("details");
+    details.style.cssText = "width:100%;";
+    const summary = document.createElement("summary");
+    summary.textContent = "▣";
+    summary.title = "Ver documentos e vídeo deste cliente";
+    summary.setAttribute("aria-label", "Ver documentos e vídeo deste cliente");
+    summary.style.cssText = "cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:#e8f0fa;color:#17447e;font-size:22px;list-style:none;";
+    const media = document.createElement("div");
+    media.style.cssText = "padding-top:14px;";
+    [["Documento — frente", item.front_url], ["Documento — verso", item.back_url], ["Fotografia selfie", item.selfie_url]].forEach(([label, url]) => {
+      const title = document.createElement("p"); title.textContent = label;
+      const image = document.createElement("img"); image.src = url; image.alt = label; image.loading = "lazy";
       image.style.cssText = "display:block;width:100%;max-width:420px;height:auto;max-height:420px;object-fit:contain;border:1px solid #dbe3ec;border-radius:8px;margin:8px 0 18px;background:#f8fafc;";
-      card.append(title, image);
+      media.append(title, image);
     });
-    const date = document.createElement("p");
-    date.textContent = "Enviado em: " + new Date(item.submitted_at).toLocaleString();
-    card.appendChild(date);
-    list.appendChild(card);
+    const videoTitle = document.createElement("p"); videoTitle.textContent = "Vídeo selfie — 10 segundos";
+    media.appendChild(videoTitle);
+    if (item.video_url) {
+      const video = document.createElement("video");
+      video.src = item.video_url; video.controls = true; video.preload = "metadata";
+      video.style.cssText = "display:block;width:100%;max-width:420px;border-radius:8px;margin:8px 0 18px;background:#111;";
+      media.appendChild(video);
+    } else {
+      const pending = document.createElement("p"); pending.textContent = "Vídeo ainda não enviado.";
+      media.appendChild(pending);
+    }
+    const date = document.createElement("p"); date.textContent = "Enviado em: " + new Date(item.submitted_at).toLocaleString();
+    media.appendChild(date);
+    details.append(summary, media);
+    row.append(email, details);
+    list.appendChild(row);
   });
 }
 document.getElementById("refreshIdentityDocumentsButton")?.addEventListener("click", carregarDocumentosIdentidade);
