@@ -1984,15 +1984,44 @@ document.getElementById("clientProfileForm")?.addEventListener("submit", async (
   mostrarEtapaPerfil(2);
 });
 
-document.getElementById("continueProfileButton")?.addEventListener("click", () => {
+async function prepararImagemIdentidade(file) {
+  if (!file || !file.type.startsWith("image/")) throw new Error("Imagem inválida.");
+  const sourceUrl = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = sourceUrl;
+    await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
+    const scale = Math.min(1, 1800 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.78));
+    if (!blob || blob.size > 5 * 1024 * 1024) throw new Error("A imagem excede o tamanho permitido.");
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let binary = "";
+    for (let offset = 0; offset < bytes.length; offset += 0x8000) binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+    return btoa(binary);
+  } finally { URL.revokeObjectURL(sourceUrl); }
+}
+document.getElementById("continueProfileButton")?.addEventListener("click", async () => {
   if (perfilDefinitivamenteConfirmado()) return;
+  const button = document.getElementById("continueProfileButton");
   const requiredProfileImages = ["profileDocumentFront", "profileDocumentBack", "profileSelfie"];
-  const allImagesSelected = requiredProfileImages.every((id) => {
-    const input = document.getElementById(id);
-    return Boolean(input?.files?.[0] && input.files[0].type.startsWith("image/"));
-  });
-  if (!allImagesSelected) return;
-  mostrarEtapaPerfil(3);
+  const files = requiredProfileImages.map(id => document.getElementById(id)?.files?.[0]);
+  if (!files.every(file => Boolean(file && file.type.startsWith("image/")))) return;
+  button.disabled = true;
+  try {
+    const [front, back, selfie] = await Promise.all(files.map(prepararImagemIdentidade));
+    const { data, error } = await supabaseClient.functions.invoke("admin-manage-client", {
+      body: { action: "save_profile_documents", front, back, selfie }
+    });
+    if (error || data?.error || !data?.success) throw new Error(data?.error || error?.message || "Falha no envio.");
+    mostrarEtapaPerfil(3);
+  } catch (error) {
+    console.error("Falha ao guardar documentos de identificação:", error);
+    alert("Não foi possível enviar as fotografias. Verifique a ligação e tente novamente.");
+  } finally { button.disabled = false; }
 });
 document.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
   if (perfilDefinitivamenteConfirmado()) return;
