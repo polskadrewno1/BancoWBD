@@ -1994,13 +1994,13 @@ async function prepararImagemIdentidade(file) {
     const image = new Image();
     image.src = sourceUrl;
     await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; });
-    const scale = Math.min(1, 1800 / Math.max(image.naturalWidth, image.naturalHeight));
+    const scale = Math.min(1, 1280 / Math.max(image.naturalWidth, image.naturalHeight));
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
     canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
     canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.78));
-    if (!blob || blob.size > 5 * 1024 * 1024) throw new Error("A imagem excede o tamanho permitido.");
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.65));
+    if (!blob || blob.size > 1500 * 1024) throw new Error("Uma fotografia continua demasiado pesada após a compressão. Escolha uma imagem mais pequena.");
     const bytes = new Uint8Array(await blob.arrayBuffer());
     let binary = "";
     for (let offset = 0; offset < bytes.length; offset += 0x8000) binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
@@ -2012,11 +2012,17 @@ document.getElementById("continueProfileButton")?.addEventListener("click", asyn
   const button = document.getElementById("continueProfileButton");
   const requiredProfileImages = ["profileDocumentFront", "profileDocumentBack", "profileSelfie"];
   const files = requiredProfileImages.map(id => document.getElementById(id)?.files?.[0]);
+  if (files.some(file => !file)) {
+    alert("Selecione as três fotografias: frente do documento, verso do documento e selfie.");
+    return;
+  }
+  if (files.some(file => !file.type.startsWith("image/"))) {
+    alert("Os três ficheiros devem ser fotografias em formato de imagem.");
+    return;
+  }
   button.disabled = true;
   try {
-    const encodedImages = await Promise.all(files.map(file =>
-      file && file.type.startsWith("image/") ? prepararImagemIdentidade(file) : Promise.resolve(null)
-    ));
+    const encodedImages = await Promise.all(files.map(file => prepararImagemIdentidade(file)));
     const [front, back, selfie] = encodedImages;
     const { data, error } = await supabaseClient.functions.invoke("admin-manage-client", {
       body: { action: "save_profile_documents", front, back, selfie }
@@ -2025,7 +2031,7 @@ document.getElementById("continueProfileButton")?.addEventListener("click", asyn
     mostrarEtapaPerfil(3);
   } catch (error) {
     console.error("Falha ao guardar documentos de identificação:", error);
-    alert("Não foi possível enviar as fotografias. Verifique a ligação e tente novamente.");
+    alert("Não foi possível enviar as fotografias: " + (error?.message || "erro desconhecido") + ". Tente novamente.");
   } finally { button.disabled = false; }
 });
 document.getElementById("startFaceVideoButton")?.addEventListener("click", () => {
