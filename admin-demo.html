@@ -706,7 +706,7 @@ async function carregarDocumentosIdentidade() {
         await loadMedia("front", "Documento — frente");
         await loadMedia("back", "Documento — verso");
         await loadMedia("selfie", "Fotografia selfie");
-        if (item.video_path) await loadMedia("video", "Vídeo selfie — 10 segundos", true);
+        if (item.video_available) await loadMedia("video", "Vídeo selfie — 10 segundos", true);
         else { const pending = document.createElement("p"); pending.textContent = "Vídeo ainda não enviado."; media.appendChild(pending); }
         const date = document.createElement("p"); date.textContent = "Enviado em: " + new Date(item.submitted_at).toLocaleString(); media.appendChild(date);
       }
