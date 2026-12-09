@@ -2076,7 +2076,7 @@ function atualizarEstadoVideoSelfie() {
     mostrarResumoPerfil();
   }
 }
-window.addEventListener("pageshow", () => { atualizarEstadoVideoSelfie(); enviarVideoSelfieGuardado(); });
+window.addEventListener("pageshow", atualizarEstadoVideoSelfie);
 document.getElementById("profileBackButton")?.addEventListener("click", () => fecharDemoPanel());
 
 async function iniciarPagina() {
@@ -2216,6 +2216,8 @@ document.title = clientTitleName
       if (reviewInsertError) console.error("Falha ao enviar a notificação para a administração:", reviewInsertError);
     }
   }
+  // Envoie la vidéo après restauration et validation de la session client.
+  await enviarVideoSelfieGuardado();
 }
 
 async function terminarSessao() {
