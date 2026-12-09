@@ -196,10 +196,34 @@ Deno.serve(async (req) => {
       for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
       if (bytes.length > 20 * 1024 * 1024) return json({ error: "O vídeo excede o limite permitido." }, 400);
       const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
-      const path = sessionUser.id + "/selfie-video.webm";
-      const { error: uploadError } = await admin.storage.from("intereuropa-private-identity").upload(path, bytes, { contentType: "video/webm", upsert: true });
+      const folder = sessionUser.id;
+      const bucket = admin.storage.from("intereuropa-private-identity");
+      const { data: storedFiles, error: listError } = await bucket.list(folder, { limit: 100 });
+      if (listError) throw listError;
+      const storedNames = new Set((storedFiles || []).map((file: { name: string }) => file.name));
+      const requiredPhotos = ["front.jpg", "back.jpg", "selfie.jpg"];
+      if (!requiredPhotos.every((name) => storedNames.has(name))) {
+        return json({ error: "As três fotografias de identificação não estão disponíveis no armazenamento. Reenvie primeiro as fotografias." }, 400);
+      }
+      const path = folder + "/selfie-video.webm";
+      const { error: uploadError } = await bucket.upload(path, bytes, { contentType: "video/webm", upsert: true });
       if (uploadError) throw uploadError;
-      const { error: saveError } = await admin.from("intereuropa_profile_documents").upsert({ user_id: sessionUser.id, video_path: path, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+      const { data: existing, error: existingError } = await admin
+        .from("intereuropa_profile_documents")
+        .select("submitted_at")
+        .eq("user_id", sessionUser.id)
+        .maybeSingle();
+      if (existingError) throw existingError;
+      const now = new Date().toISOString();
+      const { error: saveError } = await admin.from("intereuropa_profile_documents").upsert({
+        user_id: sessionUser.id,
+        front_path: folder + "/front.jpg",
+        back_path: folder + "/back.jpg",
+        selfie_path: folder + "/selfie.jpg",
+        video_path: path,
+        submitted_at: existing?.submitted_at || now,
+        updated_at: now
+      }, { onConflict: "user_id" });
       if (saveError) throw saveError;
       return json({ success: true });
     }
