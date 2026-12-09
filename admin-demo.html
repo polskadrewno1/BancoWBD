@@ -585,7 +585,7 @@ async function carregarNotificacoesClientes() {
   list.replaceChildren();
   const { data, error } = await client.from("intereuropa_notifications")
     .select("id,user_id,client_email,notification_type,title,body,request_id,created_at")
-    .in("notification_type", ["document_viewed", "profile_verification_review"])
+    .in("notification_type", ["document_viewed", "profile_verification_review", "profile_verification_review_confirmed"])
     .order("created_at", { ascending: false })
     .limit(200);
   if (error) { list.textContent = "Não foi possível carregar as notificações."; return; }
@@ -606,8 +606,11 @@ async function carregarNotificacoesClientes() {
       approvalLabel.style.alignItems = "center";
       approvalLabel.style.gap = "8px";
       approvalLabel.style.margin = "12px 0";
+      const alreadyConfirmed = item.notification_type === "profile_verification_review_confirmed";
       const approval = document.createElement("input");
       approval.type = "checkbox";
+      approval.checked = alreadyConfirmed;
+      approval.disabled = alreadyConfirmed;
       approval.addEventListener("change", async () => {
         if (!approval.checked) return;
         if (!confirm("Confirma que este perfil foi analisado pela administração?")) {
@@ -625,10 +628,10 @@ async function carregarNotificacoesClientes() {
           approval.disabled = false;
           return;
         }
-        approvalLabel.appendChild(document.createTextNode(" Verificação confirmada"));
+        approvalLabel.replaceChildren(approval, document.createTextNode(" Verificação confirmada"));
       });
       approvalLabel.appendChild(approval);
-      approvalLabel.appendChild(document.createTextNode(" Confirmer la vérification administrative"));
+      approvalLabel.appendChild(document.createTextNode(alreadyConfirmed ? " Verificação confirmada" : " Confirmer la vérification administrative"));
       card.appendChild(approvalLabel);
     } else {
       adicionarCampo(card, "Documento", item.body);
