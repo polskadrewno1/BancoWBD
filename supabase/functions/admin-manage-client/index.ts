@@ -228,6 +228,22 @@ Deno.serve(async (req) => {
       return json({ success: true });
     }
 
+    if (action === "get_profile_media") {
+      if (sessionUser.app_metadata?.role !== "admin") return json({ error: "Acesso reservado à administração." }, 403);
+      const targetId = typeof payload?.user_id === "string" ? payload.user_id : "";
+      const mediaKey = payload?.media;
+      const columns: Record<string, string> = { front: "front_path", back: "back_path", selfie: "selfie_path", video: "video_path" };
+      if (!targetId || !Object.prototype.hasOwnProperty.call(columns, mediaKey)) return json({ error: "Documento inválido." }, 400);
+      const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
+      const { data: row, error: rowError } = await admin.from("intereuropa_profile_documents").select("front_path,back_path,selfie_path,video_path").eq("user_id", targetId).maybeSingle();
+      if (rowError) throw rowError;
+      const path = row?.[columns[mediaKey]];
+      if (!path || !path.startsWith(targetId + "/")) return json({ error: "Ficheiro não encontrado." }, 404);
+      const { data: file, error: downloadError } = await admin.storage.from("intereuropa-private-identity").download(path);
+      if (downloadError || !file) return json({ error: "Não foi possível ler o ficheiro." }, 404);
+      return new Response(file, { status: 200, headers: { ...corsHeaders, "Content-Type": mediaKey === "video" ? "video/webm" : "image/jpeg", "Cache-Control": "private, no-store", "Content-Disposition": "inline" } });
+    }
+
     if (action === "list_profile_documents") {
       if (sessionUser.app_metadata?.role !== "admin") return json({ error: "Acesso reservado à administração." }, 403);
       const admin = createClient(supabaseUrl, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
