@@ -1884,7 +1884,7 @@ function mostrarResumoPerfil() {
     const heading = startButton.querySelector("strong");
     const action = startButton.querySelector(".profile-cta-copy span");
     if (heading) heading.textContent = window.intereuropaTranslate ? window.intereuropaTranslate("Perfil não verificado") : "Perfil não verificado";
-    if (action) action.textContent = "Retomar verificação";
+    if (action) action.textContent = "conta submetida a análise";
     startButton.classList.remove("profile-verification-complete");
     startButton.style.display = "";
     startButton.disabled = false;
