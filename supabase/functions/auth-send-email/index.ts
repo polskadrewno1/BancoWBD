@@ -100,15 +100,19 @@ async function send(to: string, subject: string, html: string, text: string) {
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response(JSON.stringify({error:"Method not allowed"}), {status:405,headers:{"Content-Type":"application/json"}});
+  let diagnosticStage = "read_request";
   try {
     const payload = await req.text();
+    diagnosticStage = "load_hook_secret";
     const secret = Deno.env.get("SEND_EMAIL_HOOK_SECRET");
     if (!secret) throw new Error("SEND_EMAIL_HOOK_SECRET is not configured.");
     const webhook = new Webhook(secret.replace(/^v1,whsec_/, ""));
+    diagnosticStage = "verify_webhook_signature";
     const event = webhook.verify(payload, Object.fromEntries(req.headers)) as {
       user: { email?: string; new_email?: string; user_metadata?: { language?: string }; app_metadata?: { language?: string } };
       email_data: { token?:string; token_hash?:string; redirect_to?:string; email_action_type?:string; token_new?:string; token_hash_new?:string; site_url?:string; old_email?:string };
     };
+    diagnosticStage = "validate_event";
     const { user, email_data } = event;
     const action = email_data.email_action_type || "";
     if (!allowedActions.has(action)) throw new Error("Unsupported authentication email action.");
@@ -131,6 +135,7 @@ Deno.serve(async (req) => {
     const textFor = (url?:string) => [message, action === "reauthentication" && token ? copy.code + ": " + token : "", url || "", copy.ignore, copy.regards, copy.brand].filter(Boolean).join("\n\n");
 
     if (action === "email_change") {
+      diagnosticStage = "send_email";
       // Supabase documents reversed token/hash pairing for secure email changes.
       const currentHash = email_data.token_hash_new || "";
       const newHash = email_data.token_hash || "";
@@ -150,6 +155,7 @@ Deno.serve(async (req) => {
         await send(newEmail, subject, htmlFor(undefined) + `<p>${escapeHtml(copy.code)}: <strong>${escapeHtml(code)}</strong></p>`, textFor());
       }
     } else {
+      diagnosticStage = "send_email";
       const recipient = user.email || "";
       if (!recipient) throw new Error("Authentication event has no recipient email.");
       const needsLink = ["signup","invite","magiclink","recovery","email"].includes(action);
@@ -161,6 +167,17 @@ Deno.serve(async (req) => {
     }
     return new Response("{}", {status:200,headers:{"Content-Type":"application/json"}});
   } catch (error) {
-    return new Response(JSON.stringify({error:{message:error instanceof Error ? error.message : "Email hook failed"}}), {status:400,headers:{"Content-Type":"application/json"}});
+    const rawMessage = error instanceof Error ? error.message : "Email hook failed";
+    const safeMessage = rawMessage
+      .replace(/\\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}\\b/gi, "[redacted-email]")
+      .replace(/\\b(?:Bearer\\s+)?[A-Za-z0-9_-]{32,}\\b/g, "[redacted-value]")
+      .replace(/(token(?:_hash)?|api[-_ ]?key|secret)(["'\\s:=]+)[^,\\s"'}]+/gi, "$1$2[redacted]")
+      .slice(0, 500);
+    console.error("auth-send-email failed", {
+      stage: diagnosticStage,
+      error_name: error instanceof Error ? error.name : "UnknownError",
+      message: safeMessage
+    });
+    return new Response(JSON.stringify({error:{message:rawMessage}}), {status:400,headers:{"Content-Type":"application/json"}});
   }
 });
