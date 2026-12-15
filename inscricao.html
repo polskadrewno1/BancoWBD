@@ -218,12 +218,13 @@ formulario.addEventListener("submit", async function(event) {
         const { error } = await supabaseClient.from("demandes_financement").insert([pedido]);
         if (error) throw error;
 
-        const idiomaAtual =
-            localStorage.getItem("intereuropa_language") ||
-            (document.cookie.match(/(?:^|; )intereuropa_language=([^;]+)/)?.[1]
-                ? decodeURIComponent(document.cookie.match(/(?:^|; )intereuropa_language=([^;]+)/)[1])
-                : "") ||
-            new URLSearchParams(window.location.search).get("lang") || "pt";
+        const idiomaDaUrl = new URLSearchParams(window.location.search).get("lang");
+        const idiomaDoCookie = document.cookie.match(/(?:^|; )intereuropa_language=([^;]+)/)?.[1];
+        let idiomaGuardado = "";
+        try { idiomaGuardado = localStorage.getItem("intereuropa_language") || ""; } catch (e) {}
+        const idiomasSuportados = ["pt", "de", "pl", "es", "it", "el", "sk", "hr", "fr", "en"];
+        const idiomaAtual = [idiomaDaUrl, idiomaDoCookie ? decodeURIComponent(idiomaDoCookie) : "", idiomaGuardado]
+            .find(idioma => idiomasSuportados.includes(idioma)) || "pt";
         window.location.href = "pedido-confirmado.html?lang=" + encodeURIComponent(idiomaAtual);
     } catch (error) {
         console.error("Erro ao enviar candidatura:", error);
