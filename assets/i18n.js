@@ -3565,7 +3565,7 @@ de: {
       "ARTIGO 2.º — DADOS DO CLIENTE":"ARTICLE 2 — CLIENT DETAILS","ARTIGO 3.º — MODE DE DÉDUCTION DU PARAMÈTRE DU CRÉDIT":"ARTICLE 3 — LOAN PARAMETERS",
       "Total estimado a pagar:":"Estimated total payable:","Juros estimados:":"Estimated interest:",
       "TABELA DE DEPRECIAÇÃO":"AMORTIZATION TABLE","Mês":"Month","Prestação":"Instalment","Juros":"Interest","Capital":"Principal","Saldo restante":"Outstanding balance",
-      "Página 1 de 3 do contrato":"Page 1 of 3 of the agreement","Página 2 de 3 do contrato":"Page 2 of 3 of the agreement",
+      "Página 1 de 3 do contrato":"Page 1 of 3 of the agreement","Página 2 de 3 do contrato":"Page 2 of 3 of the agreement","Página 3 de 3 do contrato":"Page 3 of 3 of the agreement",
       "PROJET DE CLAUSES CONTRACTUELLES — À VALIDER":"DRAFT CONTRACTUAL CLAUSES — SUBJECT TO VALIDATION",
       "Page 3 de 3 — Projet de clauses à valider":"Page 3 of 3 — Draft clauses subject to validation",
       "A minha confirmação ficará registada eletronicamente, associada à minha conta, à versão do documento e à data e hora da operação.":"My confirmation will be recorded electronically and associated with my account, the document version, and the date and time of the operation.",
