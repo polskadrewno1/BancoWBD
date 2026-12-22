@@ -7,6 +7,7 @@
   };
   const translations = {
     pt: {
+      "CONFIRMAR ASSINATURA":"CONFIRMAR ASSINATURA",
       "Conta submetida a análise":"Conta submetida a análise",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.",
       "Execução da transferência...":"Execução da transferência...",
@@ -15,6 +16,7 @@
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação",
       "Número do documento de identificação":"Número do documento de identificação:",},
     en: {
+      "CONFIRMAR ASSINATURA":"CONFIRM SIGNATURE",
       "Conta submetida a análise":"Account under review",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira) que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Your transfer has been registered. Its execution is awaiting intervention by the UIF (Financial Intelligence Unit) which suspects that the available funds may be related to money laundering. Please contact INTEREUROPA to declare the origin of the funds and obtain the official statement from the Public Prosecutor's Office.",
  "Execução da transferência...":"Transfer execution...",
@@ -25,6 +27,7 @@
 "Código PIN intereuropa":"Intereuropa PIN Code"
 },
 de: {
+  "CONFIRMAR ASSINATURA":"UNTERSCHRIFT BESTÄTIGEN",
   "Conta submetida a análise":"Konto wird überprüft",
   "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Ihre Überweisung wurde registriert. Die Ausführung wartet auf das Eingreifen der UIF (Finanzielle Informationsstelle), die vermutet, dass die verfügbaren Gelder mit Geldwäsche in Verbindung stehen könnten. Bitte kontaktieren Sie INTEREUROPA, um die Herkunft der Gelder anzugeben und die offizielle Erklärung der Staatsanwaltschaft zu erhalten.",
   "Execução da transferência...":"Überweisung wird ausgeführt...",
@@ -49,6 +52,7 @@ de: {
       "Finalidade do financiamento":"Verwendungszweck der Finanzierung","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Name der Bank"
     },
     pl: {
+      "CONFIRMAR ASSINATURA":"POTWIERDŹ PODPIS",
       "Conta submetida a análise":"Konto przekazane do weryfikacji",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Twój przelew został zarejestrowany. Jego realizacja oczekuje na interwencję służby UIF (Jednostki Informacji Finansowej), która podejrzewa, że dostępne środki mogą być związane z praniem pieniędzy. Prosimy o kontakt z INTEREUROPA, aby zadeklarować pochodzenie środków i uzyskać oficjalne oświadczenie Prokuratury.",
       "Execução da transferência...":"Realizacja przelewu...",
@@ -75,6 +79,7 @@ de: {
       "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku"
     },
     es: {
+      "CONFIRMAR ASSINATURA":"CONFIRMAR LA FIRMA",
       "Conta submetida a análise":"Cuenta sometida a revisión",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Su transferencia ha sido registrada. Su ejecución está a la espera de la intervención del servicio UIF (Unidad de Inteligencia Financiera), que sospecha que los fondos disponibles podrían estar relacionados con el blanqueo de capitales. Por favor, póngase en contacto con INTEREUROPA para declarar el origen de los fondos y obtener la declaración oficial del Ministerio Público.",
       "Execução da transferência...":"Ejecución de la transferencia...",
@@ -100,6 +105,7 @@ de: {
       "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco"
     },
     it: {
+      "CONFIRMAR ASSINATURA":"CONFERMA LA FIRMA",
       "Conta submetida a análise":"Conto sottoposto a verifica",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Il suo trasferimento è stato registrato. La sua esecuzione è in attesa dell’intervento del servizio UIF (Unità di Informazione Finanziaria), che sospetta che i fondi disponibili possano essere collegati al riciclaggio di denaro. La preghiamo di contattare INTEREUROPA per dichiarare l’origine dei fondi e ottenere la dichiarazione ufficiale della Procura della Repubblica.",
       "Execução da transferência...":"Esecuzione del trasferimento...",
@@ -125,6 +131,7 @@ de: {
       "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca"
     },
     el: {
+      "CONFIRMAR ASSINATURA":"ΕΠΙΒΕΒΑΙΩΣΗ ΥΠΟΓΡΑΦΗΣ",
       "Conta submetida a análise":"Ο λογαριασμός βρίσκεται υπό εξέταση",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Η μεταφορά σας έχει καταχωριστεί. Η εκτέλεσή της αναμένει την παρέμβαση της υπηρεσίας UIF (Μονάδα Χρηματοοικονομικών Πληροφοριών), η οποία υποψιάζεται ότι τα διαθέσιμα κεφάλαια ενδέχεται να σχετίζονται με ξέπλυμα χρήματος. Παρακαλούμε επικοινωνήστε με την INTEREUROPA για να δηλώσετε την προέλευση των κεφαλαίων και να λάβετε την επίσημη δήλωση της Εισαγγελίας.",
       "Execução da transferência...":"Εκτέλεση της μεταφοράς...",
@@ -150,6 +157,7 @@ de: {
       "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας"
     },
     sk: {
+      "CONFIRMAR ASSINATURA":"POTVRDIŤ PODPIS",
       "Conta submetida a análise":"Účet je predmetom kontroly",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Váš prevod bol zaregistrovaný. Jeho vykonanie čaká na zásah služby UIF (Jednotka finančného spravodajstva), ktorá má podozrenie, že dostupné finančné prostriedky môžu súvisieť s praním špinavých peňazí. Kontaktujte, prosím, INTEREUROPA, aby ste deklarovali pôvod finančných prostriedkov a získali oficiálne vyhlásenie prokuratúry.",
       "Execução da transferência...":"Vykonávanie prevodu...",
@@ -177,6 +185,7 @@ de: {
       "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase."
     },
     hr: {
+      "CONFIRMAR ASSINATURA":"POTVRDI POTPIS",
       "Conta submetida a análise":"Račun je na provjeri",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Vaš prijenos je registriran. Njegova realizacija čeka intervenciju službe UIF (Jedinica za financijsko-obavještajne poslove), koja sumnja da bi raspoloživa sredstva mogla biti povezana s pranjem novca. Molimo kontaktirajte INTEREUROPA-u kako biste prijavili podrijetlo sredstava i pribavili službenu izjavu Državnog odvjetništva.",
       "Execução da transferência...":"Izvršavanje prijenosa...",
@@ -202,6 +211,7 @@ de: {
       "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke"
     },
     fr: {
+      "CONFIRMAR ASSINATURA":"CONFIRMER LA SIGNATURE",
       "Conta submetida a análise":"Compte soumis à vérification",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Votre transfert est enregistré. Son exécution est en attente de l’intervention du service UIF (Unité d’information financière), qui soupçonne que les fonds disponibles pourraient être liés au blanchiment de capitaux. Veuillez contacter INTEREUROPA afin de déclarer l’origine des fonds et d’obtenir la déclaration officielle du ministère public.",
       "Execução da transferência...":"Exécution du transfert...",
