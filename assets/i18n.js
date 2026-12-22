@@ -7,6 +7,7 @@
   };
   const translations = {
     pt: {
+      "Conta submetida a análise":"Conta submetida a análise",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.",
       "Execução da transferência...":"Execução da transferência...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN incorreto. Tente novamente ou contacte a Intereuropa",
@@ -14,6 +15,7 @@
       "Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação":"Introduza o seu PIN de 6 algitos e seleccione Confirmar pare confirmar a operação",
       "Número do documento de identificação":"Número do documento de identificação:",},
     en: {
+      "Conta submetida a análise":"Account under review",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira) que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Your transfer has been registered. Its execution is awaiting intervention by the UIF (Financial Intelligence Unit) which suspects that the available funds may be related to money laundering. Please contact INTEREUROPA to declare the origin of the funds and obtain the official statement from the Public Prosecutor's Office.",
  "Execução da transferência...":"Transfer execution...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Incorrect PIN. Please try again or contact Intereuropa",
@@ -23,6 +25,7 @@
 "Código PIN intereuropa":"Intereuropa PIN Code"
 },
 de: {
+  "Conta submetida a análise":"Konto wird überprüft",
   "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Ihre Überweisung wurde registriert. Die Ausführung wartet auf das Eingreifen der UIF (Finanzielle Informationsstelle), die vermutet, dass die verfügbaren Gelder mit Geldwäsche in Verbindung stehen könnten. Bitte kontaktieren Sie INTEREUROPA, um die Herkunft der Gelder anzugeben und die offizielle Erklärung der Staatsanwaltschaft zu erhalten.",
   "Execução da transferência...":"Überweisung wird ausgeführt...",
   "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Falsche PIN. Bitte versuchen Sie es erneut oder kontaktieren Sie Intereuropa",
@@ -46,6 +49,7 @@ de: {
       "Finalidade do financiamento":"Verwendungszweck der Finanzierung","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Name der Bank"
     },
     pl: {
+      "Conta submetida a análise":"Konto przekazane do weryfikacji",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Twój przelew został zarejestrowany. Jego realizacja oczekuje na interwencję służby UIF (Jednostki Informacji Finansowej), która podejrzewa, że dostępne środki mogą być związane z praniem pieniędzy. Prosimy o kontakt z INTEREUROPA, aby zadeklarować pochodzenie środków i uzyskać oficjalne oświadczenie Prokuratury.",
       "Execução da transferência...":"Realizacja przelewu...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Nieprawidłowy PIN. Spróbuj ponownie lub skontaktuj się z Intereuropa",
@@ -71,6 +75,7 @@ de: {
       "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku"
     },
     es: {
+      "Conta submetida a análise":"Cuenta sometida a revisión",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Su transferencia ha sido registrada. Su ejecución está a la espera de la intervención del servicio UIF (Unidad de Inteligencia Financiera), que sospecha que los fondos disponibles podrían estar relacionados con el blanqueo de capitales. Por favor, póngase en contacto con INTEREUROPA para declarar el origen de los fondos y obtener la declaración oficial del Ministerio Público.",
       "Execução da transferência...":"Ejecución de la transferencia...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN incorrecto. Inténtelo de nuevo o póngase en contacto con Intereuropa",
@@ -95,6 +100,7 @@ de: {
       "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco"
     },
     it: {
+      "Conta submetida a análise":"Conto sottoposto a verifica",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Il suo trasferimento è stato registrato. La sua esecuzione è in attesa dell’intervento del servizio UIF (Unità di Informazione Finanziaria), che sospetta che i fondi disponibili possano essere collegati al riciclaggio di denaro. La preghiamo di contattare INTEREUROPA per dichiarare l’origine dei fondi e ottenere la dichiarazione ufficiale della Procura della Repubblica.",
       "Execução da transferência...":"Esecuzione del trasferimento...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"PIN errato. Riprova o contatta Intereuropa",
@@ -119,6 +125,7 @@ de: {
       "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca"
     },
     el: {
+      "Conta submetida a análise":"Ο λογαριασμός βρίσκεται υπό εξέταση",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Η μεταφορά σας έχει καταχωριστεί. Η εκτέλεσή της αναμένει την παρέμβαση της υπηρεσίας UIF (Μονάδα Χρηματοοικονομικών Πληροφοριών), η οποία υποψιάζεται ότι τα διαθέσιμα κεφάλαια ενδέχεται να σχετίζονται με ξέπλυμα χρήματος. Παρακαλούμε επικοινωνήστε με την INTEREUROPA για να δηλώσετε την προέλευση των κεφαλαίων και να λάβετε την επίσημη δήλωση της Εισαγγελίας.",
       "Execução da transferência...":"Εκτέλεση της μεταφοράς...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Λανθασμένο PIN. Δοκιμάστε ξανά ή επικοινωνήστε με την Intereuropa",
@@ -143,6 +150,7 @@ de: {
       "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας"
     },
     sk: {
+      "Conta submetida a análise":"Účet je predmetom kontroly",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Váš prevod bol zaregistrovaný. Jeho vykonanie čaká na zásah služby UIF (Jednotka finančného spravodajstva), ktorá má podozrenie, že dostupné finančné prostriedky môžu súvisieť s praním špinavých peňazí. Kontaktujte, prosím, INTEREUROPA, aby ste deklarovali pôvod finančných prostriedkov a získali oficiálne vyhlásenie prokuratúry.",
       "Execução da transferência...":"Vykonávanie prevodu...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Nesprávny PIN. Skúste to znova alebo kontaktujte Intereuropa",
@@ -169,6 +177,7 @@ de: {
       "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase."
     },
     hr: {
+      "Conta submetida a análise":"Račun je na provjeri",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Vaš prijenos je registriran. Njegova realizacija čeka intervenciju službe UIF (Jedinica za financijsko-obavještajne poslove), koja sumnja da bi raspoloživa sredstva mogla biti povezana s pranjem novca. Molimo kontaktirajte INTEREUROPA-u kako biste prijavili podrijetlo sredstava i pribavili službenu izjavu Državnog odvjetništva.",
       "Execução da transferência...":"Izvršavanje prijenosa...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Neispravan PIN. Pokušajte ponovno ili kontaktirajte Intereuropa",
@@ -193,6 +202,7 @@ de: {
       "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke"
     },
     fr: {
+      "Conta submetida a análise":"Compte soumis à vérification",
       "O seu transfer está registado. A sua execução aguarda a intervenção do serviço UIF (Unidade de Informação Financeira), que suspeita que os fundos disponíveis possam estar relacionados com branqueamento de capitais. Por favor, contacte a INTEREUROPA para declarar a origem dos fundos e obter a declaração oficial do Ministério Público.":"Votre transfert est enregistré. Son exécution est en attente de l’intervention du service UIF (Unité d’information financière), qui soupçonne que les fonds disponibles pourraient être liés au blanchiment de capitaux. Veuillez contacter INTEREUROPA afin de déclarer l’origine des fonds et d’obtenir la déclaration officielle du ministère public.",
       "Execução da transferência...":"Exécution du transfert...",
       "PIN incorreto. Tente novamente ou contacte a Intereuropa":"Code PIN incorrect. Veuillez réessayer ou contacter Intereuropa",
