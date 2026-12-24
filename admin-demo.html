@@ -1388,8 +1388,49 @@ async function carregarPedidos() {
 
       await carregarPedidos();
     });
+    
     card.appendChild(deleteButton);
+
+    // Regrouper les détails du pedido sous une icône de messagerie
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+
+    summary.style.cssText = `
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px;
+      border-radius: 8px;
+      background: #edf4fb;
+      color: #123f70;
+      font-weight: bold;
+      list-style: none;
+      overflow-wrap: anywhere;
+    `;
+
+    const mailIcon = document.createElement("span");
+    mailIcon.textContent = "✉";
+    mailIcon.style.fontSize = "23px";
+    mailIcon.style.flexShrink = "0";
+
+    const emailText = document.createElement("span");
+    emailText.textContent = pedido.email_contacto || "E-mail não indicado";
+
+    summary.append(mailIcon, emailText);
+
+    const detailsContent = document.createElement("div");
+    detailsContent.style.paddingTop = "12px";
+
+    // Déplacer tous les éléments existants dans le panneau repliable
+    while (card.firstChild) {
+      detailsContent.appendChild(card.firstChild);
+    }
+
+    details.append(summary, detailsContent);
+    card.appendChild(details);
     requestsList.appendChild(card);
+
   });
 }
 
