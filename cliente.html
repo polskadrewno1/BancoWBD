@@ -135,6 +135,68 @@
 .loan-poster-footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:12px;border-top:2px solid #1454a0}
 .loan-poster-footer span{font-size:11px;font-weight:800;line-height:1.3}
 @media(max-width:480px){.loan-poster{padding:15px 10px}.loan-poster-grid{gap:6px}.loan-poster-item{padding:10px 5px}.loan-poster-item span{font-size:11px}.loan-poster-benefits{gap:7px 12px;font-size:12px}.loan-poster-instructions{padding:11px;font-size:12px}.loan-poster-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Affichage compact du formulaire d'inscription sur téléphone uniquement.
+   Les champs, boutons et textes restent fonctionnels; aucun script n'est modifié. */
+@media (max-width: 480px) {
+  .client-site-header { padding: 7px 4%; gap: 6px; }
+  .client-site-header .logo { gap: 5px; }
+  .client-site-header .logo img { width: 52px; height: 32px; flex-basis: 52px; }
+  .client-site-header .logo strong { font-size: 14px; }
+  .client-site-header .logo small { font-size: 6px; letter-spacing: 1px; }
+  .client-site-header nav a { font-size: 11px; }
+
+  .login-box {
+    margin: 7px auto;
+    padding: 10px 11px;
+    border-radius: 12px;
+  }
+  .login-box .tag { margin: 0 0 3px; font-size: 10px; }
+  .login-box h1 { margin: 4px 0; font-size: 21px; line-height: 1.15; }
+  .login-box p { margin: 4px 0; font-size: 12px; line-height: 1.25; }
+  .login-box label { margin-top: 7px; font-size: 12px; }
+  .login-box input {
+    margin-top: 3px;
+    padding: 8px 9px;
+    min-height: 35px;
+    font-size: 14px;
+    border-radius: 7px;
+  }
+  .login-box form .button {
+    margin-top: 10px;
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .back-button { margin-top: 7px; padding: 8px 10px; font-size: 12px; }
+
+  .loan-poster {
+    margin: 8px 0 0;
+    padding: 9px 8px;
+    border-radius: 11px;
+    box-shadow: 0 3px 10px #10284d18;
+  }
+  .loan-poster h2 { font-size: 18px; margin-bottom: 2px; }
+  .loan-poster-amount { margin: 3px 0 7px; padding: 4px 6px; font-size: 25px; }
+  .loan-poster-grid { gap: 5px; margin: 7px 0; }
+  .loan-poster-item { padding: 6px 4px; border-width: 1px; border-radius: 8px; }
+  .loan-poster-item strong { font-size: 21px; }
+  .loan-poster-item span { margin-top: 2px; font-size: 10px; line-height: 1.2; }
+  .loan-poster-feature { margin: 7px 0; padding: 7px 6px; font-size: 14px; line-height: 1.2; }
+  .loan-poster-benefits { gap: 4px 10px; margin: 6px 0; font-size: 10px; }
+  .loan-poster-free { margin: 7px 0; padding: 6px; font-size: 14px; }
+  .loan-poster-instructions { margin: 7px 0; padding: 8px; font-size: 10px; line-height: 1.25; }
+  .loan-poster-cta { margin: 7px auto; padding: 7px 10px; border-width: 2px; border-radius: 10px; font-size: 16px; }
+  .loan-poster-footer { gap: 5px; margin-top: 8px; padding-top: 7px; border-top-width: 1px; }
+  .loan-poster-footer span { font-size: 9px; line-height: 1.2; }
+  footer { padding: 7px 5px; font-size: 10px; }
+}
+@media (max-width: 380px) {
+  .login-box { padding: 8px; }
+  .loan-poster-instructions { font-size: 9px; }
+  .loan-poster-footer span { font-size: 8px; }
+}
+
 </style>
 </head>
 
