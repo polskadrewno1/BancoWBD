@@ -470,5 +470,34 @@ function abrirPainelPoupanca() {
   painel.hidden = false;
   painel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+</script>
+<script>
+// Deutsche Startseite: feste, seitenspezifische Texte nach dem allgemeinen Übersetzer setzen.
+(function () {
+  const germanTexts = [
+    ["header nav a:nth-child(1)", "Startseite"],
+    ["header nav a:nth-child(2)", "Dienstleistungen"],
+    ["header nav a:nth-child(3)", "Finanzierung"],
+    ["header nav a:nth-child(5)", "Kontakt"],
+    [".hero .tag", "FINANZIERUNGSLÖSUNGEN"],
+    [".hero h1", "Die finanzielle Zukunft beginnt mit einer neuen Erfahrung."],
+    [".hero a.button.secondary[href='cliente.html?register']", "Konto erstellen"],
+    [".hero a.button.secondary[href='cliente.html#']", "Anmelden"],
+    ["#servicos > h2", "Entdecken Sie unsere Dienstleistungen"],
+    ["#contacto > h2", "Kontaktieren Sie uns"],
+    ["footer", "© 2026 INTEREUROPA — Finanzlösungen."]
+  ];
+  function applyGermanHomepage() {
+    if (document.documentElement.lang !== "de") return;
+    germanTexts.forEach(([selector, value]) => {
+      const element = document.querySelector(selector);
+      if (element && element.textContent.trim() !== value) element.textContent = value;
+    });
+  }
+  document.addEventListener("DOMContentLoaded", applyGermanHomepage);
+  applyGermanHomepage();
+  const observer = new MutationObserver(applyGermanHomepage);
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
 </script></body>
 </html>
