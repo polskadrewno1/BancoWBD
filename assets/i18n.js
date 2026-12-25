@@ -87,6 +87,16 @@ de: {
       "Profissionais num escritório a analisar documentos e notas de euro": "Bürofachkräfte bei der Prüfung von Dokumenten und Euro-Banknoten",
       "Email:": "Email:",
       "© 2026 INTEREUROPA — Soluções Financeiras.": "© 2026 INTEREUROPA — Finanzlösungen.",
+      "Accueil":"Startseite",
+      "Services":"Dienstleistungen",
+      "Financement":"Finanzierung",
+      "Contact":"Kontakt",
+      "SOLUTIONS DE FINANCEMENT":"FINANZIERUNGSLÖSUNGEN",
+      "L’avenir financier commence par une nouvelle expérience.":"Die finanzielle Zukunft beginnt mit einer neuen Erfahrung.",
+      "Découvrez nos services":"Entdecken Sie unsere Dienstleistungen",
+      "Contactez-nous":"Kontaktieren Sie uns",
+      "Créer un compte":"Konto erstellen",
+      "Se connecter":"Anmelden",
 
     },
     pl: {
