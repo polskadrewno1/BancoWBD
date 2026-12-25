@@ -465,6 +465,41 @@ footer {
  
 <script src="assets/i18n.js?v=20261225de2"></script>
 <script>
+(function () {
+  function applyGermanHomepageFallback() {
+    try {
+      if (localStorage.getItem("intereuropa_language") !== "de") return;
+    } catch (e) { return; }
+
+    const translations = {
+      "Accueil": "Startseite",
+      "Services": "Dienstleistungen",
+      "Financement": "Finanzierung",
+      "Contact": "Kontakt",
+      "SOLUTIONS DE FINANCEMENT": "FINANZIERUNGSLÖSUNGEN",
+      "L’avenir financier commence par une nouvelle expérience.": "Die finanzielle Zukunft beginnt mit einer neuen Erfahrung.",
+      "Créer un compte": "Konto erstellen",
+      "Se connecter": "Anmelden",
+      "Découvrez nos services": "Entdecken Sie unsere Dienstleistungen",
+      "Espace client": "Kundenbereich",
+      "Contactez-nous": "Kontaktieren Sie uns"
+    };
+
+    document.querySelectorAll("header nav a, .tag, .hero h1, .hero .button, #servicos h2, #servicos h3, #contacto h2")
+      .forEach(function (element) {
+        const source = element.textContent.trim().replace(/\\s+/g, " ");
+        if (translations[source]) element.textContent = translations[source];
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyGermanHomepageFallback, { once: true });
+  } else {
+    applyGermanHomepageFallback();
+  }
+})();
+</script>
+<script>
 function abrirPainelPoupanca() {
   const painel = document.getElementById("panneau-epargne");
   painel.hidden = false;
