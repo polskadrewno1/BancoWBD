@@ -97,6 +97,9 @@ de: {
       "Contactez-nous":"Kontaktieren Sie uns",
       "Créer un compte":"Konto erstellen",
       "Se connecter":"Anmelden",
+      "Créer un compte":"Konto erstellen",
+      "Número / WhatsApp":"Nummer / WhatsApp",
+      "Página d’accueil":"Startseite",
 
     },
     pl: {
