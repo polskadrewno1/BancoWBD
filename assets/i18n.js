@@ -84,7 +84,7 @@ de: {
       "Fale connosco": "Kontaktieren Sie uns",
       "Se connecter": "Anmelden",
       "Aceder à minha conta": "Auf mein Konto zugreifen",
-      "Profissionais num escritório a analisar documentos e notas de euro": "Bürofachkräfte bei der Prüfung von Dokumenten und Euro-Banknoten"
+      "Profissionais num escritório a analisar documentos e notas de euro": "Bürofachkräfte bei der Prüfung von Dokumenten und Euro-Banknoten",
       "Email:": "Email:",
       "© 2026 INTEREUROPA — Soluções Financeiras.": "© 2026 INTEREUROPA — Finanzlösungen.",
 
