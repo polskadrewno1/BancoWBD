@@ -295,6 +295,7 @@ de: {
       "Financiamento": "Χρηματοδότηση",
       "Área de cliente": "Περιοχή πελατών",
       "Contacto": "Επικοινωνία",
+      "Se connecter": "Σύνδεση",
       "SOLUÇÕES DE FINANCIAMENTO": "ΛΥΣΕΙΣ ΧΡΗΜΑΤΟΔΟΤΗΣΗΣ",
       "O futuro financeiro começa com uma nova experiência.": "Το οικονομικό μέλλον ξεκινά με μια νέα εμπειρία.",
       "Bem-vindo à INTEREUROPA. Conheça os nossos serviços disponíveis e acompanhe os seus pedidos através da área de cliente.": "Καλώς ήρθατε στην INTEREUROPA. Γνωρίστε τις διαθέσιμες υπηρεσίες μας και παρακολουθήστε τα αιτήματά σας μέσω της περιοχής πελατών.",
