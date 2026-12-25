@@ -52,7 +52,7 @@ de: {
       "Atualizar pedidos":"Anfragen aktualisieren","Pedido de financiamento":"Finanzierungsantrag","Enviar candidatura":"Antrag senden",
       "Informações do requerente":"Angaben zum Antragsteller","Dados bancários":"Bankverbindung","País":"Land","Cidade":"Stadt",
       "Profissão":"Beruf","Montante pretendido (€)":"Gewünschter Betrag (€)","Prazo de reembolso (meses)":"Rückzahlungsfrist (Monate)",
-      "Finalidade do financiamento":"Verwendungszweck der Finanzierung","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Name der Bank"
+      "Finalidade do financiamento":"Verwendungszweck der Finanzierung","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Name der Bank",
       "Início": "Home",
       "Serviços": "Services",
       "Financiamento": "Financing",
@@ -112,7 +112,7 @@ de: {
       "Atualizar pedidos":"Odśwież wnioski","Pedido de financiamento":"Wniosek o finansowanie","Enviar candidatura":"Wyślij wniosek",
       "Informações do requerente":"Dane wnioskodawcy","Dados bancários":"Dane bankowe","País":"Kraj","Cidade":"Miasto",
       "Profissão":"Zawód","Montante pretendido (€)":"Wnioskowana kwota (€)","Prazo de reembolso (meses)":"Okres spłaty (miesiące)",
-      "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku"
+      "Finalidade do financiamento":"Cel finansowania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nazwa banku",
       "Início": "Strona główna",
       "Serviços": "Usługi",
       "Financiamento": "Finansowanie",
@@ -171,7 +171,7 @@ de: {
       "Atualizar pedidos":"Actualizar solicitudes","Pedido de financiamento":"Solicitud de financiación","Enviar candidatura":"Enviar solicitud",
       "Informações do requerente":"Información del solicitante","Dados bancários":"Datos bancarios","País":"País","Cidade":"Ciudad",
       "Profissão":"Profesión","Montante pretendido (€)":"Importe solicitado (€)","Prazo de reembolso (meses)":"Plazo de devolución (meses)",
-      "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco"
+      "Finalidade do financiamento":"Finalidad de la financiación","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nombre del banco",
       "Início": "Inicio",
       "Serviços": "Servicios",
       "Financiamento": "Financiación",
@@ -230,7 +230,7 @@ de: {
       "Atualizar pedidos":"Aggiorna richieste","Pedido de financiamento":"Richiesta di finanziamento","Enviar candidatura":"Invia richiesta",
       "Informações do requerente":"Informazioni del richiedente","Dados bancários":"Dati bancari","País":"Paese","Cidade":"Città",
       "Profissão":"Professione","Montante pretendido (€)":"Importo richiesto (€)","Prazo de reembolso (meses)":"Durata del rimborso (mesi)",
-      "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca"
+      "Finalidade do financiamento":"Finalità del finanziamento","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Nome della banca",
       "Início": "Home",
       "Serviços": "Servizi",
       "Financiamento": "Finanziamento",
@@ -289,7 +289,7 @@ de: {
       "Atualizar pedidos":"Ανανέωση αιτημάτων","Pedido de financiamento":"Αίτηση χρηματοδότησης","Enviar candidatura":"Υποβολή αίτησης",
       "Informações do requerente":"Στοιχεία αιτούντος","Dados bancários":"Τραπεζικά στοιχεία","País":"Χώρα","Cidade":"Πόλη",
       "Profissão":"Επάγγελμα","Montante pretendido (€)":"Ζητούμενο ποσό (€)","Prazo de reembolso (meses)":"Περίοδος αποπληρωμής (μήνες)",
-      "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας"
+      "Finalidade do financiamento":"Σκοπός χρηματοδότησης","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Όνομα τράπεζας",
       "Início": "Αρχική σελίδα",
       "Serviços": "Υπηρεσίες",
       "Financiamento": "Χρηματοδότηση",
@@ -350,7 +350,7 @@ de: {
       "Profissão":"Povolanie","Montante pretendido (€)":"Požadovaná suma (€)","Prazo de reembolso (meses)":"Doba splácania (mesiace)",
       "Finalidade do financiamento":"Účel financovania","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Názov banky",
       "Informação importante:":"Dôležitá informácia:",
-      "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase."
+      "Qualquer decisão depende de uma análise individual e das condições comunicadas antes de qualquer contrato. Em caso de aprovação, o financiamento poderá ser disponibilizado o mais rapidamente possível.":"Každé rozhodnutie závisí od individuálneho posúdenia a podmienok oznámených pred uzatvorením zmluvy. V prípade schválenia môže byť financovanie poskytnuté v čo najkratšom čase.",
       "Início": "Domov",
       "Serviços": "Služby",
       "Financiamento": "Financovanie",
@@ -409,7 +409,7 @@ de: {
       "Atualizar pedidos":"Osvježi zahtjeve","Pedido de financiamento":"Zahtjev za financiranje","Enviar candidatura":"Pošalji zahtjev",
       "Informações do requerente":"Podaci o podnositelju zahtjeva","Dados bancários":"Bankovni podaci","País":"Država","Cidade":"Grad",
       "Profissão":"Zanimanje","Montante pretendido (€)":"Traženi iznos (€)","Prazo de reembolso (meses)":"Rok otplate (mjeseci)",
-      "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke"
+      "Finalidade do financiamento":"Namjena financiranja","IBAN":"IBAN","BIC / SWIFT":"BIC / SWIFT","Nome do banco":"Naziv banke",
       "Início": "Početna",
       "Serviços": "Usluge",
       "Financiamento": "Financiranje",
@@ -699,7 +699,7 @@ de: {
       "Estado:":"Status:","Data do pedido:":"Antragsdatum:","Disponibilidade dos fundos:":"Verfügbarkeit der Mittel:",
       "Confirmada no registo":"Im Datensatz bestätigt","Pendente de confirmação":"Bestätigung ausstehend","Não indicado":"Nicht angegeben","Não indicada":"Nicht angegeben",
       "Não disponível":"Nicht verfügbar","A sua sessão terminou. Inicie sessão novamente.":"Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
-      "Não foi possível carregar os pedidos. ":"Die Anträge konnten nicht geladen werden. "
+      "Não foi possível carregar os pedidos. ":"Die Anträge konnten nicht geladen werden. ",
       "Início": "Startseite",
       "Serviços": "Dienstleistungen",
       "Financiamento": "Finanzierung",
