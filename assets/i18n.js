@@ -4584,6 +4584,21 @@ de: {
     for (const [language, value] of Object.entries(entries)) translations[language][source] = value;
   }
 
+  // Letzte Überschreibungsregel: Die deutsche Startseite muss auch dann korrekt bleiben,
+  // wenn der Browser zuvor französische Texte in den Textknoten gespeichert hat.
+  Object.assign(translations.de, {
+    "Accueil": "Startseite",
+    "Services": "Dienstleistungen",
+    "Financement": "Finanzierung",
+    "Contact": "Kontakt",
+    "SOLUTIONS DE FINANCEMENT": "FINANZIERUNGSLÖSUNGEN",
+    "L’avenir financier commence par une nouvelle expérience.": "Die finanzielle Zukunft beginnt mit einer neuen Erfahrung.",
+    "Découvrez nos services": "Entdecken Sie unsere Dienstleistungen",
+    "Contactez-nous": "Kontaktieren Sie uns",
+    "Créer un compte": "Konto erstellen",
+    "Se connecter": "Anmelden"
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
   } else {
