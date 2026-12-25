@@ -118,45 +118,23 @@
   .client-site-header nav a { font-size: 12px; }
 }
 
-/* Affiche de financement reconstruite en HTML pour rester traduisible. */
-.loan-poster {
-  margin: 18px 0 22px;
-  padding: 22px 20px;
-  overflow: hidden;
-  border-radius: 16px;
-  color: #fff;
-  background: linear-gradient(135deg, #0b2346 0%, #123f72 58%, #176ca0 100%);
-  box-shadow: 0 10px 24px #10284d24;
-  text-align: center;
-}
-.loan-poster-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.loan-poster-brand img { width: 58px; height: 42px; object-fit: contain; }
-.loan-poster-brand-copy { text-align: left; }
-.loan-poster-brand-copy strong { display:block; font-size:16px; letter-spacing:.7px; }
-.loan-poster-brand-copy small { display:block; margin-top:3px; font-size:8px; letter-spacing:1.2px; }
-.loan-poster-kicker { margin: 8px 0; color:#dceeff; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
-.loan-poster h2 { margin:8px 0 10px; color:#fff; font-size:clamp(23px,5vw,31px); line-height:1.15; }
-.loan-poster-amount { margin:10px 0 18px; color:#fff; font-size:clamp(24px,6vw,34px); font-weight:800; letter-spacing:-.6px; }
-.loan-poster-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:16px 0; }
-.loan-poster-item { min-width:0; padding:12px 8px; border:1px solid #ffffff42; border-radius:10px; background:#ffffff12; }
-.loan-poster-item strong { display:block; color:#fff; font-size:21px; line-height:1.2; }
-.loan-poster-item span { display:block; margin-top:5px; color:#e4f1ff; font-size:12px; line-height:1.35; }
-.loan-poster-note { margin:13px 0 0; color:#e8f3ff; font-size:11px; line-height:1.5; }
-.loan-poster-free { display:inline-block; margin-top:8px; padding:7px 12px; border-radius:20px; background:#fff; color:#10345e; font-size:12px; font-weight:800; }
-@media (max-width:420px) {
-  .loan-poster { padding:18px 13px; margin:14px 0 18px; }
-  .loan-poster-grid { gap:7px; }
-  .loan-poster-item { padding:10px 5px; }
-  .loan-poster-item strong { font-size:19px; }
-  .loan-poster-item span { font-size:11px; }
-}
-
+/* Affiche de prêt reconstruite à partir du visuel fourni. */
+.loan-poster{margin:18px 0 22px;padding:22px 20px;overflow:hidden;border-radius:16px;color:#102c55;background:linear-gradient(145deg,#fff,#f4f8ff);border:2px solid #1454a0;box-shadow:0 8px 22px #10284d20;text-align:center}
+.loan-poster h2{margin:0 0 4px;color:#123c79;font-size:clamp(20px,4.5vw,28px);line-height:1.15}
+.loan-poster-amount{margin:4px 0 16px;padding:5px 8px;color:#102c55;background:#ffdf00;border-radius:10px;font-size:clamp(27px,6vw,39px);font-weight:900;line-height:1.15}
+.loan-poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.loan-poster-item{min-width:0;padding:12px 8px;border:2px solid #1454a0;border-radius:12px;background:#fff}
+.loan-poster-item strong{display:block;color:#104c9b;font-size:clamp(25px,5vw,34px)}
+.loan-poster-item span{display:block;margin-top:5px;font-size:13px;font-weight:700;line-height:1.3}
+.loan-poster-feature{margin:14px 0;padding:12px 10px;border-radius:12px;background:#ffdf00;color:#102c55;font-size:clamp(17px,4vw,23px);font-weight:900;line-height:1.25}
+.loan-poster-benefits{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:12px 0;padding:0;list-style:none;font-weight:800}
+.loan-poster-benefits li:before{content:"✓ ";color:#08a84b;font-weight:900}
+.loan-poster-free{margin:14px 0;padding:10px 8px;border-radius:24px;background:#ffdf00;color:#102c55;font-size:clamp(17px,4vw,22px);font-weight:900}
+.loan-poster-instructions{margin:12px 0;padding:14px;border-radius:12px;background:#123f83;color:#fff;font-size:14px;font-weight:700;line-height:1.45;text-align:left}
+.loan-poster-cta{display:block;margin:12px auto;max-width:330px;padding:13px 18px;border:3px solid #078c39;border-radius:16px;background:#08b84c;color:#fff;font-size:22px;font-weight:900;text-decoration:none}
+.loan-poster-footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px;padding-top:12px;border-top:2px solid #1454a0}
+.loan-poster-footer span{font-size:11px;font-weight:800;line-height:1.3}
+@media(max-width:480px){.loan-poster{padding:15px 10px}.loan-poster-grid{gap:6px}.loan-poster-item{padding:10px 5px}.loan-poster-item span{font-size:11px}.loan-poster-benefits{gap:7px 12px;font-size:12px}.loan-poster-instructions{padding:11px;font-size:12px}.loan-poster-footer{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 
@@ -200,31 +178,26 @@
     <h1>Criar uma conta</h1>
     <p>Registe-se para aceder à sua área pessoal.</p>
 
-    <section class="loan-poster" aria-label="Informações de financiamento">
-      <div class="loan-poster-brand">
-        <img src="assets/intereuropa-ie.svg" alt="INTEREUROPA">
-        <div class="loan-poster-brand-copy">
-          <strong>INTEREUROPA.PT</strong>
-          <small>SOLUÇÕES FINANCEIRAS</small>
-        </div>
-      </div>
-      <p class="loan-poster-kicker"><span data-i18n-source="Soluções de financiamento">Soluções de financiamento</span></p>
-      <h2><span data-i18n-source="Financiamento para os seus projetos">Financiamento para os seus projetos</span></h2>
-      <p class="loan-poster-amount"><span data-i18n-source="De 5 000 € a 1 000 000 €">De 5 000 € a 1 000 000 €</span></p>
-      <div class="loan-poster-grid">
-        <div class="loan-poster-item">
-          <strong>3%</strong>
-          <span data-i18n-source="Taxa de juro anual anunciada">Taxa de juro anual anunciada</span>
-        </div>
-        <div class="loan-poster-item">
-          <strong>12–300</strong>
-          <span data-i18n-source="Meses de reembolso">Meses de reembolso</span>
-        </div>
-      </div>
-      <p class="loan-poster-note"><span data-i18n-source="Após a assinatura do contrato e a validação final do processo, os fundos aprovados poderão ser disponibilizados em menos de 24 horas.">Após a assinatura do contrato e a validação final do processo, os fundos aprovados poderão ser disponibilizados em menos de 24 horas.</span></p>
-      <span class="loan-poster-free" data-i18n-source="Criação de conta gratuita">Criação de conta gratuita</span>
-      <p class="loan-poster-note"><span data-i18n-source="A concessão do financiamento depende da análise individual, da aprovação do pedido e das condições do contrato. A taxa e os custos aplicáveis serão confirmados antes da assinatura.">A concessão do financiamento depende da análise individual, da aprovação do pedido e das condições do contrato. A taxa e os custos aplicáveis serão confirmados antes da assinatura.</span></p>
-    </section>
+    <section class="loan-poster" aria-label="Informações do empréstimo">
+<h2><span data-i18n-source="Obtenha um empréstimo de">Obtenha um empréstimo de</span></h2>
+<p class="loan-poster-amount"><span data-i18n-source="5 000 € até 1 000 000 €">5 000 € até 1 000 000 €</span></p>
+<div class="loan-poster-grid">
+<div class="loan-poster-item"><strong>3%</strong><span data-i18n-source="Taxa de juro anual fixa">Taxa de juro anual fixa</span></div>
+<div class="loan-poster-item"><strong>12–300</strong><span data-i18n-source="Prazo de reembolso entre 12 meses e 300 meses">Prazo de reembolso entre 12 meses e 300 meses</span></div>
+</div>
+<div class="loan-poster-feature" data-i18n-source="O seu empréstimo disponível em menos de 1 dia, após a criação da sua conta!">O seu empréstimo disponível em menos de 1 dia, após a criação da sua conta!</div>
+<ul class="loan-poster-benefits">
+<li data-i18n-source="Empréstimo transparente">Empréstimo transparente</li><li data-i18n-source="Seguro">Seguro</li><li data-i18n-source="Rápido e fiável">Rápido e fiável</li>
+</ul>
+<p class="loan-poster-free" data-i18n-source="A criação da sua conta é totalmente gratuita.">A criação da sua conta é totalmente gratuita.</p>
+<p class="loan-poster-instructions" data-i18n-source="Introduza já o seu nome completo, endereço de email, número de telefone e defina a sua própria palavra-passe de 8 caracteres para criar gratuitamente uma conta e obter um empréstimo em total segurança.">Introduza já o seu nome completo, endereço de email, número de telefone e defina a sua própria palavra-passe de 8 caracteres para criar gratuitamente uma conta e obter um empréstimo em total segurança.</p>
+<a class="loan-poster-cta" href="#registerForm" data-i18n-source="Criar a minha conta">Criar a minha conta</a>
+<div class="loan-poster-footer">
+<span data-i18n-source="Os seus dados estão protegidos">Os seus dados estão protegidos</span>
+<span data-i18n-source="Uma solução fiável">Uma solução fiável</span>
+<span data-i18n-source="Um empréstimo rápido">Um empréstimo rápido</span>
+<span data-i18n-source="A sua satisfação é a nossa prioridade">A sua satisfação é a nossa prioridade</span>
+</div></section>
 
     <form id="registerForm">
 
