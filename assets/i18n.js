@@ -4602,6 +4602,40 @@ de: {
     "Se connecter": "Anmelden"
   });
 
+  // Libellés des pages de connexion et d'inscription : couvrir aussi les anciennes variantes françaises.
+  const clientAccessAliases = {
+    "Se connecter": {
+      pt: "Iniciar sessão", de: "Anmelden", pl: "Zaloguj się", es: "Iniciar sesión",
+      it: "Accedi", el: "Σύνδεση", sk: "Prihlásiť sa", hr: "Prijava", fr: "Se connecter", en: "Log in"
+    },
+    "Créer un compte": {
+      pt: "Criar uma conta", de: "Konto erstellen", pl: "Utwórz konto", es: "Crear una cuenta",
+      it: "Crea un account", el: "Δημιουργία λογαριασμού", sk: "Vytvoriť účet", hr: "Izradi račun",
+      fr: "Créer un compte", en: "Create an account"
+    },
+    "Página d’accueil": {
+      pt: "Página inicial", de: "Startseite", pl: "Strona główna", es: "Página de inicio",
+      it: "Pagina iniziale", el: "Αρχική σελίδα", sk: "Domovská stránka", hr: "Početna stranica",
+      fr: "Page d’accueil", en: "Home page"
+    },
+    "Número / WhatsApp": {
+      pt: "Número / WhatsApp", de: "Telefonnummer / WhatsApp", pl: "Numer / WhatsApp",
+      es: "Número / WhatsApp", it: "Numero / WhatsApp", el: "Αριθμός / WhatsApp",
+      sk: "Telefónne číslo / WhatsApp", hr: "Broj / WhatsApp", fr: "Numéro / WhatsApp",
+      en: "Phone number / WhatsApp"
+    },
+    "Número de WhatsApp": {
+      pt: "Número de WhatsApp", de: "WhatsApp-Nummer", pl: "Numer WhatsApp",
+      es: "Número de WhatsApp", it: "Numero WhatsApp", el: "Αριθμός WhatsApp",
+      sk: "Číslo WhatsApp", hr: "Broj WhatsApp", fr: "Numéro WhatsApp", en: "WhatsApp number"
+    }
+  };
+  for (const [source, entries] of Object.entries(clientAccessAliases)) {
+    for (const [language, value] of Object.entries(entries)) {
+      translations[language][source] = value;
+    }
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
   } else {
