@@ -487,7 +487,7 @@ footer {
 
     document.querySelectorAll("header nav a, .tag, .hero h1, .hero .button, #servicos h2, #servicos h3, #contacto h2")
       .forEach(function (element) {
-        const source = element.textContent.trim().replace(/\\s+/g, " ");
+        const source = element.textContent.trim().replace(/\s+/g, " ");
         if (translations[source]) element.textContent = translations[source];
       });
   }
