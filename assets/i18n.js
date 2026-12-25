@@ -2615,6 +2615,23 @@ de: {
         el.setAttribute(attr, translateText(originals[attr], dict));
       });
     });
+
+    // Correction ciblée des deux titres visibles des formulaires en allemand.
+    // Ces titres peuvent être injectés par l'interface après la traduction générale.
+    if (lang === "de") {
+      const germanClientLabels = [
+        ["#loginArea h1", "Anmelden"],
+        ["#registerArea h1", "Konto erstellen"],
+        ["header nav a", "Startseite"],
+        ['label[for="whatsapp"]', "Telefonnummer / WhatsApp"]
+      ];
+      germanClientLabels.forEach(([selector, translated]) => {
+        const element = document.querySelector(selector);
+        if (element && element.textContent.trim() !== translated) {
+          element.textContent = translated;
+        }
+      });
+    }
   }
   window.intereuropaTranslate = function (source) {
     const lang = activeLang || getLang();
