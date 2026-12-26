@@ -2482,7 +2482,14 @@ de: {
       const match = document.cookie.match(/(?:^|; )intereuropa_language=([^;]+)/);
       if (match) savedLang = decodeURIComponent(match[1]);
     }
-    if (savedLang && languages[savedLang]) return savedLang;
+    let manuallySelected = "";
+    try { manuallySelected = localStorage.getItem("intereuropa_language_user_selected") || ""; } catch (e) {}
+    if (!manuallySelected) {
+      const selectedCookie = document.cookie.match(/(?:^|; )intereuropa_language_user_selected=([^;]+)/);
+      if (selectedCookie) manuallySelected = decodeURIComponent(selectedCookie[1]);
+    }
+    // Preservar uma escolha manual; ignorar o antigo "pt" automático.
+    if (savedLang && languages[savedLang] && (savedLang !== "pt" || manuallySelected === "yes")) return savedLang;
 
     // Sem preferência guardada, usar a língua preferida do navegador.
     // Aceita códigos regionais (por exemplo, el-GR ou pt-BR).
