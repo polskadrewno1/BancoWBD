@@ -2482,7 +2482,25 @@ de: {
       const match = document.cookie.match(/(?:^|; )intereuropa_language=([^;]+)/);
       if (match) savedLang = decodeURIComponent(match[1]);
     }
-    return (savedLang && languages[savedLang]) ? savedLang : "pt";
+    let manuallySelected = "";
+    try { manuallySelected = localStorage.getItem("intereuropa_language_user_selected") || ""; } catch (e) {}
+    if (!manuallySelected) {
+      const selectedCookie = document.cookie.match(/(?:^|; )intereuropa_language_user_selected=([^;]+)/);
+      if (selectedCookie) manuallySelected = decodeURIComponent(selectedCookie[1]);
+    }
+    // Preservar uma escolha manual; ignorar o antigo "pt" automático.
+    if (savedLang && languages[savedLang] && (savedLang !== "pt" || manuallySelected === "yes")) return savedLang;
+
+    // Sem preferência guardada, usar a língua preferida do navegador.
+    // Aceita códigos regionais (por exemplo, el-GR ou pt-BR).
+    const browserLanguages = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ""];
+    for (const browserLanguage of browserLanguages) {
+      const shortLanguage = String(browserLanguage).toLowerCase().split(/[-_]/)[0];
+      if (languages[shortLanguage]) return shortLanguage;
+    }
+    return "pt";
   };
   let activeLang = "pt";
   function translateText(value, dict) {
